@@ -33,7 +33,7 @@ When the user wants to create a new filter, he must:
 * select a build filter type
 * fill the build filter properties
 
-In order to allow for edition at client side, the `BranchController` calls the `BuildFilterService` in order to get:
+In order to allow for edition at client side, the `BranchController` calls the `BuildFilterService` in order to get a `BuildFilters` instance:
 
 * a list of `BuildFilterForm` instances which contain:
   * the `Form` for the build filter
