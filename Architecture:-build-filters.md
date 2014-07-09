@@ -1,0 +1,28 @@
+The _build filters_ are responsible for the filtering of _builds_ when listing them for a _branch_.
+
+### Usage
+
+By default, only the last 10 builds are shown for a branch, but a user can choose to create filters for a branch, and to select them.
+
+The filters he creates are saved for later use:
+* locally, in its local browser storage
+* remotely, on the server, if he is connected
+
+For a given branch, a filter is identified by a name. The list of available filters for a branch is composed of those stored locally and of those returned by the server. The later ones have priority when there is a name conflict.
+
+### Implementation
+
+The `BuildFilter` interface defines how to use a filter from the service point of view. It defines, among other things:
+
+* which number of builds is acceptable
+* which builds to accept
+* ...
+
+A `BuildFilter` is returned by the `BuildFilterService` using either:
+
+* a name
+* a name and a JSON definition
+
+The service determines the type of `BuildFilter` by using a type indicator in the JSON, and uses injected `BuildFilterProvider`s to get an actual instance.
+
+Additionally, the service saves the build JSON definition in the user's preferences if the user is logged.
