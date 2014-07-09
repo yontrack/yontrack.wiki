@@ -26,3 +26,19 @@ A `BuildFilter` is returned by the `BuildFilterService` using either:
 The service determines the type of `BuildFilter` by using a type indicator in the JSON, and uses injected `BuildFilterProvider`s to get an actual instance.
 
 Additionally, the service saves the build JSON definition in the user's preferences if the user is logged.
+
+When the user wants to create a new filter, he must:
+
+* give a name
+* select a build filter type
+* fill the build filter properties
+
+In order to allow for edition at client side, the `BranchController` calls the `BuildFilterService` in order to get a list of `BuildFilterForm` instances.
+
+Following the same way, the user receives at client side, the list of his filters for the current branch using the list of `BuildFilterResource`s, which contain:
+
+* the filter's name
+* the pre-filled `BuildFilterForm` used for edition
+* the JSON definition for this filter
+
+When a filter is applied, it is saved locally using a `BuildFilterResource` JSON representation. 
