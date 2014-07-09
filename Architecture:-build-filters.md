@@ -21,11 +21,12 @@ The `BuildFilter` interface defines how to use a filter from the service point o
 A `BuildFilter` is returned by the `BuildFilterService` using either:
 
 * a name
-* a name and a JSON definition
+* a name and a map definition
+* a name, a type and a map definition
 
-The service determines the type of `BuildFilter` by using a type indicator in the JSON, and uses injected `BuildFilterProvider`s to get an actual instance.
+The service determines the type of `BuildFilter` by using either the name or the type, and uses injected `BuildFilterProvider`s to get an actual instance.
 
-Additionally, the service saves the build JSON definition in the user's preferences if the user is logged.
+Additionally, the service saves the build map definition in the user's preferences if the user is logged, together with the name and the type.
 
 When the user wants to create a new filter, he must:
 
@@ -41,6 +42,14 @@ In order to allow for edition at client side, the `BranchController` calls the `
 * the list of his filters for the current branch using the list of `BuildFilterResource`s, which contain:
   * the filter's name
   * the pre-filled `BuildFilterForm` used for edition
-  * the JSON definition for this filter
+  * the map definition for this filter
 
-When a filter is applied, it is saved locally using a `BuildFilterResource` JSON representation. 
+When a filter is applied, it is saved locally using a `BuildFilterResource` map representation.
+
+### Current filter
+
+### Applying a filter
+
+Applying a filter on a branch is done by using a GET request with all the parameters in being described on the URL:
+* map definition (always)
+* type and name (for saving a filter)
