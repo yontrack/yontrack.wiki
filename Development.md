@@ -18,6 +18,7 @@ Please note that Intellij IDEA allows a good integration with Grunt.
 ### See also
 
 * [[Testing]]
+* [[Delivery]]
 * [[Technology]]
 * [[Architecture]]
 * [[Development glossary]]
