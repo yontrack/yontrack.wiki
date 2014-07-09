@@ -33,15 +33,14 @@ When the user wants to create a new filter, he must:
 * select a build filter type
 * fill the build filter properties
 
-In order to allow for edition at client side, the `BranchController` calls the `BuildFilterService` in order to get a list of `BuildFilterForm` instances which contain:
+In order to allow for edition at client side, the `BranchController` calls the `BuildFilterService` in order to get:
 
-* the `Form` for the build filter
-* the type of the build filter provider
-
-Following the same way, the user receives at client side, the list of his filters for the current branch using the list of `BuildFilterResource`s, which contain:
-
-* the filter's name
-* the pre-filled `BuildFilterForm` used for edition
-* the JSON definition for this filter
+* a list of `BuildFilterForm` instances which contain:
+  * the `Form` for the build filter
+  * the type of the build filter provider
+* the list of his filters for the current branch using the list of `BuildFilterResource`s, which contain:
+  * the filter's name
+  * the pre-filled `BuildFilterForm` used for edition
+  * the JSON definition for this filter
 
 When a filter is applied, it is saved locally using a `BuildFilterResource` JSON representation. 
