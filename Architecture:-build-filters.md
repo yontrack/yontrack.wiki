@@ -48,6 +48,10 @@ When a filter is applied, it is saved locally using a `BuildFilterResource` map 
 
 ### Current filter
 
+The current filter is saved either in:
+* the user's preferences if he is logged in, as part of the `BuildFilters` object
+* the local storage
+
 ### Applying a filter
 
 Applying a filter on a branch is done by using a GET request with all the parameters in being described on the URL:
