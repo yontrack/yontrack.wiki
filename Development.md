@@ -1,9 +1,3 @@
-* [[Technology]]
-* [[Architecture]]
-* [[Development glossary]]
-
-## Developing
-
 After the initial check-out, you have to make sure you can build the client side by installing:
 
 * NodeJS (v0.10 or better) to get NPM
@@ -20,3 +14,9 @@ When you need to restart the application, just restart the Java part - you can l
  restarted.
  
 Please note that Intellij IDEA allows a good integration with Grunt.
+
+### See also
+
+* [[Technology]]
+* [[Architecture]]
+* [[Development glossary]]
