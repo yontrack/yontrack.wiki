@@ -35,5 +35,13 @@ sudo chown ontrack:ontrack /opt/ontrack
 Download the latest version (JAR file) in `/opt/ontrack` and rename it as `ontrack.jar`:
 
 ```bash
+VERSION=2.0.0-beta-1-15
+sudo curl --fail https://...  --output /opt/ontrack/ontrack.jar
 ```
 
+## Startup
+
+```bash
+cd /opt/ontrack
+java -jar ontrack.jar --spring.profiles.active=prod --logging.path=log/
+```
