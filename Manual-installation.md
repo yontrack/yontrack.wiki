@@ -54,7 +54,7 @@ spring.datasource.username=ontrack
 spring.datasource.password=ontrack
 ```
 
-where `ontrack.url` is the end point for your URL.
+where `ontrack.url` is the end point for your URL, typically `http://yourhost:8080`.
 
 ## Startup
 
