@@ -35,8 +35,9 @@ sudo chown ontrack:ontrack /opt/ontrack
 Download the latest version (JAR file) in `/opt/ontrack` and rename it as `ontrack.jar`:
 
 ```bash
-VERSION=2.0.0-beta-1-15
-sudo curl --fail https://...  --output /opt/ontrack/ontrack.jar
+export VERSION=2.0.0-beta-1-15
+sudo curl --fail https://github.com/nemerosa/ontrack/releases/download/${VERSION}/ontrack-ui-${VERSION}.jar \
+ --output /opt/ontrack/ontrack.jar
 ```
 
 ## Startup
