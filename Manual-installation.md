@@ -59,6 +59,5 @@ where `ontrack.url` is the end point for your URL, typically `http://yourhost:80
 ## Startup
 
 ```bash
-cd /opt/ontrack
-java -jar ontrack.jar --spring.profiles.active=prod --logging.path=log/
+su --command 'cd /opt/ontrack; java -jar ontrack.jar --spring.profiles.active=prod --logging.path=log/ > /dev/null &' ontrack
 ```
