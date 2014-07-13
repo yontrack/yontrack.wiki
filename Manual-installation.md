@@ -40,6 +40,22 @@ sudo curl --fail --location https://github.com/nemerosa/ontrack/releases/downloa
  --output /opt/ontrack/ontrack.jar
 ```
 
+## Configuration
+
+Create a `/opt/ontrack/application.properties` file with the following content:
+
+```
+# Base URL
+ontrack.url=...
+
+# Datasource
+spring.datasource.url=jdbc:h2:/opt/ontrack/database/data;MODE=MYSQL
+spring.datasource.username=ontrack
+spring.datasource.password=ontrack
+```
+
+where `ontrack.url` is the end point for your URL.
+
 ## Startup
 
 ```bash
