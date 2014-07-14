@@ -12,48 +12,20 @@ For a given branch, a filter is identified by a name. The list of available filt
 
 ### Implementation
 
-The `BuildFilter` interface defines how to use a filter from the service point of view. It defines, among other things:
+The `BuildFilter` interface defines how to use a filter. This filter takes as parameters:
 
-* which number of builds is acceptable
-* which builds to accept
-* ...
+* the current list of filtered builds
+* the branch
+* the build to filter
 
-A `BuildFilter` is returned by the `BuildFilterService` using either:
+It returns two boolean results:
 
-* a name
-* a name and a map definition
-* a name, a type and a map definition
+* is the build to be kept in the list?
+* do we need to go on with looking for other builds?
 
-The service determines the type of `BuildFilter` by using either the name or the type, and uses injected `BuildFilterProvider`s to get an actual instance.
+The `BuildFilterService` is used to manage the build filters:
 
-Additionally, the service saves the build map definition in the user's preferences if the user is logged, together with the name and the type.
+* by creating `BuildFilter` instances
+* by managing `BuildFilterResource` instances
 
-When the user wants to create a new filter, he must:
-
-* give a name
-* select a build filter type
-* fill the build filter properties
-
-In order to allow for edition at client side, the `BranchController` calls the `BuildFilterService` in order to get a `BuildFilters` instance:
-
-* a list of `BuildFilterForm` instances which contain:
-  * the `Form` for the build filter
-  * the type of the build filter provider
-* the list of his filters for the current branch using the list of `BuildFilterResource`s, which contain:
-  * the filter's name
-  * the pre-filled `BuildFilterForm` used for edition
-  * the map definition for this filter
-
-When a filter is applied, it is saved locally using a `BuildFilterResource` map representation.
-
-### Current filter
-
-The current filter is saved either in:
-* the user's preferences if he is logged in, as part of the `BuildFilters` object
-* the local storage
-
-### Applying a filter
-
-Applying a filter on a branch is done by using a GET request with all the parameters in being described on the URL:
-* map definition (always)
-* type and name (for saving a filter)
+The service determines the type of `BuildFilter` by using its type, and uses injected `BuildFilterProvider`s to get an actual instance.
