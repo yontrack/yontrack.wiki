@@ -2,9 +2,10 @@
 
 At the root, just run:
 
-    ./gradlew clean acceptanceTest release
+    ./gradlew clean build localAcceptanceTest
+    ./gradlew clean release -x test
 
-The `acceptanceTest` is there just to make sure the application is OK.
+The `acceptanceTest` phase is there just to make sure the application is OK.
 
 ### Versioning
 
