@@ -15,6 +15,12 @@ sudo apt-get install oracle-java8-installer
 sudo apt-get install oracle-java8-set-default
 ```
 
+### Git
+
+```bash
+sudo apt-get install git
+```
+
 ## Installation setup
 
 Create a `ontrack` user:
