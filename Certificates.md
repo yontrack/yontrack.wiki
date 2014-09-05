@@ -1,4 +1,3 @@
-
 Some resources (Jenkins servers, ticketing systems, SCM...) will be configured and accessed in _ontrack_ using the
   `https` protocol, possibly with certificates that are not accepted by default.
   
@@ -6,7 +5,7 @@ _ontrack_ does not offer any mechanism to accept such invalid certificates.
 
 The running JDK has to be configured in order to accept those certificates.
 
-## Registering a certificate in the JDK
+### Registering a certificate in the JDK
 
 To register the certificate in your JDK:
 
@@ -25,7 +24,7 @@ To display its content:
 
 See the complete documentation at http://docs.oracle.com/javase/8/docs/technotes/tools/unix/keytool.html.
 
-## Saving the certificate on MacOS
+### Saving the certificate on MacOS
 
 1. Open the Keychain Access utility (Applications -> Utilities)
 1. Select your certificate or key from the Certificates or Keys category
