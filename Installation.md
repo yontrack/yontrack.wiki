@@ -12,3 +12,4 @@
 
 * [[Connecting to the database]]
 * [[Upgrading ontrack]]
+* [[Certificates]]
