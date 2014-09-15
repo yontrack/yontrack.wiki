@@ -21,18 +21,30 @@ case of success, the tag should be pushed together with the delivery of the `ont
 
 The details about the versioning are available in the `gradle/versioning.gradle` file.
 
-The release management and the tag creationare dealt with in the `build.gradle` file using the `release` task.
+### Releasing
 
-### Running in production mode with a local H2 database
+Releasing `ontrack` is done by selecting a _package_. Packages for `ontrack` are created continuously by following the pipeline below:
 
-In a working directory:
+* quick check: incremental compilation and unit tests
+* acceptance tests: clean build and running the acceptance tests on a local and temporary environment
+* package:
+  * creation of a tag (`2.0.x-build`)
+  * archiving of the deployable JAR locally
+  * creation of a _build_ in ontrack @ ontrack
 
-    java -jar ontrack-ui-<version>.jar --spring.profiles.active=prod --logging.path=log/
-    
-The `database` directory will be created in the same directory.
+The package management and the tag creation are dealt with in the `build.gradle` file using the `release` task.
+
+Once a package is deemed eligible for a _release_, the following automated procedure is executed:
+
+* creation of a _GitHub release_ using the tag name
+* uploading the deployable JAR as an asset for this release
+* getting the change log between the build being promoted and the last promoted one
+* setting the _RELEASE_ promotion level to this build in ontrack @ ontrack
+* setting the change log as a description for the release on GitHub
 
 ### See also
 
 * [[Testing]]
 * [[Development]]
 * [[Certificates]]
+* [[Restarting ontrack]]
