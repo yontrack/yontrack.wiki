@@ -2,6 +2,22 @@
 
 ![Modules and dependencies](https://raw.githubusercontent.com/nemerosa/ontrack/master/doc/modules.png)
 
+Modules are used in _ontrack_ for two purposes:
+
+* isolation
+* distribution
+
+We distinguish also between:
+
+* core modules
+* extension modules
+
+Extension modules rely on the `extension-support` module to be compiled and tested. The link between the core modules and the extensions is done through the `extension-api` module, visible by the two worlds.
+
+Modules like `common`, `json`, `tx` or `client` are purely utilitarian (actually, they could be extracted from `ontrack` itself).
+
+The main core module is the `model` one, which defines both the API of the ontrack services and the domain model.
+
 ## UI
 
 ### Resources
