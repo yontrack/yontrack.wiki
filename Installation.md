@@ -12,4 +12,5 @@
 
 * [[Connecting to the database]]
 * [[Upgrading ontrack]]
+* [[Backup]]
 * [[Certificates]]
