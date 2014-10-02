@@ -1,3 +1,7 @@
+## Modules
+
+![Modules and dependencies](https://raw.githubusercontent.com/nemerosa/ontrack/master/doc/modules.png)
+
 ## UI
 
 ### Resources
