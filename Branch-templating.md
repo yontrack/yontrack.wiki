@@ -23,6 +23,12 @@ A *template definition* is a branch:
 
 whose descriptions and property values use `${name}` expressions where name is a template parameter.
 
+One can create a template definition from any branch following those rules:
+
+* the user must be authorised to manage branch templates for a project
+* the branch must not be already a _template instance_
+* the branch must not have any existing build
+
 ## Template Instances
 
 A *template instance* is also a branch:
