@@ -63,6 +63,25 @@ The same synchronisation principle applies to branch components: promotion level
 
 Finally, at a higher level, cloning a project would also clone the template definitions (not the instances).
 
+## Template expressions
+
+Those expressions are defined for the synchronisation between template definitions and template instances. They bind a parameter name and a branch name to an actual parameter value.
+
+A template expression is a string that contains references to the branch name using the `${...}` construct where the content is a Groovy expression where the `branchName` variable is bound to the branch name.
+
+Note that those Groovy expression are executed in a _sand box_ that prevent malicious code execution.
+
+### Examples
+
+In a SVN context, we can bind the branch SVN configuration (branch location + tag pattern) this way, using simple replacements:
+
+	branchLocation: branchName -> /project/branches/${branchName}
+	tagPattern:     branchName -> /project/tags/{build:${branchName}*}
+
+In a Jenkins context, we can bind the job name for a branch:
+
+	jobName: branchName -> PROJECT_${branchName.toUpperCase()}_01_BUILD
+
 ## See also
 
 * [[Usage]]
