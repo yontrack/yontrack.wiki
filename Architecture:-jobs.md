@@ -23,7 +23,7 @@ The returned implementation must define:
  updated without changing the _interval_ itself.
 * a _job task_ that defines the real task to be executed.
 
-Typically, the easiest to create a _job task_ is to create an instance of a _RunnableJobTask_ by doing:
+Typically, the easiest to create a _job task_ is to create an instance of a `RunnableJobTask` by doing:
 
 ```java
 @Override
