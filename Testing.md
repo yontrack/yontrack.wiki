@@ -40,6 +40,31 @@ Note that it is required that the `build` task is executed before.
 
 The port can be configured using the `ontrackPort` Gradle property (for example: `-PontrackPort=8081`).
 
+### Developing tests
+
+Unit tests are JUnit tests whose class name ends with `Test`.
+Integration tests are JUnit tests whose class name ends with `IT`.
+Acceptance tests are JUnit tests whose class name starts with `ACC` and are located in the `ontrack-acceptance` module.
+
+#### Unit test context
+
+Unit tests do not need any application context or any database.
+
+#### Integration test context
+
+Integration tests will usually load an application context and use an embedded database.
+
+For commodity, those tests will inherit from the `AbstractITTestSupport` class, and more specifically:
+
+* from `AbstractRepositoryTestSupport` for JDBC repository integration tests
+* from `AbstractServiceTestSupport` for service integration tests
+
+Configuration for the integration tests is done in the `ITConfig` class. In particular, it defines a H2 embedded in memory datasource at:
+
+	jdbc:h2:mem:ontrack;MODE=MYSQL
+
+This means that the integration tests _always_ run against a blank database, after it has been initialised of course.
+
 ### See also
 
 * [[Development]]
