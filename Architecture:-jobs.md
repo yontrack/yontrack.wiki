@@ -25,18 +25,20 @@ The returned implementation must define:
 
 Typically, the easiest to create a _job task_ is to create an instance of a _RunnableJobTask_ by doing:
 
-	@Override
-	public JobTask createTask() {
-	    return new RunnableJobTask(info ->
-	        myMethod(info, ...)
-	    );
-	}
-	
-	protected void myMethod (JobInfoListener jobInfoListener, ...) {
-	    // Performs actions
-	    // Logging
-	    jobInfoListener.post("Something is happening...");
-	}
+```java
+@Override
+public JobTask createTask() {
+    return new RunnableJobTask(info ->
+        myMethod(info, ...)
+    );
+}
+
+protected void myMethod (JobInfoListener jobInfoListener, ...) {
+    // Performs actions
+    // Logging
+    jobInfoListener.post("Something is happening...");
+}
+```
 
 The `myMethod` will be called ultimately by the _job scheduler_.
 
