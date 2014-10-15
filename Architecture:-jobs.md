@@ -23,6 +23,25 @@ The returned implementation must define:
  updated without changing the _interval_ itself.
 * a _job task_ that defines the real task to be executed.
 
+Typically, the easiest to create a _job task_ is to create an instance of a _RunnableJobTask_ by doing:
+
+	@Override
+	public JobTask createTask() {
+	    return new RunnableJobTask(info ->
+	        myMethod(info, ...)
+	    );
+	}
+	
+	protected void myMethod (JobInfoListener jobInfoListener, ...) {
+	    // Performs actions
+	    // Logging
+	    jobInfoListener.post("Something is happening...");
+	}
+
+The `myMethod` will be called ultimately by the _job scheduler_.
+
+Note that all jobs run with _administrator_ privileges. _Job tasks_ can throw [runtime exceptions](Architecture: errors) - they will be caught by the _job scheduler_ and displayed in the [[administration console]].
+
 ## Job scheduler
 
 The atomicity of job execution in _ontrack_ is one minute. Every minute, the _job scheduler_, implemented by the `JobServiceImpl` service:
