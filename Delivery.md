@@ -42,6 +42,49 @@ Once a package is deemed eligible for a _release_, the following automated proce
 * setting the _RELEASE_ promotion level to this build in ontrack @ ontrack
 * setting the change log as a description for the release on GitHub
 
+### Maintenance patch
+
+Fix first on the main branch and checks everything is OK.
+
+Create a maintenance branch from the version you want to patch:
+
+	git checkout -b maintenance-2.0.0-rc 2.0.0-rc-101
+
+Cherry pick or fix the defect:
+
+	git cherry-pick 7d026df
+
+Check everything is OK:
+
+	./gradlew clean build integrationTest localAcceptanceTest
+
+Push the maintenance branch:
+
+	git push --set-upstream origin maintenance-2.0.0-rc
+
+Perform a release build, by setting the build number accordingly:
+
+	export BUILD_NUMBER=102
+	./gradlew clean release -x test --info
+
+When done, archive the deliverables:
+
+	ontrack-delivery/archive.sh
+
+The artifacts will be stored in the local _dist_ directory.
+
+Perform the release:
+
+	export VERSION=2.0.0-rc-102
+	export GITHUB_TOKEN=...
+	export ONTRACK_PASSWORD=...
+	./gradlew -b gradle/publication.gradle publish \
+		-PgithubToken=${GITHUB_TOKEN} \
+		-PontrackBuild=${VERSION} \
+		-PreleasePath=dist \
+		-PontrackUserName=jenkins \
+		-PontrackUserPassword=${ONTRACK_PASSWORD}
+
 ### See also
 
 * [[Testing]]
