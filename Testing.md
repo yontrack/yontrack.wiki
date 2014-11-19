@@ -70,6 +70,27 @@ If you want to keep the containers after the tests have been run, just add the `
 
 If you just want to setup the containers, without running the acceptance tests, just add the `--dry-run` flag.
 
+### Remote acceptance tests
+
+To run the acceptance tests against a remote server, you can either use:
+
+	./gradlew acceptanceTest -Dontrack.url=https://host
+
+or:
+
+	./gradlew build
+	# or ./gradlew :ontrack-acceptance:build
+	cd ontrack-delivery
+	./acceptance.sh --ontrack-url=https://host --jar=../ontrack-acceptance/build/libs/ontrack-acceptance-*.jar
+
+An `ontrack-acceptance.xml` JUnit XML file will be created locally.
+
+Note that the test can be configured with the following optional flags:
+
+* `--no-ssl` - if the remote application is accessible through https without a proper certificate, this will disable SSL checks
+* `--ontrack-password` - to set the password of the `admin` user for some tests
+* `--ontrack-context` - set to `production` to enable only production-ready tests (tests that do not change any state)
+
 ### Developing tests
 
 Unit tests are JUnit tests whose class name ends with `Test`.
