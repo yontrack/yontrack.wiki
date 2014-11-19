@@ -2,10 +2,9 @@
 
 * _unit tests_ are always run. Unit tests should not access resources not load the application context (think: fast!)
 * _integration tests_ are run using the `integrationTest` task. They can access resources or load the application context
-* _acceptance tests_ are run using the `acceptanceTest` task and are hosted in the `ontrack-acceptance`
-module
+* _acceptance tests_ are run using the `acceptanceTest` task and are hosted in the `ontrack-acceptance` module. They can be run in _local_, _docker_ or _remote_ mode.
 
-### Running the tests
+### Running the tests locally
 
 In order to run the _unit tests_ only:
 
@@ -18,9 +17,9 @@ In order to add the _integration tests_:
 The acceptance tests need to run against a _deployed_ instance of _ontrack_. The `ontrack.url` system property or
 `ONTRACK_URL` environment variable must be set to the base URL of the deployed application.
 
-For example, to test against the application deployed at http://host
+For example, to test against the application deployed at http://localhost:8080
 
-    ./gradlew acceptanceTest -Dontrack.url=http://host
+    ./gradlew acceptanceTest -Dontrack.url=http://localhost:8080
 
 ### Local acceptance tests
 
@@ -39,6 +38,37 @@ This task will:
 Note that it is required that the `build` task is executed before.
 
 The port can be configured using the `ontrackPort` Gradle property (for example: `-PontrackPort=8081`).
+
+### Docker acceptance tests
+
+In order to test Ontrack in real conditions, with the application being hosted behind a SSL nginx proxy,
+one can use Docker.
+
+Install Docker or Boot2Docker (for MacOS or Windows).
+
+Make sure to build the application, by using either:
+
+	./gradlew build
+	
+or:
+
+	./gradlew release
+
+Then, just run the test by using:
+
+	cd ontrack-delivery
+	./dev-docker-acceptance.sh
+
+This will:
+
+1. get the Ontrack JAR file and Ontrack Acceptance JAR from your workspace
+1. setup some Docker containers for running Ontrack and a nginx proxy
+1. run the acceptance tests against the nginx proxy
+1. remove the containers
+
+If you want to keep the containers after the tests have been run, just add the `--keep` flag.
+
+If you just want to setup the containers, without running the acceptance tests, just add the `--dry-run` flag.
 
 ### Developing tests
 
