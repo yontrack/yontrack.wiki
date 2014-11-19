@@ -1,19 +1,27 @@
-After the initial check-out, you have to make sure you can build the client side by installing:
+### Environment set-up
+
+Following tools must be installed before you can start coding with Ontrack:
 
 * NodeJS (v0.10 or better) to get NPM
 * Bower: `npm -g install bower`
 * Grunt: `npm -g install grunt-cli`
+* JDK8u20 or better
+
+### Launching the application
 
 In order to launch the application:
 
 1. In `ontrack-web`, run `grunt watch`
 1. In `ontrack-ui`, run the `Application` main class with `--spring.profiles.active=dev` as argument.
 
-When you need to restart the application, just restart the Java part - you can let the `grunt watch` run as long
- as you do not add any new Javascript file. When you add a new JS file (or delete one), the `watch` task should be
- restarted.
+When you need to restart the application, just restart the Java part - you can let the `grunt watch` run as long as you do not add any new Javascript file. When you add a new JS file (or delete one), 
+the `watch` task should be restarted.
  
 Please note that Intellij IDEA allows a good integration with Grunt.
+
+### Running the tests
+
+See [[Testing]].
 
 ### See also
 
