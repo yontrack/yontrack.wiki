@@ -67,6 +67,10 @@ Perform a release build, by setting the build number accordingly:
 	export BUILD_NUMBER=102
 	./gradlew clean release -x test --info
 
+Push the tag:
+
+	git push --tags
+
 When done, archive the deliverables:
 
 	ontrack-delivery/archive.sh
