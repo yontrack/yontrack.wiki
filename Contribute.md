@@ -5,5 +5,5 @@ Contributions to _ontrack_ are welcome!
 
 ### See also
 
-*[[Development]]
-*[[Architecture]]
+* [[Development]]
+* [[Architecture]]
