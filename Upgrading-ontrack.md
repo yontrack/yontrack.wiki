@@ -2,7 +2,7 @@ The way to update `ontrack` in an existing installation may differ from the way 
 
 ## Manual upgrade
 
-* Download the release you want to upgrade to from the (release page)[https://github.com/nemerosa/ontrack/releases]
+* Download the release you want to upgrade to from the [release page](https://github.com/nemerosa/ontrack/releases)
 * [Stop `ontrack`](Restarting ontrack)
 * Perform a [[backup]]
 * Replace the JAR in `/opt/ontrack`
