@@ -5,6 +5,7 @@ The way to update `ontrack` in an existing installation may differ from the way 
 * Download the `ontrack-ui.jar` you want to upgrade to from the [release page](https://github.com/nemerosa/ontrack/releases)
 * [Stop `ontrack`](Restarting ontrack)
 * Perform a [[backup]]
+* Delete the `/opt/ontrack/work/files/git` if present
 * Replace the JAR at `/opt/ontrack/ontrack.jar`
 * [Restart `ontrack`](Restarting ontrack)
 
