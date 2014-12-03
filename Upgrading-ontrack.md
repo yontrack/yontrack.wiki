@@ -2,11 +2,11 @@ The way to update `ontrack` in an existing installation may differ from the way 
 
 ## Manual upgrade
 
-* Stop `ontrack`
+* [Stop `ontrack`](Restarting ontrack)
 * Perform a [[backup]]
 * Download the release you want to upgrade to
 * Replace the JAR in `/opt/ontrack`
-* Restart `ontrack`
+* [Restart `ontrack`](Restarting ontrack)
 
 Note that database updates are done automatically at startup.
 
