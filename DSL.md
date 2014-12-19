@@ -84,6 +84,80 @@ Object shellResult = shell.evaluate(script);
 
 ## Ontrack DSL description
 
+### Ontrack
+
+The `Ontrack` object, usually bound to the `ontrack` identifier, has the following methods:
+
+* `Project project(name)` - Gets a project by its name, or creates it if it does not exist
+* `Project project(name, config)` - Gets a project by its name, or creates it if it does not exist, and applies the `config` closure to the project
+* `Branch branch(project, branch)` - gets an existing branch using its project name and its name
+* `PromotionLevel promotionLevel(project, branch, promotionLevel)` - gets an existing promotion level
+* `ValidationStamp validationStamp(project, branch, validationStamp)` - gets an existing validation stamp
+* `Build build(project, branch, build)` - gets an existing build
+* `configure(config)` - configure Ontrack using the `config` closure - see `Configuration` below
+
+### Project
+
+### Branch
+
+Properties:
+
+* `id` - branch id
+* `project` - project name
+* `name` - branch name
+* `description` - branch description
+
+Methods:
+
+* `PromotionLevel promotionLevel(String name, String description)` - creates a promotion level
+* `ValidationStamp validationStamp(String name, String description)` - creates a validation stamp
+* `Build build(String name, String description)` - creates a build
+* `List<Build> filter(String filterType, Map<String, ?> filterConfig)` - runs any filter and returns the list of corresponding builds
+* `List<Build> standardFilter(Map<String, ?> filterConfig)` - runs a standard filter
+* `List<Build> getLastPromotedBuilds()` - runs the "last promoted builds" filter
+* `def template(Closure closure)` - configure the branch as a template definition - see _Template definition_ below
+* `Branch instance(String sourceName, Map<String, String> params)` - creates a new branch from this branch template
+
+### Build
+
+
+Properties:
+
+* `id` - build id
+* `project` - project name
+* `branch` - branch name
+* `name` - build name
+* `description` - build description
+
+Methods:
+
+* `Build promote(String promotion)` - promotes this build to the given promotion level
+* `Build validate(String validationStamp, String validationStampStatus)` - validates the build using the given validation stamp and status - possible values for the status are: `PASSED`, `FAILED`, `DEFECTIVE`, `EXPLAINED`, `FIXED`, `INTERRUPTED`, `INVESTIGATING`, `WARNING`
+
+### Configuration
+
+* `def gitHub(Map<String, ?> parameters, String name)` - creates a GitHub configuration
+
+## DSL samples
+
+Creating a build:
+
+```groovy
+ontrack.branch('project', 'branch').build('1', 'Build 1')
+```
+
+Promoting a build:
+
+```groovy
+ontrack.build('project', '1', '134').promote('COPPER')
+```
+
+Validating a build:
+
+```groovy
+ontrack.build('project', '1', '134').validate('SMOKETEST', 'PASSED')
+```
+
 ## See also
 
 * The [Ontrack Jenkins plug-in](https://github.com/nemerosa/ontrack-jenkins)
