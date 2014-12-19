@@ -158,6 +158,32 @@ Validating a build:
 ontrack.build('project', '1', '134').validate('SMOKETEST', 'PASSED')
 ```
 
+Getting the last promoted build:
+
+```groovy
+def buildName = ontrack.branch('project', 'branch').lastPromotedBuilds[0].name
+```
+
+Getting the last build of a given promotion:
+
+```groovy
+def branch = ontrack.branch('project', 'branch')
+def builds = branch.standardFilter withPromotionLevel: 'BRONZE'
+def buildName = builds[0].name
+```
+
+Configuring a whole branch:
+
+```groovy
+ontrack.project('project') {
+   branch('1.0') {
+      promotionLevel 'COPPER', 'Copper promotion'
+      promotionLevel 'BRONZE', 'Bronze promotion'
+      validationStamp 'SMOKE', 'Smoke tests'
+   }
+}
+```
+
 ## See also
 
 * The [Ontrack Jenkins plug-in](https://github.com/nemerosa/ontrack-jenkins)
