@@ -98,6 +98,30 @@ The `Ontrack` object, usually bound to the `ontrack` identifier, has the followi
 
 ### Project
 
+Properties:
+
+* `id` - project id
+* `name` - project name
+* `description` - project description
+
+Methods:
+
+* `def call(Closure closure)` - configuration of the project. For example:
+
+```groovy
+// Getting a project
+def project = ontrack.project('project')
+project {
+   // Creates a branch for the project
+   branch('1.0')
+}
+```
+
+* `Branch branch(String name)` - creates a branch for the project
+* `Branch branch(String name, Closure closure)` - creates a branch and configures it
+* `def properties(Closure)` - configures the properties - see _Properties_ below
+* `ProjectEntityProperties properties()` - access to the properties - see _Properties_ below
+
 ### Branch
 
 Properties:
@@ -109,6 +133,7 @@ Properties:
 
 Methods:
 
+* `def call(Closure closure)` - configures the branch
 * `PromotionLevel promotionLevel(String name, String description)` - creates a promotion level
 * `ValidationStamp validationStamp(String name, String description)` - creates a validation stamp
 * `Build build(String name, String description)` - creates a build
@@ -117,6 +142,8 @@ Methods:
 * `List<Build> getLastPromotedBuilds()` - runs the "last promoted builds" filter
 * `def template(Closure closure)` - configure the branch as a template definition - see _Template definition_ below
 * `Branch instance(String sourceName, Map<String, String> params)` - creates a new branch from this branch template
+* `def properties(Closure)` - configures the properties - see _Properties_ below
+* `ProjectEntityProperties properties()` - access to the properties - see _Properties_ below
 
 ### Build
 
@@ -137,6 +164,83 @@ Methods:
 ### Configuration
 
 * `def gitHub(Map<String, ?> parameters, String name)` - creates a GitHub configuration
+
+### Properties
+
+The `ProjectEntityProperties` returned by the `properties()` method have the following methods, but most of time, specific DSL will be used (see after the list of methods below):
+
+* `def property(String type, data)` - sets or edits the value for the property of type `type`
+* `def property(String type)` - gets the value for a property. Fails if the property is not defined
+
+#### GitHub project
+
+`def gitHub(String name)` - in `Project` only.
+
+Associates the project with the GitHub configuration with the given `name`.
+
+#### Git branch
+
+`def gitBranch(String branch, Map<String, ?> params = [:])` - in `Branch` only.
+
+Defines the Git properties for an Ontrack branch. `branch` is the name of the Git branch. Possible parameters are:
+
+* `buildCommitLink.id` & `buildCommitLink.data` are the definition of the link between the Ontrack builds and the Git commits. See the samples below.
+
+* `override` - `true` or `false` - defines if the synchronisation overrides or not the existing builds (defaults to `false`)
+* `buildTagInterval` - interval in minutes between each synchronisation between the builds and Git branch. 0 (default) to disable. Note that not all build commit links allow for synchronisation
+
+Examples:
+
+* for a branch whose build names are long commits (the default):
+
+```groovy
+ontrack.branch('project') {
+   branch('1.0') {
+      properties {
+         gitBranch 'release/1.0'
+      }
+   }
+}
+```
+
+* for a branch whose build names are short commits:
+
+```groovy
+ontrack.branch('project') {
+   branch('1.0') {
+      properties {
+         gitBranch 'release/1.0', [
+            buildCommitLink: [
+               id: 'commit',
+               data: [
+                  abbreviated: true
+               ]
+            ]
+         ]
+      }
+   }
+}
+```
+
+* for a branch whose build names are associated to Git tags following a given pattern
+
+```groovy
+ontrack.branch('project') {
+   branch('1.0') {
+      properties {
+         gitBranch 'release/1.0', [
+            buildCommitLink: [
+               id: 'tagPattern',
+               data: [
+                  pattern: '1.0.*'
+               ]
+            ]
+         ]
+      }
+   }
+}
+```
+
 
 ## DSL samples
 
