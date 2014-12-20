@@ -184,6 +184,34 @@ ontrack.project('project') {
 }
 ```
 
+Creating a branch template and an instance out of it:
+
+```groovy
+// Branch template definition
+ontrack.project(project) {
+   properties {
+      gitHub 'ontrack'
+   }
+   branch('template') {
+      promotionLevel 'COPPER', 'Copper promotion'
+      promotionLevel 'BRONZE', 'Bronze promotion'
+      validationStamp 'SMOKE', 'Smoke tests'
+      // Git branch
+      properties {
+         gitBranch '${gitBranch}'
+      }
+      // Template definition
+      template {
+         parameter 'gitBranch', 'Name of the Git branch'
+      }
+   }
+}
+// Creates a template instance
+ontrack.branch(project, 'template').instance 'TEST', [
+   gitBranch: 'feature/test'
+]
+```
+
 ## See also
 
 * The [Ontrack Jenkins plug-in](https://github.com/nemerosa/ontrack-jenkins)
