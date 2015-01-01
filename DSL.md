@@ -142,6 +142,7 @@ Methods:
 * `List<Build> getLastPromotedBuilds()` - runs the "last promoted builds" filter
 * `def template(Closure closure)` - configure the branch as a template definition - see _Template definition_ below
 * `Branch instance(String sourceName, Map<String, String> params)` - creates a new branch from this branch template
+* `def sync()` - synchronises the branch template with its associated instances. Will fail if this branch is not a template
 * `def properties(Closure)` - configures the properties - see _Properties_ below
 * `ProjectEntityProperties properties()` - access to the properties - see _Properties_ below
 
@@ -160,6 +161,23 @@ Methods:
 
 * `Build promote(String promotion)` - promotes this build to the given promotion level
 * `Build validate(String validationStamp, String validationStampStatus)` - validates the build using the given validation stamp and status - possible values for the status are: `PASSED`, `FAILED`, `DEFECTIVE`, `EXPLAINED`, `FIXED`, `INTERRUPTED`, `INVESTIGATING`, `WARNING`
+
+### Template definition
+
+Using the `template(Closure)` method on a branch, one can define the template definition for a branch.
+
+For example:
+
+```groovy
+template {
+   parameter 'gitBranch', 'Name of the Git branch', 'release/${sourceName}'
+   fixedSource '1.0', '1.1'
+}
+```
+
+* `def parameter(String name, String description = '', String expression = '')` — defines a parameter for the template, with an optional expression based on a source name
+
+* `def fixedSource(String... names)` — sets a synchronisation source on the template, based on a fixed list of names
 
 ### Configuration
 
