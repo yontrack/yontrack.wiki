@@ -272,6 +272,27 @@ println property.build // Build number (integer)
 
 Note that [folders](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Folders+Plugin) are supported by given the full job name. For example, the job name to give to the job in _A > B > C_ would be `A/job/B/job/C`.
 
+#### Label / release
+
+A label or release can be attached to a build using:
+
+`def label(String name)`
+
+For example:
+
+```groovy
+ontrack.build('project', 'branch', 'build').properties {
+   label 'RC1'
+}
+```
+
+To get the label associated with a build:
+
+```groovy
+def name = ontrack.build('project', 'branch', 'build').properties.label
+assert name == 'RC1'
+```
+
 ## DSL samples
 
 Creating a build:
