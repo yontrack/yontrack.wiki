@@ -162,6 +162,72 @@ Methods:
 * `Build promote(String promotion)` - promotes this build to the given promotion level
 * `Build validate(String validationStamp, String validationStampStatus)` - validates the build using the given validation stamp and status - possible values for the status are: `PASSED`, `FAILED`, `DEFECTIVE`, `EXPLAINED`, `FIXED`, `INTERRUPTED`, `INVESTIGATING`, `WARNING`
 
+### Promotion level
+
+Properties:
+
+* `id` - promotion level id
+* `project` - promotion level project name
+* `branch` - promotion level branch name
+* `name` - promotion level name
+* `image` - promotion level image (see below, at _Images and documents_)
+
+Methods:
+
+* `def image(Object o)` or `def image(Object o, String contentType)` - sets the image for the promotion level (see below, at _Images and documents_)
+
+### Validation stamp
+
+Properties:
+
+* `id` - validation stamp id
+* `project` - validation stamp project name
+* `branch` - validation stamp branch name
+* `name` - validation stamp name
+* `image` - validation stamp image (see below, at _Images and documents_)
+
+Methods:
+
+* `def image(Object o)` or `def image(Object o, String contentType)` - sets the image for the validation stamp (see below, at _Images and documents_)
+
+### Images and documents
+
+Some resources can be associated with images (like promotion levels and validation stamps) and some documents can be downloaded.
+
+When uploading a document or an image, the DSL will accept any object (see below), optionally associated with a MIME content type (the content type is either read from the source object or defaults to `image/png`).
+
+The object can be any of:
+
+* a `URL` object - the MIME type and the binary content will be downloaded using the URL - the URL must be accessible anonymously
+* a `File` object - the binary content is read from the file and the MIME type must be provided
+* a valid URL string - same as an `URL` - see above
+* a file path - same as a `File` - see above
+
+For example:
+
+```groovy
+ontrack.project('project') {
+   branch('branch') {
+      promotionLevel('COPPER', 'Copper promotion') {
+         image '/path/to/local/file.png', 'image/png'
+      }
+   }
+}
+```
+
+Document and image downloads return a `Document` object with has two properties:
+
+* `content` - byte array
+* `type` - MIME content type
+
+For example, to store a promotion level's image into a file:
+
+```groovy
+File file = ...
+def promotionLevel = ontrack.promotionLevel('project', 'branch', 'COPPER')
+file.bytes = promotionLevel.image.content
+```
+
 ### Template definition
 
 Using the `template(Closure)` method on a branch, one can define the template definition for a branch.
