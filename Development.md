@@ -5,7 +5,7 @@ Following tools must be installed before you can start coding with Ontrack:
 * NodeJS (v0.10 or better) to get NPM
 * Bower: `npm -g install bower`
 * Grunt: `npm -g install grunt-cli`
-* JDK8u20 or better
+* JDK8u25 or better
 
 ### Launching the application
 
