@@ -121,6 +121,25 @@ project {
 * `Branch branch(String name, Closure closure)` - creates a branch and configures it
 * `def properties(Closure)` - configures the properties - see _Properties_ below
 * `ProjectEntityProperties properties()` - access to the properties - see _Properties_ below
+* `List<Build> search(Map form)` - search for builds in the project. Possible options are:
+  * `maximumCount` - maximum number of results to return (defaults to 10)
+  * `branchName` - regular expression for the branch a build belong to (default to none)
+  * `buildName` - regular expression for the build name (defaults to none)
+  * `promotionName` - name of a promotion level a build is promoted to (defaults to none)
+  * `validationStampName` - name of a validation stamp a build has been validated
+  to with status `PASSED` (defaults to none)
+
+Example of build searches:
+
+```groovy
+def project = ontrack.project('project', 'branch')
+// List of last builds
+def builds = project.search()
+// Last build only
+def build = project.search(maximumCount: 1)[0]
+// Last build promoted to BRONZE
+def build = project.search(promotionName: 'BRONZE', maximumCount: 1)[0]
+```  
 
 ### Branch
 
