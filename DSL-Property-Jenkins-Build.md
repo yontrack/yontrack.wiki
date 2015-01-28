@@ -1,5 +1,3 @@
-#### Jenkins build property
-
 For a `Build` only:
 
 * `def jenkinsBuild(String configuration, String job, int buildNumber)` - sets the _Jenkins build property_ on an existing build. For example:

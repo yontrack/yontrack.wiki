@@ -1,5 +1,3 @@
-## Git branch
-
 `def gitBranch(String branch, Map<String, ?> params = [:])` - in `Branch` only.
 
 Defines the Git properties for an Ontrack branch. `branch` is the name of the Git branch. Possible parameters are:

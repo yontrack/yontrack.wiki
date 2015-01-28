@@ -1,5 +1,3 @@
-#### Label / release
-
 A label or release can be attached to a build using:
 
 `def label(String name)`
