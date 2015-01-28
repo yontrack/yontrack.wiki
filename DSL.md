@@ -305,10 +305,14 @@ The `ProjectEntityProperties` returned by the `properties()` method have the fol
 
 List of all properties:
 
-* [GitHub Project](DSL Property GitHub Project)
-* [Git Branch](DSL Property Git Branch)
-* [Jenkins build property](DSL Property Jenkins Build)
-* [Label Build](DSL Property Label Build)
+* for projects:
+  * [GitHub Project](DSL Property GitHub Project)
+  * [Subversion Project](DSL Property Subversion Project)
+* for branches:
+  * [Git Branch](DSL Property Git Branch)
+* for builds:
+  * [Label Build](DSL Property Label Build)
+  * [Jenkins build property](DSL Property Jenkins Build)
 
 ## DSL samples
 
