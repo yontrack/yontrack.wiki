@@ -310,6 +310,7 @@ List of all properties:
   * [Subversion Project](DSL Property Subversion Project)
 * for branches:
   * [Git Branch](DSL Property Git Branch)
+  * [Subversion Branch](DSL Property Subversion Branch)
 * for builds:
   * [Label Build](DSL Property Label Build)
   * [Jenkins build property](DSL Property Jenkins Build)
