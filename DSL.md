@@ -160,7 +160,7 @@ Methods:
 * `List<Build> standardFilter(Map<String, ?> filterConfig)` - runs a standard filter
 * `List<Build> getLastPromotedBuilds()` - runs the "last promoted builds" filter
 * `def template(Closure closure)` - configure the branch as a template definition - see _Template definition_ below
-* `Branch instance(String sourceName, Map<String, String> params)` - creates a new branch from this branch template
+* `Branch instance(String sourceName, Map<String, String> params)` - creates or updates a new branch from this branch template - see _Template definition_ below
 * `def sync()` - synchronises the branch template with its associated instances. Will fail if this branch is not a template
 * `def properties(Closure)` - configures the properties - see _Properties_ below
 * `ProjectEntityProperties properties()` - access to the properties - see _Properties_ below
@@ -263,6 +263,21 @@ template {
 * `def parameter(String name, String description = '', String expression = '')` — defines a parameter for the template, with an optional expression based on a source name
 
 * `def fixedSource(String... names)` — sets a synchronisation source on the template, based on a fixed list of names
+
+You can then use this branch definition in order to generate or update branches from it:
+
+```groovy
+// Create a template
+ontrack.branch('project', 'template') {
+   template {
+      parameter 'gitBranch', 'Name of the Git branch', 'release/${sourceName}'
+   }
+}
+// Creates or updates the TEST instance
+ontrack.branch('project', 'template').instance 'TEST', [
+   gitBranch: 'my-branch'
+]
+```
 
 ### Configuration
 
