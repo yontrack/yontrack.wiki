@@ -281,9 +281,19 @@ ontrack.branch('project', 'template').instance 'TEST', [
 
 ### Configuration
 
-* `def gitHub(Map<String, ?> parameters, String name)` - creates a GitHub configuration
+In order to add/update a configuration, use the `configure` block and one
+of those DSL methods:
 
-* `def jenkins(String name, String url, String user = '', String password = '')` - creates a Jenkins configuration
+* [GitHub configuration](DSL Config GitHub)
+* [Jenkins configuration](DSL Config Jenkins)
+
+For example, to define a GitHub configuration:
+
+```groovy
+ontrack.configure {
+   gitHub 'nemerosa/ontrack'
+}
+```
 
 ### Properties
 
