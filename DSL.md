@@ -285,6 +285,7 @@ In order to add/update a configuration, use the `configure` block and one
 of those DSL methods:
 
 * [GitHub configuration](DSL Config GitHub)
+* [Subversion configuration](DSL Config Subversion)
 * [Jenkins configuration](DSL Config Jenkins)
 
 For example, to define a GitHub configuration:
