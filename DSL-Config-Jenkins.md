@@ -1,5 +1,18 @@
+Access to [Jenkins](Working with Jenkins) is done through the configurations:
+
 `def jenkins(String name, String url, String user = '', String password = '')`
 
-Creates a Jenkins configuration
+The list of Jenkins configurations is accessible:
+
+`List<String> getJenkins()`
+
+Example:
+
+```groovy
+ontrack.configure {
+   jenkins 'Jenkins', 'http://jenkins'
+}
+assert ontrack.config.jenkins.find { it == 'Jenkins' } != null
+```
 
 [Go back to the DSL](DSL)
