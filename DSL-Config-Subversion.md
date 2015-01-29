@@ -30,5 +30,16 @@ Some parameters, like `url` are required. List of parameters is:
 * browserForChange - none by default
 * indexationInterval - 0 by default
 * indexationStart - revision to start the indexation from (1 by default)
+* issueServiceConfigurationIdentifier - identifier for the issue service (optional)
+
+Example of issue link (with JIRA):
+
+```groovy
+ontrack.configure {
+   jira 'MyJIRAConfig', 'http://jira'
+   svn 'myconfig', url: 'https://myhost/repo', issueServiceConfigurationIdentifier: 'jira:MyJIRAConfig'
+}
+
+```
 
 [Go back to the DSL](DSL)
