@@ -1,6 +1,6 @@
 `def gitBranch(String branch, Map<String, ?> params = [:])` - in `Branch` only.
 
-Defines the Git properties for an Ontrack branch. `branch` is the name of the Git branch. Possible parameters are:
+Defines the [Git properties](Working with Git) for an Ontrack branch. `branch` is the name of the Git branch. Possible parameters are:
 
 * `buildCommitLink.id` & `buildCommitLink.data` are the definition of the link between the Ontrack builds and the Git commits. See the samples below.
 
