@@ -7,6 +7,7 @@ List of all DSL properties:
   * [Git Branch](DSL Property Git Branch)
   * [Subversion Branch](DSL Property Subversion Branch)
   * [Subversion Validator for Issues](DSL Property Subversion Validator Issues Branch)
+  * [Subversion Sync](DSL Property Branch Subversion Sync)
 * for builds:
   * [Label Build](DSL Property Label Build)
   * [Jenkins build property](DSL Property Jenkins Build)
