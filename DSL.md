@@ -303,18 +303,7 @@ The `ProjectEntityProperties` returned by the `properties()` method have the fol
 * `def property(String type, data)` - sets or edits the value for the property of type `type`
 * `def property(String type)` - gets the value for a property. Fails if the property is not defined
 
-List of all properties:
-
-* for projects:
-  * [GitHub Project](DSL Property GitHub Project)
-  * [Subversion Project](DSL Property Subversion Project)
-* for branches:
-  * [Git Branch](DSL Property Git Branch)
-  * [Subversion Branch](DSL Property Subversion Branch)
-  * [Subversion Validator for Issues](DSL Property Subversion Validator Issues Branch)
-* for builds:
-  * [Label Build](DSL Property Label Build)
-  * [Jenkins build property](DSL Property Jenkins Build)
+[List of all properties](DSL All Properties).
 
 ## DSL samples
 
