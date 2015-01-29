@@ -11,5 +11,7 @@ List of all DSL properties:
 * for builds:
   * [Label Build](DSL Property Label Build)
   * [Jenkins build property](DSL Property Jenkins Build)
+* misc:
+  * [Links](DSL Property Links)
 
 [Go back to the DSL](DSL)
