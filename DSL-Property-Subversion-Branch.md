@@ -12,16 +12,16 @@ Example:
 
 ```groovy
 ontrack.project('project') {
-   properties {
+   config {
        svn 'myconfig', '/project/trunk'
    }
    branch('mybranch') {
-       properties {
+      config {
            svn '/project/branches/mybranch', '/project/tags/{build:mybranch-*}'
        }
    }
 }
-def cfg = ontrack.branch('project', 'mybranch').properties.svn
+def cfg = ontrack.branch('project', 'mybranch').config.svn
 assert cfg.branchPath == '/project/branches/mybranch'
 assert cfg.buildPath == '/project/tags/{build:mybranch-*}'
 ```

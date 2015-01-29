@@ -14,7 +14,7 @@ Examples:
 ```groovy
 ontrack.branch('project') {
    branch('1.0') {
-      properties {
+      config {
          gitBranch 'release/1.0'
       }
    }
@@ -26,7 +26,7 @@ ontrack.branch('project') {
 ```groovy
 ontrack.branch('project') {
    branch('1.0') {
-      properties {
+      config {
          gitBranch 'release/1.0', [
             buildCommitLink: [
                id: 'commit',
@@ -45,7 +45,7 @@ ontrack.branch('project') {
 ```groovy
 ontrack.branch('project') {
    branch('1.0') {
-      properties {
+      config {
          gitBranch 'release/1.0', [
             buildCommitLink: [
                id: 'tagPattern',

@@ -11,12 +11,12 @@ Example:
 ```groovy
 // Associates a project with a 'myconfig' SVN configuration
 ontrack.project('project') {
-   properties {
+   config {
        svn 'myconfig', '/project/trunk'
    }
 }
 // Gets the SVN configuration
-def cfg = ontrack.project('project').properties.svn
+def cfg = ontrack.project('project').config.svn
 assert cfg.configuration.name == 'myconfig'
 assert cfg.projectPath == '/project/trunk'
 ```

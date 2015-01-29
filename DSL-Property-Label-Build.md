@@ -5,7 +5,7 @@ A label or release can be attached to a build using:
 For example:
 
 ```groovy
-ontrack.build('project', 'branch', 'build').properties {
+ontrack.build('project', 'branch', 'build').config {
    label 'RC1'
 }
 ```
@@ -13,7 +13,7 @@ ontrack.build('project', 'branch', 'build').properties {
 To get the label associated with a build:
 
 ```groovy
-def name = ontrack.build('project', 'branch', 'build').properties.label
+def name = ontrack.build('project', 'branch', 'build').config.label
 assert name == 'RC1'
 ```
 

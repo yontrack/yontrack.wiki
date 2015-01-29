@@ -366,7 +366,7 @@ Creating a branch template and an instance out of it:
 ```groovy
 // Branch template definition
 ontrack.project(project) {
-   properties {
+   config {
       gitHub 'ontrack'
    }
    branch('template') {
@@ -374,7 +374,7 @@ ontrack.project(project) {
       promotionLevel 'BRONZE', 'Bronze promotion'
       validationStamp 'SMOKE', 'Smoke tests'
       // Git branch
-      properties {
+      config {
          gitBranch '${gitBranch}'
       }
       // Template definition

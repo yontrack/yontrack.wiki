@@ -8,7 +8,7 @@ ontrack.configure {
    jenkins 'Local', 'http://localhost:8080/jenkins'
 }
 // Associates an existing build to a Jenkins build
-ontrack.build('project', 'branch', 'build').properties {
+ontrack.build('project', 'branch', 'build').config {
    jenkinsBuild 'Local', 'MyJob', 12
 }
 ```
@@ -16,7 +16,7 @@ ontrack.build('project', 'branch', 'build').properties {
 * `def getJenkinsBuild()` - gets the _Jenkins build property_ on an existing build. See the sample below for its properties:
 
 ```groovy
-def property = ontrack.build('project', 'branch', 'build').properties.jenkinsBuild
+def property = ontrack.build('project', 'branch', 'build').config.jenkinsBuild
 println property.configuration.name // Name of the Jenkins configuration in Ontrack
 println property.configuration.url // URL of the Jenkins configuration
 println property.job // Jenkins job name
