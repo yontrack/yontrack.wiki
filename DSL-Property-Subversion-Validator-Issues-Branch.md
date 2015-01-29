@@ -1,4 +1,4 @@
-One can associate a validator to a Subversion-enabled branch in order to validate if there are some anomalies for the issues in the change logs.
+One can associate a validator to a [Subversion-enabled branch](Working with Subversion) in order to validate if there are some anomalies for the issues in the change logs.
 
 `def svnValidatorClosedIssues(Collection<String> closedStatuses)`
 
@@ -27,3 +27,5 @@ ontrack.project('project') {
 }
 assert ontrack.branch('project', 'test').config.svnValidatorClosedIssues.closedStatuses == ['Closed']
 ```
+
+[Go back to the DSL](DSL)
