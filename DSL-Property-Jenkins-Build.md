@@ -1,26 +1,60 @@
-For a `Build` only:
+For builds, promotion runs and validation runs, it is possible to attach a reference to a Jenkins build:
 
 * `def jenkinsBuild(String configuration, String job, int buildNumber)` - sets the _Jenkins build property_ on an existing build. For example:
 
+or to get the job reference:
+
+`def getJenkinsBuild()`
+
+Example:
+
 ```groovy
-// Creates a Jenkins configuration
 ontrack.configure {
-   jenkins 'Local', 'http://localhost:8080/jenkins'
+   jenkins 'Jenkins', 'http://jenkins'
 }
-// Associates an existing build to a Jenkins build
-ontrack.build('project', 'branch', 'build').config {
-   jenkinsBuild 'Local', 'MyJob', 12
+def name = uid('P')
+def project = ontrack.project(name)
+def branch = project.branch('test') {
+   promotionLevel('COPPER')
+   validationStamp('TEST')
 }
-```
+def build = branch.build('1') {
+   config {
+       jenkinsBuild 'Jenkins', 'MyBuild', 1
+   }
+   promote('COPPER') {
+       config {
+           jenkinsBuild 'Jenkins', 'MyPromotion', 1
+       }
+   }
+   validate('TEST') {
+       config {
+           jenkinsBuild 'Jenkins', 'MyValidation', 1
+       }
+   }
+}
 
-* `def getJenkinsBuild()` - gets the _Jenkins build property_ on an existing build. See the sample below for its properties:
+def j = ontrack.build(name, 'test', '1').config.jenkinsBuild
+assert j.configuration.name == 'Jenkins'
+assert j.job == 'MyBuild'
+assert j.build == 1
+assert j.url == 'http://jenkins/job/MyBuild/1'
 
-```groovy
-def property = ontrack.build('project', 'branch', 'build').config.jenkinsBuild
-println property.configuration.name // Name of the Jenkins configuration in Ontrack
-println property.configuration.url // URL of the Jenkins configuration
-println property.job // Jenkins job name
-println property.build // Build number (integer)
+// Promotion run build
+
+j = ontrack.build(name, 'test', '1').promotionRuns[0].config.jenkinsBuild
+assert j.configuration.name == 'Jenkins'
+assert j.job == 'MyPromotion'
+assert j.build == 1
+assert j.url == 'http://jenkins/job/MyPromotion/1'
+
+// Validation run build
+
+j = ontrack.build(name, 'test', '1').validationRuns[0].config.jenkinsBuild
+assert j.configuration.name == 'Jenkins'
+assert j.job == 'MyValidation'
+assert j.build == 1
+assert j.url == 'http://jenkins/job/MyValidation/1'
 ```
 
 Note that [folders](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Folders+Plugin) are supported by given the full job name. For example, the job name to give to the job in _A > B > C_ would be `A/job/B/job/C`.
