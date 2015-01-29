@@ -311,6 +311,7 @@ List of all properties:
 * for branches:
   * [Git Branch](DSL Property Git Branch)
   * [Subversion Branch](DSL Property Subversion Branch)
+  * [Subversion Validator for Issues](DSL Property Subversion Validator Issues Branch)
 * for builds:
   * [Label Build](DSL Property Label Build)
   * [Jenkins build property](DSL Property Jenkins Build)
