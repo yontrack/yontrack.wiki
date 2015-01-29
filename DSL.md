@@ -178,8 +178,10 @@ Properties:
 
 Methods:
 
-* `Build promote(String promotion)` - promotes this build to the given promotion level
-* `Build validate(String validationStamp, String validationStampStatus)` - validates the build using the given validation stamp and status - possible values for the status are: `PASSED`, `FAILED`, `DEFECTIVE`, `EXPLAINED`, `FIXED`, `INTERRUPTED`, `INVESTIGATING`, `WARNING`
+* `PromotionRun promote(String promotion)` - promotes this build to the given promotion level
+* `ValidationRun validate(String validationStamp, String validationStampStatus)` - validates the build using the given validation stamp and status - possible values for the status are: `PASSED`, `FAILED`, `DEFECTIVE`, `EXPLAINED`, `FIXED`, `INTERRUPTED`, `INVESTIGATING`, `WARNING`
+* `List<PromotionRun> getPromotionRuns()`- list of promotion runs for this build
+* `List<ValidationRun> getValidationRuns()` - list of validation for this build
 
 ### Promotion level
 
@@ -208,6 +210,45 @@ Properties:
 Methods:
 
 * `def image(Object o)` or `def image(Object o, String contentType)` - sets the image for the validation stamp (see below, at _Images and documents_)
+
+### Promotion runs
+
+You can get a promotion run by promoting a build:
+
+```groovy
+def run = ontrack.build('project', 'branch', '1').promote('BRONZE')
+assert run.promotionLevel.name == 'BRONZE'
+```
+
+Or by getting the list of promotion runs for a build:
+
+```groovy
+def runs = ontrack.build('project', 'branch', '1').promotionRuns
+assert runs.size() == 1
+assert runs[0].promotionLevel.name == 'BRONZE'
+```
+
+### Validation runs
+
+You can get a validation run by validating a build:
+
+```groovy
+def run = ontrack.build(branch.project, branch.name, '2').validate('SMOKE', 'FAILED')
+assert run.validationStamp.name == 'SMOKE'
+assert run.validationRunStatuses[0].statusID.id == 'FAILED'
+assert run.validationRunStatuses[0].statusID.name == 'Failed'
+assert run.status == 'FAILED'
+```
+
+Or by getting the list of validation runs for a build:
+
+```groovy
+def runs = ontrack.build(branch.project, branch.name, '2').validationRuns
+assert runs.size() == 1
+assert runs[0].validationStamp.name == 'SMOKE'
+assert runs[0].validationRunStatuses[0].statusID.id == 'FAILED'
+assert runs[0].status == 'FAILED'
+```
 
 ### Images and documents
 
