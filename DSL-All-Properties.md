@@ -10,6 +10,7 @@ List of all DSL properties:
   * [Subversion Branch](DSL Property Subversion Branch)
   * [Subversion Validator for Issues](DSL Property Subversion Validator Issues Branch)
   * [Subversion Sync](DSL Property Branch Subversion Sync)
+  * [Artifactory Sync](DSL Property Branch Artifactory Sync)
 * for builds:
   * [Label Build](DSL Property Label Build)
 * misc:
