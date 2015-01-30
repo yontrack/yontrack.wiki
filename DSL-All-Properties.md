@@ -11,8 +11,9 @@ List of all DSL properties:
   * [Subversion Sync](DSL Property Branch Subversion Sync)
 * for builds:
   * [Label Build](DSL Property Label Build)
-  * [Jenkins build property](DSL Property Jenkins Build)
 * misc:
   * [Links](DSL Property Links)
+  * [Jenkins job property](DSL Property Jenkins Job)
+  * [Jenkins build property](DSL Property Jenkins Build)
 
 [Go back to the DSL](DSL)

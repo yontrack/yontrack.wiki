@@ -1,8 +1,8 @@
 For builds, promotion runs and validation runs, it is possible to attach a reference to a Jenkins build:
 
-* `def jenkinsBuild(String configuration, String job, int buildNumber)` - sets the _Jenkins build property_ on an existing build. For example:
+* `def jenkinsBuild(String configuration, String job, int buildNumber)`
 
-or to get the job reference:
+or to get the build reference:
 
 `def getJenkinsBuild()`
 
@@ -57,6 +57,8 @@ assert j.build == 1
 assert j.url == 'http://jenkins/job/MyValidation/1'
 ```
 
-Note that [folders](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Folders+Plugin) are supported by given the full job name. For example, the job name to give to the job in _A > B > C_ would be `A/job/B/job/C`.
+Note that [folders](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Folders+Plugin) are supported by given the full job name. For example, the job name to give to the job in _A > B > C_ would be `A/job/B/job/C` or even `A/B/C`.
+
+See also the [Jenkins job property](DSL Property Jenkins Job).
 
 [Go back to the DSL](DSL)
