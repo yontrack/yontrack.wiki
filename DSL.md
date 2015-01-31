@@ -161,6 +161,14 @@ Methods:
 * `List<Build> getLastPromotedBuilds()` - runs the "last promoted builds" filter
 * `def template(Closure closure)` - configure the branch as a template definition - see _Template definition_ below
 * `Branch instance(String sourceName, Map<String, String> params)` - creates or updates a new branch from this branch template - see _Template definition_ below
+* `def unlink()` - disconnects the branch template instance from its template:
+
+```groovy
+ontrack.branch('project', 'test').type == 'TEMPLATE_INSTANCE'
+ontrack.branch('project', 'test').unlink()
+ontrack.branch('project', 'test').type == 'CLASSIC'
+```
+
 * `def sync()` - synchronises the branch template with its associated instances. Will fail if this branch is not a template
 * `def properties(Closure)` - configures the properties - see _Properties_ below
 * `ProjectEntityProperties properties()` - access to the properties - see _Properties_ below
