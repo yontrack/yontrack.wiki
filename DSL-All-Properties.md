@@ -13,6 +13,7 @@ List of all DSL properties:
   * [Artifactory Sync](DSL Property Branch Artifactory Sync)
 * for builds:
   * [Label Build](DSL Property Label Build)
+  * [Git Commit](DSL Property Build Git Commit)
 * misc:
   * [Links](DSL Property Links)
   * [Jenkins job property](DSL Property Jenkins Job)
