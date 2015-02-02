@@ -1,5 +1,6 @@
 * [[Managing the projects]]
 * [[Managing the branches]]
 * [[Managing the builds]]
+* [[Working with change logs]]
 * [[DSL]]
 * [[Administration]]
