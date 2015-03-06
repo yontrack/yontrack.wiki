@@ -25,20 +25,40 @@ The list of issues associated with the commits between the two build boundaries 
 
 The list of file changes between the two build boundaries is displayed here:
 
-
+![Change log files](changelog.files.png)
 
 Each file change is associated with the corresponding changes. This includes the list of revisions for Subversion:
 
 
 
-Additionally, you can define filters on the file changes, in order to quickly have access to a list of files impacted by the change log.
+Additionally, you can define filters on the file changes, in order to have access to a list of files impacted by the change log.
 
-By entering a ANT-like pattern, you can select only the matching file paths:
+By entering a ANT-like pattern, you can display the file paths which match:
 
+![Change log files filter](changelog.files.quickfilter.png)
 
-By clicking on the _Edit_ button, you have a dialog box which allows you to define:
+For more complex selections, you can clock on the _Edit_ button and you'll have a dialog box which allows you to define:
 
 * a name for your filter
 * a list of ANT-like patterns to match
 
+![Change log files filter dialog](changelog.files.filterdialog.png)
+
 If you are authorised, you can also save this filter for the project, allowing its selection by all users.
+
+![Change log files filter share](changelog.files.filtershare.png)
+
+In the list of filters, you find the filters you have defined and the ones which have been shared for the whole project. The latter ones are marked with an asterisk (*):
+
+![Change log files filter shared](changelog.files.filtershared.png)
+
+You can update and delete filters. Note that the shared filters won't be actually updated or deleted, unless you are authorised.
+
+Finally, you can get the unified diff for the selected filter by clicking on the _Diff_ button:
+
+![Change log files filter diff](changelog.files.filterdiff.png)
+
+This will display a dialog with:
+
+* the unified diff you can copy
+* a permalink which allows you download the diff from another source
