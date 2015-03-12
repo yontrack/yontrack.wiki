@@ -4,4 +4,5 @@
 * [[Managing the builds]]
 * [[Working with change logs]]
 * [[DSL]]
+* [[Monitoring]]
 * [[Administration]]
