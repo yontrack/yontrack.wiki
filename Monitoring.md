@@ -36,7 +36,7 @@ Provided by Spring Boot:
 Provided by Ontrack:
 
 * `ontrack.job-category.Category.*` - [timer metrics](https://dropwizard.github.io/metrics/3.1.0/manual/core/#timers) for the jobs in a given category (for example: `ontrack.counter.job-category.SVNIndexLatest`)
-* `ontrack.job` - [timer metrics](https://dropwizard.github.io/metrics/3.1.0/manual/core/#timers) for all the jobs
+* `ontrack.job.*` - [timer metrics](https://dropwizard.github.io/metrics/3.1.0/manual/core/#timers) for all the jobs
 * `ontrack.counter.job-category.Category.count` - number of _running_ jobs in this category
 * `ontrack.counter.job.count` - number of _running_ jobs
 
