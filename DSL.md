@@ -170,6 +170,7 @@ ontrack.branch('project', 'test').type == 'CLASSIC'
 ```
 
 * `def sync()` - synchronises the branch template with its associated instances. Will fail if this branch is not a template
+* `def syncInstance()` - synchronises the branch instance with its associated template. Will fail if this branch is not a template instance.
 * `def properties(Closure)` - configures the properties - see _Properties_ below
 * `ProjectEntityProperties properties()` - access to the properties - see _Properties_ below
 
