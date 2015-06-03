@@ -2,6 +2,7 @@
 * [[Managing the projects]]
 * [[Managing the branches]]
 * [[Managing the validation stamps]]
+* [[Managing the promotion levels]]
 * [[Managing the builds]]
 * [[Working with change logs]]
 * [[DSL]]
