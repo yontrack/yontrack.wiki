@@ -5,6 +5,7 @@ List of all DSL properties:
   * [Git Project](DSL Property Git Project)
   * [Subversion Project](DSL Property Subversion Project)
   * [JIRA Follow Links](DSL Property Project JIRA Follow Links)
+  * [Auto validation stamps](DSL Property Auto Validation Stamps)
 * for branches:
   * [Git Branch](DSL Property Git Branch)
   * [Subversion Branch](DSL Property Subversion Branch)
