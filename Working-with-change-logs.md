@@ -62,3 +62,7 @@ This will display a dialog with:
 
 * the unified diff you can copy
 * a permalink which allows you download the diff from another source
+
+## See also
+
+* [DSL Change log](DSL Change log)

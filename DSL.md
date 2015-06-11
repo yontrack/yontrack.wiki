@@ -192,6 +192,8 @@ Methods:
 * `List<PromotionRun> getPromotionRuns()`- list of promotion runs for this build
 * `List<ValidationRun> getValidationRuns()` - list of validation for this build
 
+In order to get the change log between two builds, look at the documentation in [DSL Change log](DSL Change log).
+
 ### Promotion level
 
 Properties:
@@ -434,4 +436,5 @@ ontrack.branch(project, 'template').instance 'TEST', [
 
 ## See also
 
+* [DSL Change log](DSL Change log)
 * The [Ontrack Jenkins plug-in](https://github.com/nemerosa/ontrack-jenkins)
