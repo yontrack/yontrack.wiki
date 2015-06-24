@@ -20,6 +20,7 @@ List of all DSL properties:
 * misc:
   * [Links](DSL Property Links)
   * [Messages](DSL Property Message)
+  * [Meta Information](DSL Property Meta Information)
   * [Jenkins job property](DSL Property Jenkins Job)
   * [Jenkins build property](DSL Property Jenkins Build)
 

@@ -5,6 +5,7 @@ Some _properties_ can be associated with the different [entities](Model) in Ontr
 ### Global properties
 
 * [Message](Message property)
+* [Meta information](Meta information property)
 
 ## See also
 
