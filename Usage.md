@@ -4,6 +4,7 @@
 * [[Managing the validation stamps]]
 * [[Managing the promotion levels]]
 * [[Managing the builds]]
+* [[Using properties]]
 * [[Working with change logs]]
 * [[DSL]]
 * [[Monitoring]]

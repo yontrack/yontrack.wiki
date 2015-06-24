@@ -19,6 +19,7 @@ List of all DSL properties:
   * [Auto promotion](DSL Property Auto Promotion)
 * misc:
   * [Links](DSL Property Links)
+  * [Messages](DSL Property Message)
   * [Jenkins job property](DSL Property Jenkins Job)
   * [Jenkins build property](DSL Property Jenkins Build)
 
