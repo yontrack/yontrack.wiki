@@ -25,26 +25,20 @@ This allows to keep any previous meta information property and to specify links 
 To get the meta information, for example on the previous build:
 
 ```groovy
-assert ontrack.build('project', 'branch', '1').config.metaInfo == [
-                [
-                        name : 'name1',
-                        value: 'value1',
-                        link : null,
-                        category: null,
-                ],
-                [
-                        name : 'name2',
-                        value: 'value2',
-                        link : 'http://link2',
-                        category: null,
-                ],
-                [
-                        name : 'name3',
-                        value: 'value3',
-                        link : 'http://link3',
-                        category: 'Category',
-                ],
-        ]
+def list = ontrack.build('project', 'branch', '1').config.metaInfo
+assert list.size() == 3
+assert list[0].name = 'name1'
+assert list[0].value = 'value1'
+assert list[0].link = null
+assert list[0].category = null
+assert list[1].name = 'name2'
+assert list[1].value = 'value2'
+assert list[1].link = 'http://link2'
+assert list[1].category = null
+assert list[2].name = 'name3'
+assert list[2].value = 'value3'
+assert list[2].link = 'http://link3'
+assert list[2].category = 'Category'
 ```
 
 ## See also
