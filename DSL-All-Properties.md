@@ -15,6 +15,7 @@ List of all DSL properties:
 * for builds:
   * [Label Build](DSL Property Label Build)
   * [Git Commit](DSL Property Build Git Commit)
+  * [Build links](DSL Property Build Links)
 * for promotion levels:
   * [Auto promotion](DSL Property Auto Promotion)
 * misc:
