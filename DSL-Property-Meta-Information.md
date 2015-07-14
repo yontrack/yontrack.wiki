@@ -16,6 +16,7 @@ The following method is the preferred one:
 ontrack.build('project', 'branch', '1').config {
    metaInfo 'name1', 'value1'
    metaInfo 'name2', 'value2', 'http://link2'
+   metaInfo 'name3', 'value3', 'http://link3', 'Category'
 }
 ```
 
@@ -29,11 +30,19 @@ assert ontrack.build('project', 'branch', '1').config.metaInfo == [
                         name : 'name1',
                         value: 'value1',
                         link : null,
+                        category: null,
                 ],
                 [
                         name : 'name2',
                         value: 'value2',
                         link : 'http://link2',
+                        category: null,
+                ],
+                [
+                        name : 'name3',
+                        value: 'value3',
+                        link : 'http://link3',
+                        category: 'Category',
                 ],
         ]
 ```
