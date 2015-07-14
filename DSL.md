@@ -351,6 +351,20 @@ ontrack.configure {
 }
 ```
 
+### SCM extensions
+
+If a SCM (Subversion or Git) is correctly configured on a branch, it is possible to download some files.
+
+> This is allowed only for the project owner.
+
+For example, the following call:
+
+```groovy
+def text = ontrack.branch('project', 'branch').download('folder/subfolder/path.txt')
+```
+
+will download the `folder/subfolder/path.txt` file from the corresponding SCM branch. A `OTNotFoundException` exception is thrown if the file cannot be found.
+
 ### Properties
 
 The `ProjectEntityProperties` returned by the `properties()` method have the following methods, but most of time, specific DSL will be used (see after the list of methods below):
