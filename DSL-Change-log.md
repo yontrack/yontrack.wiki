@@ -63,6 +63,27 @@ Each item in the `issues` collection has the following properties:
 
 > Note that this covers only the common attributes provided by Ontrack - additional properties are also available for a specific SCM.
 
+## Exporting the change log
+
+The change log can also be exported as text (HTML and Markdown are also available):
+
+```
+String text = changeLog..exportIssues(
+        format: 'text',
+        groups: [
+                'Bugs'        : ['defect'],
+                'Features'    : ['feature'],
+                'Enhancements': ['enhancement'],
+        ],
+        exclude: ['design', 'delivery']
+)
+```
+
+* `format` can be one of `text` (default), `html` or `markdown`
+* `groups` allows to group issues per type. If not defined, no grouping is done
+* `exclude` defines the types of issues to not include in the change log
+* `altGroup` defaults to _Other_ and is the name of the group where remaining issues do not fit.
+
 ## File changes
 
 The list of file changes can be accessed using the `files` property:
