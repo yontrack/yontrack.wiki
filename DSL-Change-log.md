@@ -68,7 +68,7 @@ Each item in the `issues` collection has the following properties:
 The change log can also be exported as text (HTML and Markdown are also available):
 
 ```
-String text = changeLog..exportIssues(
+String text = changeLog.exportIssues(
         format: 'text',
         groups: [
                 'Bugs'        : ['defect'],
