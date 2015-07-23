@@ -1,95 +1,81 @@
 ### Type of tests
 
-* _unit tests_ are always run. Unit tests should not access resources not load the application context (think: fast!)
-* _integration tests_ are run using the `integrationTest` task. They can access resources or load the application context
-* _acceptance tests_ are run using the `acceptanceTest` task and are hosted in the `ontrack-acceptance` module. They can be run in _local_, _docker_ or _remote_ mode.
+* _unit tests_ are always run and should not access resources not load the application context (think: fast!)
+* _integration tests_ can access resources or load the application context.
+* _acceptance tests_ are run against the deployed and running application.
 
-### Running the tests locally
+### Running the unit and integration tests
 
 In order to run the _unit tests_ only:
 
     ./gradlew test
-    
+
 In order to add the _integration tests_:
 
     ./gradlew integrationTest
-    
-The acceptance tests need to run against a _deployed_ instance of _ontrack_. The `ontrack.url` system property or
-`ONTRACK_URL` environment variable must be set to the base URL of the deployed application.
 
-For example, to test against the application deployed at http://localhost:8080
+From your IDE, you can launch both unit and integration tests using the default JUnit integration.
 
-    ./gradlew acceptanceTest -Dontrack.url=http://localhost:8080
+### Acceptance tests
 
-### Local acceptance tests
+#### On the command line
 
-Additionally, it is possible to launch automatically a local server on port 9999 by using the 
-`localAcceptanceTest` task:
- 
-    ./gradlew build localAcceptanceTest
+> This requires Docker to be installed and correctly configured.
 
-This task will:
+The application can be deployed on a local Docker container, running on SSL with a self signed certificate, and
+tested by running all the acceptance tests:
 
-1. get the `ontrack-ui` executable JAR
-1. run the `ontrack-ui` executable JAR with the `acceptance` Spring profile
-1. run the acceptance tests on this local server, at URL http://localhost:9999 (see below)
-1. shutdown the local server
+```bash
+./gradlew ciAcceptanceTest
+```
 
-Note that it is required that the `build` task is executed before.
+When using a Docker machine, you will have to specify the Docker host:
 
-The port can be configured using the `ontrackPort` Gradle property (for example: `-PontrackPort=8081`).
+```bash
+./gradlew build
+./gradlew ciAcceptanceTest -PacceptanceOntrackHost=`docker-machine ip build`
+```
 
-### Docker acceptance tests
+where `build` is the name of the Docker machine.
 
-In order to test Ontrack in real conditions, with the application being hosted behind a SSL nginx proxy,
-one can use Docker.
+If the Docker container used for the tests must be kept, add the `-x ciDockerStop` to the arguments.
 
-Install Docker or Boot2Docker (for MacOS or Windows).
+> To only deploy the application in a container without launching any test, you can also run `./gradlew build ciDockerStart`.
 
-Make sure to build the application, by using either:
+#### From the IDE
 
-	./gradlew build
-	
-or:
+In order to develop or test acceptance tests, you might want to run them from your IDE.
 
-	./gradlew release
+1. Make sure you have a running application somewhere, either by [launching it from your IDE](Development) or by running `ciDockerStart` (see previous section).
 
-Then, just run the test by using:
+2. Launch all, some or one test in the `ontrack-acceptance` module after having set the following system properties:
 
-	cd ontrack-delivery
-	./dev-docker-acceptance.sh
+  * `ontrack.url` - the URL of the running application to test
+  * `ontrack.disableSsl` - `true` if the server is running with a self signed certificate, and if you're using `https`
 
-This will:
+#### Standalone mode
 
-1. get the Ontrack JAR file and Ontrack Acceptance JAR from your workspace
-1. setup some Docker containers for running Ontrack and a nginx proxy
-1. run the acceptance tests against the nginx proxy
-1. remove the containers
+For testing `ontrack` in real mode, with the application to test deployed on a remote machine, it is needed to be
+able to run acceptance tests in standalone mode, without having to check the code out and to build it.
 
-If you want to keep the containers after the tests have been run, just add the `--keep` flag.
+> Running the acceptance tests using the `ciAcceptanceTest` Gradle task remains the easiest way.
 
-If you just want to setup the containers, without running the acceptance tests, just add the `--dry-run` flag.
+The acceptance tests are packaged as a standalone JAR, that contains all the dependencies.
 
-### Remote acceptance tests
+To run the acceptance tests, you need a JDK8 and you have to run the JAR using:
 
-To run the acceptance tests against a remote server, you can either use:
+```bash
+java -jar ontrack-acceptance.jar <options>
+```
 
-	./gradlew acceptanceTest -Dontrack.url=https://host
+The options are:
 
-or:
+* `--option.url=<url>` to specify the `<url>` where `ontrack` is deployed. It defaults to http://localhost:8080
+* `--option.admin=<password>` to specify the administrator password. It defaults to `admin`.
+* `--option.context=<context>` can be specified several time to define the context(s) the acceptance tests are running
+in (like `--option.context=production` for example). According to the context, some test can be excluded from the run.
 
-	./gradlew build
-	# or ./gradlew :ontrack-acceptance:build
-	cd ontrack-delivery
-	./acceptance.sh --ontrack-url=https://host --jar=../ontrack-acceptance/build/libs/ontrack-acceptance-*.jar
-
-An `ontrack-acceptance.xml` JUnit XML file will be created locally.
-
-Note that the test can be configured with the following optional flags:
-
-* `--no-ssl` - if the remote application is accessible through https without a proper certificate, this will disable SSL checks
-* `--ontrack-password` - to set the password of the `admin` user for some tests
-* `--ontrack-context` - set to `production` to enable only production-ready tests (tests that do not change any state)
+The results of the tests is written as a JUnit XML file, `ontrack-acceptance.xml`.
 
 ### Developing tests
 
