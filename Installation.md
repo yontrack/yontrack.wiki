@@ -1,16 +1,71 @@
-## Dependencies
+There are several ways to install Ontrack.
 
-* (required) JDK8
-* (optional) Git - to support Git-based projects and branches
+## Docker installation
 
-## Installation modes
+> To be documented.
 
-* [[Installation using Ansible]] - _not available yet_
-* [[Manual installation]] - how to install _ontrack_ manually
+## Spring Boot installation
 
-## Maintenance
+> To be documented.
 
-* [[Connecting to the database]]
-* [[Upgrading ontrack]]
-* [[Backup]]
-* [[Certificates]]
+## Ontrack @ Ontrack at DigitalOcean
+
+[Ontrack @ Ontrack](https://ontrack.nemerosa.net) is the demonstration installation for Ontrack. Its deployment is part of the the continuous delivery pipeline of Ontrack itself.
+
+### Preparation (only once)
+
+Edit the `~/.gradle/gradle.properties` file and add your DigitalOcean API token:
+
+```
+digitalOceanAccessToken = xxx
+```
+
+Create the DigitalOcean droplet:
+
+```bash
+./gradlew -Ppublication productionSetup
+```
+
+This creates an `ontrack` Docker Machine.
+
+> Note that you can copy the `~/.docker/machine/machines/ontrack` Docker Machine configuration to another host.
+
+Make sure the local `gradle/env/prod` directory contains the following files:
+
+* `ontrack_nemerosa_net.jks` - the Java keystore containing the certificate for the `ontrack.nemerosa.net` name
+* `application-prod.yml` with SSH configuration:
+
+```yaml
+server:
+  ssl:
+    key-alias: server
+    key-store: "config/ontrack_nemerosa_net.jks"
+    key-store-password: "xxx"
+```
+
+Configure the environment:
+
+```bash
+./gradlew -Ppublication productionEnv
+```
+
+### Restoring data (if needed)
+
+Restore the data using an existing `backup.tgz` file:
+
+```bash
+./gradlew -Ppublication productionRestore -Pbackup=<path/to/backup.tgz>
+```
+
+### Starting Ontrack
+
+Starts a new version of Ontrack:
+
+```bash
+./gradlew -Ppublication productionUpgrade -PontrackVersion=2.13.4
+```
+
+## See also
+
+* [Development](Development)
+* [Delivery](Delivery)
