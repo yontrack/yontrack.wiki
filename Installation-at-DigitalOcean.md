@@ -93,12 +93,26 @@ Starts a new version of Ontrack:
 
 In order to validate the installation, you should run:
 
-
 ```bash
 ./gradlew -Ppublication productionTest
 ```
 
 This command relies on the `productionUrl` parameter being correctly configured.
+
+### Accessing the logs
+
+Logs can be accessed using Docker commands. If `ontrack` is the name of the Docker Machine, then:
+
+```bash
+# Displays the log in real time
+docker logs -f `docker-machine config ontrack` ontrack
+# Downloads the log in a ontrack.log file
+docker logs `docker-machine config ontrack` ontrack > ontrack.log
+```
+
+### Backup
+
+See above at _Backing up the data_.
 
 ## See also
 
