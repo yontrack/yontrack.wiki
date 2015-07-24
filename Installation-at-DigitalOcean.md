@@ -12,7 +12,7 @@ Clone the latest version of Ontrack and switch to the version you want to instal
 git checkout 2.13.7
 ```
 
-The Docker Machine must be installed.
+The [Docker Machine](https://docs.docker.com/machine/) must be installed.
 
 Edit the `~/.gradle/gradle.properties` file and add the following information.
 
