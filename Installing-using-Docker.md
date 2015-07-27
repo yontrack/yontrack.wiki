@@ -1,6 +1,6 @@
 Ontrack is distributed as a Docker image on the [Docker Hub](https://hub.docker.com/), as `nemerosa/ontrack`.
 
-[Docker Compose](http://docs.docker.com/compose/) can be used to deploy Ontrack using your Docker client.
+> Work in progress. This article will be expanded.
 
 ### Overview
 
