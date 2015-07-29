@@ -342,6 +342,7 @@ of those DSL methods:
 * [Jenkins configuration](DSL Config Jenkins)
 * [Artifactory configuration](DSL Config Artifactory)
 * [JIRA configuration](DSL Config JIRA)
+* [Stash configuration](DSL Config Stash)
 
 For example, to define a GitHub configuration:
 

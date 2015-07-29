@@ -2,6 +2,7 @@ List of all DSL properties:
 
 * for projects:
   * [GitHub Project](DSL Property GitHub Project)
+  * [Stash Project](DSL Property Stash Project)
   * [Git Project](DSL Property Git Project)
   * [Subversion Project](DSL Property Subversion Project)
   * [JIRA Follow Links](DSL Property Project JIRA Follow Links)
