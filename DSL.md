@@ -6,7 +6,7 @@ Ontrack provides several ways of interaction:
 
 Using the DSL, you can write script files which interact remotely with your Ontrack instance.
 
-## Utilisation modes
+## How to use
 
 In some cases, like when using the [Ontrack Jenkins plug-in](https://github.com/nemerosa/ontrack-jenkins), you can
 just write some Ontrack DSL to use it, because the configuration would have been done for you.
