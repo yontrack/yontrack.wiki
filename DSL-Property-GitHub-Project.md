@@ -6,11 +6,11 @@ Example:
 
 ```groovy
 ontrack.configure {
-   gitHub 'ontrack', repository: 'nemerosa/ontrack', indexationInterval: 0
+   gitHub 'github.com'
 }
 ontrack.project('project') {
    config {
-       gitHub 'ontrack'
+       gitHub 'github.com', repository: 'nemerosa/ontrack', indexationInterval: 0
    }
 }
 ```
