@@ -37,6 +37,8 @@ For example, if you map the `ontrack_admin` LDAP group to an _Administrators_ gr
 
 Note that those LDAP mappings can be generated using the [DSL](DSL LDAP Mapping).
 
+Existing mappings can be updated and deleted.
+
 ## See also
 
 * [Administration](Administration)
