@@ -96,6 +96,12 @@ The `Ontrack` object, usually bound to the `ontrack` identifier, has the followi
 * `Build build(project, branch, build)` - gets an existing build
 * `configure(config)` - configure Ontrack using the `config` closure - see `Configuration` below
 
+### Administration
+
+See:
+
+* [DSL LDAP Mapping](DSL LDAP Mapping)
+
 ### Project
 
 Properties:
