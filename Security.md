@@ -42,6 +42,34 @@ Global permissions are created or deleted, not updated.
 
 ### Project roles
 
+A project **OWNER** can perform all operations on a project but to delete it.
+
+A project **PARTICIPANT** has the right to see a project and to add comments in the validation runs (comment + status change).
+
+A project **VALIDATION_MANAGER** can manage the validation stamps and create/edit the validation runs.
+
+A project **PROMOTER** can create and delete promotion runs, can change the validation runs statuses.
+
+A project **PROJECT_MANAGER** cumulates the functions of a PROMOTER and of a VALIDATION\_MANAGER. He can additional manage the common [build filters](Managing the builds).
+
+Only project owners, automation users and administrators can grant rights in a project.
+
+In the project page, select the _Permissions_ command.
+
+A _project permission_ is created by associating:
+
+* a _permission target_ (an account or a group)
+* a _project role_
+
+Creation:
+
+1. type the first letter of the account or the group you want to add a permission for
+1. select the account or the group
+1. select the role you want to give
+1. click on _Submit_
+
+Project permissions are created or deleted, not updated.
+
 ## Accounts
 
 ## Account groups
@@ -52,3 +80,4 @@ Global permissions are created or deleted, not updated.
 
 * [Administration](Administration)
 * [LDAP setup](LDAP setup)
+* [Model](Model)
