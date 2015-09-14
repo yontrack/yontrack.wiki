@@ -24,7 +24,9 @@ or in the list of builds:
 
 > ![Build links decorations in list](property-build-links-decoration-list.png)
 
-In both cases, if the build exists, the decoration is clickable.
+In both cases, if the build exists, the decoration is clickable. If the target build has been promoted, the associated promotions will also be displayed.
+
+> ![Build links promotions](property-build-links-decoration-promotions.png)
 
 ## Querying
 
