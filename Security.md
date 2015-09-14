@@ -1,0 +1,54 @@
+Ontrack security is based on accounts and account groups, and on authorisations granted to them.
+
+## Concepts
+
+Each action in Ontrack is associated with an _authorisation function_ and those functions are grouped together in _roles_ which are granted to _accounts_ and _account groups_.
+
+An _account_ can belong to several _account groups_ and his set of final _authorisation functions_ will be the aggregation of the rights given to the account and to the groups.
+
+## Roles
+
+> As of now, only roles can be assigned to groups and accounts, and the list of roles and their associated functions is defined by Ontrack itself.
+
+Ontrack distinguishes between _global roles_ and _project roles.
+
+### Global roles
+
+An **ADMINISTRATOR** has access to all the functions of Ontrack, in all projects. At least such a role should be defined.
+
+> By default, right after installation, a default `admin` account is created with the `ADMINISTRATOR` role, having _admin_ as password. This password should be changed as soon as possible.
+
+A **CREATOR** can create any project and can, on all projects, configure them, create branches, manage branch templates, create promotion levels and validation stamps. This role should be attributed to service users in charge of automating the definition of projects and branches.
+
+An **AUTOMATION** user can do the same things than a _CREATOR_ but can, on all projects, additionally edit promotion levels and validation stamps, create builds, promote and validate them, synchronise branches with their template. This role is suited for build and integration automation (CI).
+
+A **CONTROLLER** can, on all projects, create builds, promote and validate them, synchronise branches with their template. It is suited for a basic CI need when the Ontrack structure already exists and does not need to be created.
+
+The global roles can only be assigned by an _administrator_, in the _Account management_ page, by going to the _Global permissions_ command.
+
+A _global permission_ is created by associating:
+
+* a _permission target_ (an account or a group)
+* a _global role_
+
+Creation:
+
+1. type the first letter of the account or the group you want to add a permission for
+1. select the account or the group
+1. select the role you want to give
+1. click on _Submit_
+
+Global permissions are created or deleted, not updated.
+
+### Project roles
+
+## Accounts
+
+## Account groups
+
+## General settings
+
+## See also
+
+* [Administration](Administration)
+* [LDAP setup](LDAP setup)
