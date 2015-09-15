@@ -72,9 +72,45 @@ Project permissions are created or deleted, not updated.
 
 ## Accounts
 
+Accounts are created with either:
+
+* built-in authentication, with a password stored and encrypted in Ontrack itself
+* [LDAP authentication](LDAP setup)
+
+### Built-in accounts
+
+An _administrator_ can create accounts. He must give them:
+
+* a unique name
+* a unique email
+* a display name
+* an initial password
+
+Any user can change his own password by going to the _Change password_ menu.
+
+The _administrator_ can give an account a list of global or project roles.
+
+### LDAP accounts
+
+Accounts whose authentication is managed by the LDAP are not created directly but are instead created at first successful login.
+
+As for the other types of accounts, the _administrator_ can give them a list of global or project roles.
+
 ## Account groups
 
+An _administrator_ can create groups using a name and a description, and assign them a list of global or project roles.
+
+An account can be assigned to several groups.
+
+> Note that if LDAP is enabled, some LDAP groups can be [mapped](LDAP setup) to the account groups.
+
 ## General settings
+
+By default, only the users having at least the _Participant_ role on a project can see it (_ProjectView_ function).
+
+If you want to allow _anonymous users_ to access in read-only all the projects, you can go to the _Settings_ and click the _Edit_ button in the _General_ section. There you can set the _Grants project view to all_ option to _Yes_.
+
+Starting from now, anybody has access (in read only) to all the projects.
 
 ## See also
 
