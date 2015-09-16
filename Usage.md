@@ -11,6 +11,7 @@
 ## SCM integration
 
 * [Working with change logs](Working with change logs)
+* [Working with Git](Working with Git)
 * [Working with GitHub (Cloud or Enterprise)](Working with GitHub)
 * [Working with Stash](Working with Stash)
 
