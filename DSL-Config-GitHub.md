@@ -1,5 +1,4 @@
-When working with [GitHub](Working with GitHub), the access
-to the GitHub API must be configured.
+When working with [GitHub](Working with GitHub), the access to the GitHub API must be configured.
 
 `def gitHub(Map<String, ?> parameters, String name)`
 
@@ -12,15 +11,26 @@ The parameters are the following:
 * password - password used to connect to GitHub (optional)
 * oauth2Token - OAuth token to use instead of a user/password (optional)
 
-See the [documentation](Working with GitHub) to know the meaning of those parameters.
+> See the [documentation](Working with GitHub) to know the meaning of those parameters.
 
 Example:
 
 ```groovy
 ontrack.configure {
-   gitHub 'ontrack', repository: 'nemerosa/ontrack', indexationInterval: 0, oauth2Token: 'ABCDEF'
+   gitHub 'github.com', oauth2Token: 'ABCDEF'
 }
-assert ontrack.config.gitHub.find { it == 'ontrack' } != null
+assert ontrack.config.gitHub.find { it == 'github.com' } != null
 ```
 
-[Go back to the DSL](DSL)
+You can also configure an anonymous access to https://github.com (not recommended) by doing:
+
+```groovy
+ontrack.configure {
+   gitHub 'github.com'
+}
+```
+
+## See also
+
+* [DSL](DSL)
+* [Working with GitHub](Working with GitHub)

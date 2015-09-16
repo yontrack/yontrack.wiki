@@ -6,7 +6,7 @@ When [working with Git](Working with Git) in Ontrack, one can configure a projec
 
 The access to a Stash instance must be configured.
 
-1. as [administrator](Secutiry), go to the _Stash configurations_ menu
+1. as [administrator](Security), go to the _Stash configurations_ menu
 1. click on _Create a configuration_
 1. in the configuration dialog, enter the following parameters:
    * **Name**  - unique name for the configuration
