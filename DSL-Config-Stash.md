@@ -8,9 +8,9 @@ The `name` is the identifier of the configuration - if it already exists, it wil
 The parameters are the following:
 
 * **url** - the URL of the Stash instance
-* user - user used to connect to GitHub (optional)
-* password - password used to connect to GitHub (optional)
-* indexationInterval - interval (in minutes) between each synchronisation (Ontrack maintains internally a clone of the GitHub repository)
+* user - user used to connect to Stash (optional)
+* password - password used to connect to Stash (optional)
+* indexationInterval - interval (in minutes) between each synchronisation (Ontrack maintains internally a clone of the Stash repository)
 
 Example:
 
@@ -21,4 +21,7 @@ ontrack.configure {
 assert ontrack.config.stash.find { it == 'MyStash' } != null
 ```
 
-[Go back to the DSL](DSL)
+## See also
+
+* [DSL](DSL)
+* [Working with Stash](Working with Stash)

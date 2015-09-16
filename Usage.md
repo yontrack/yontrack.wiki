@@ -1,11 +1,20 @@
-* [[Model]]
-* [[Managing the projects]]
-* [[Managing the branches]]
-* [[Managing the validation stamps]]
-* [[Managing the promotion levels]]
-* [[Managing the builds]]
-* [[Using properties]]
-* [[Working with change logs]]
-* [[DSL]]
-* [[Monitoring]]
-* [[Administration]]
+## Basics
+
+* [Model](Model)
+* [Managing the projects](Managing the projects)
+* [Managing the branches](Managing the branches)
+* [Managing the validation stamps](Managing the validation stamps)
+* [Managing the promotion levels](Managing the promotion levels)
+* [Managing the builds](Managing the builds)
+* [Using properties](Using properties)
+
+## SCM integration
+
+* [Working with change logs](Working with change logs)
+* [Working with Stash](Working with Stash)
+
+## Advanced
+
+* [DSL](DSL)
+* [Monitoring](Monitoring)
+* [Administration](Administration)
