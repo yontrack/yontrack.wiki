@@ -96,6 +96,7 @@ Methods:
 * `def call(Closure closure)` - configures the branch
 * `List<PromotionLevel> getPromotionLevels()` - list of promotion levels (since 2.14.0)
 * `PromotionLevel promotionLevel(String name, String description)` - creates a promotion level
+* `List<ValidationStamp> getValidationStamps()` - list of validation stamps (since 2.15.0)
 * `ValidationStamp validationStamp(String name, String description)` - creates a validation stamp
 * `Build build(String name, String description)` - creates a build
 * `List<Build> filter(String filterType, Map<String, ?> filterConfig)` - runs any filter and returns the list of corresponding builds
