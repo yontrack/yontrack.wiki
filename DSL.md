@@ -51,6 +51,7 @@ project {
 }
 ```
 
+* `List<Branch> getBranches()` - gets the list of branches (since 2.15.0)
 * `Branch branch(String name)` - creates a branch for the project
 * `Branch branch(String name, Closure closure)` - creates a branch and configures it
 * `def properties(Closure)` - configures the properties - see _Properties_ below
@@ -66,14 +67,20 @@ project {
 Example of build searches:
 
 ```groovy
-def project = ontrack.project('project', 'branch')
+def project = ontrack.project('project')
 // List of last builds
 def builds = project.search()
 // Last build only
 def build = project.search(maximumCount: 1)[0]
 // Last build promoted to BRONZE
 def build = project.search(promotionName: 'BRONZE', maximumCount: 1)[0]
-```  
+// Creating a branch
+ontrack.project('project') {
+   branch 'MyBranch'
+}
+// Getting the list of branches
+assert ontrack.project('project').branches.find { it.name == 'MyBranch' }
+```
 
 ### Branch
 
@@ -87,6 +94,7 @@ Properties:
 Methods:
 
 * `def call(Closure closure)` - configures the branch
+* `List<PromotionLevel> getPromotionLevels()` - list of promotion levels (since 2.14.0)
 * `PromotionLevel promotionLevel(String name, String description)` - creates a promotion level
 * `ValidationStamp validationStamp(String name, String description)` - creates a validation stamp
 * `Build build(String name, String description)` - creates a build
