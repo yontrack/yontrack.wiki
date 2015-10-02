@@ -114,6 +114,23 @@ ontrack.branch('project', 'test').type == 'CLASSIC'
 
 * `def sync()` - synchronises the branch template with its associated instances. Will fail if this branch is not a template
 * `def syncInstance()` - synchronises the branch instance with its associated template. Will fail if this branch is not a template instance.
+* `TemplateInstance getInstance()` - if the branch is a [template instance](Branch templating), returns a `TemplateInstance` object which contains the list of this instance parameters as a `Map` in the `parameters` property. Otherwise returns `null`.
+
+```groovy
+ontrack.project('project') {
+   branch('template') {
+       template {
+           parameter 'paramName', 'A parameter'
+       }
+   }
+}
+ontrack.branch(project, 'template').instance 'TEST', [
+       paramName: 'paramValue'
+]
+def instance = ontrack.branch(project, 'TEST').instance
+assert instance.parameters == [paramName: 'paramValue']
+```
+
 * `def properties(Closure)` - configures the properties - see _Properties_ below
 * `ProjectEntityProperties properties()` - access to the properties - see _Properties_ below
 
