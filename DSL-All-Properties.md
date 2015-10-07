@@ -8,6 +8,7 @@ List of all DSL properties:
   * [JIRA Follow Links](DSL Property Project JIRA Follow Links)
   * [Auto validation stamps](DSL Property Auto Validation Stamps)
   * [Auto promotion levels](DSL Property Auto Promotion Levels)
+  * [Stale branches](DSL Property Stale Branches)
 * for branches:
   * [Git Branch](DSL Property Git Branch)
   * [Subversion Branch](DSL Property Subversion Branch)
