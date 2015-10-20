@@ -1,0 +1,36 @@
+You can install Ontrack using a RPM file you can download from the [releases](https://github.com/nemerosa/ontrack/releases/) page.
+
+The RPM is available starting from version 2.15.2 and has been tested on CentOS 6.7 and CentOS 7.1.
+
+> Note that this has not been tested on CentOS 5.x since the JDK8 is not available for this platform.
+
+## Installation
+
+```bash
+rpm -i ontrack.rpm
+```
+
+## Directories
+
+| Directory | Description |
+|-----------|-------------|
+| `/opt/ontrack` | Binaries and scripts |
+| `/usr/lib/ontrack` | Working directory |
+| `/var/log/ontrack` | Logging directory |
+
+## Startup
+
+Ontrack is installed as a service using `/etc/init.d/ontrack`.
+
+```bash
+# Starting Ontrack
+service ontrack start
+# Status of Ontrack
+service ontrack status
+# Stopping Ontrack
+service ontrack stop
+```
+
+## See also
+
+* [Installation](Installation)
