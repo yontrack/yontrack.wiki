@@ -21,4 +21,9 @@ assert cfg.configuration.name == 'myconfig'
 assert cfg.projectPath == '/project/trunk'
 ```
 
-[Go back to the DSL](DSL)
+## See also
+
+* [DSL](DSL)
+* [DSL for Subversion configurations](DSL Config Subversion)
+* [DSL for Subversion in branches](DSL Property Subversion Branch)
+* [Working with Subversion](Working with Subversion)

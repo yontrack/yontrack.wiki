@@ -22,8 +22,8 @@ Some parameters, like `url` are required. List of parameters is:
 * **url** - URL of the Subversion repository (required)
 * user
 * password
-* branchPattern - defaults to `.*/branches/[^/]+`
-* tagPattern - defaults to `.*/tags/[^/]+`
+* ~~branchPattern - defaults to `.*/branches/[^/]+`~~ gone since 2.16
+* ~~tagPattern - defaults to `.*/tags/[^/]+`~~ gone since 2.16
 * tagFilterPattern - none by default
 * browserForPath - none by default
 * browserForRevision - none by default
@@ -42,4 +42,9 @@ ontrack.configure {
 
 ```
 
-[Go back to the DSL](DSL)
+## See also
+
+* [DSL](DSL)
+* [DSL for Subversion in projects](DSL Property Subversion Project)
+* [DSL for Subversion in branches](DSL Property Subversion Branch)
+* [Working with Subversion](Working with Subversion)
