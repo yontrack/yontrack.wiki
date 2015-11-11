@@ -14,15 +14,47 @@ Note than an administrator can have access to this information as a dashboard in
 
 The default Spring Boot metrics, plus specific ones for Ontrack, are accessible at the `/manage/metrics` end point.
 
-Additionally, Ontrack can also export those metrics to a [Graphite](http://graphite.wikidot.com/) back-end, to be displayed, for example, by [Grafana](http://grafana.org/).
+Additionally, Ontrack can also export those metrics to a [Graphite](http://graphite.wikidot.com/) or [InfluxDB](https://influxdb.com/) back-end, to be displayed, for example, by [Grafana](http://grafana.org/).
 
 ### Export to Graphite
 
-The following options must be passed to Ontrack, either on the command line (`--option=...`) or in a local `application.properties` file (`option=...`):
+The following options must be passed to Ontrack, either on the command line or in a local `application.yml` file:
 
-* `ontrack.config.graphite-host` (required) host name or IP of the Graphite backend
-* `ontrack.config.graphite-port` (defaults to `2003`) port of the Graphite backend
-* `ontrack.config.metrics-period` (defaults to `60`) interval (in seconds) at which the data is sent to Graphite
+* `ontrack.metrics.graphite.host` (required to enable Graphite export) host name or IP of the Graphite backend
+* `ontrack.metrics.graphite.port` (defaults to `2003`) port of the Graphite backend
+* `ontrack.metrics.graphite.period` (defaults to `60`) interval (in seconds) at which the data is sent to Graphite
+
+For example, the following `application.yml` enables export to the `graphite` host:
+
+```yaml
+ontrack:
+   metrics:
+      graphite:
+         host: graphite
+```
+
+### Export to InfluxDB
+
+> Since version 2.16.6
+
+The following options must be passed to Ontrack, either on the command line or in a local `application.yml` file:
+
+* `ontrack.metrics.influxdb.host` (required to enable InfluxDB export) host name or IP of the InfluxDB backend
+* `ontrack.metrics.influxdb.port` (defaults to `8086`) port of the InfluxDB backend
+* `ontrack.metrics.influxdb.user` (defaults to `root`) user used to connect to InfluxDB
+* `ontrack.metrics.influxdb.password` (defaults to `root`) password used to connect to InfluxDB
+* `ontrack.metrics.influxdb.database` (defaults to `ontrack`) name of the database in InfluxDB to send metrics to
+* `ontrack.metrics.influxdb.period` (defaults to `60`) interval (in seconds) at which the data is sent to InfluxDB
+
+For example, the following `application.yml` enables export to the `influxdb` host:
+
+```yaml
+ontrack:
+   metrics:
+      influxdb:
+         host: influxdb
+```
+
 
 ### List of metrics
 
