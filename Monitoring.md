@@ -94,6 +94,7 @@ Entity metrics (_version 2.7 only_):
 Application errors metrics (_version 2.17_ only):
 
 * `counter.errors` - number of errors which have occurred in Ontrack - using a derivative of this value can help having an idea of the frequency of errors
+* `counter.errors.*` - number of errors for a given category, like `GitService` or `UIErrorHandler`)
 
 ## See also
 
