@@ -55,6 +55,12 @@ ontrack:
          host: influxdb
 ```
 
+### Grafana dashboard
+
+You can [download this sample dashboard](https://raw.githubusercontent.com/nemerosa/ontrack/master/doc/grafana.json) as a starting point for defining an Ontrack monitoring system in Grafana:
+
+1. download the [grafana.json](https://raw.githubusercontent.com/nemerosa/ontrack/master/doc/grafana.json) JSON file
+1. import it in Grafana
 
 ### List of metrics
 
