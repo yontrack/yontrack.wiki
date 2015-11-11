@@ -87,4 +87,5 @@ Entity metrics (_version 2.7 only_):
 
 ## See also
 
-* [[Usage]]
+* [Usage](Usage)
+* [Metrics with Docker](Installation using Docker)
