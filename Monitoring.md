@@ -73,10 +73,10 @@ Provided by Spring Boot:
 
 Provided by Ontrack:
 
-* `ontrack.job-category.Category.*` - [timer metrics](https://dropwizard.github.io/metrics/3.1.0/manual/core/#timers) for the jobs in a given category (for example: `ontrack.counter.job-category.SVNIndexLatest`)
-* `ontrack.job.*` - [timer metrics](https://dropwizard.github.io/metrics/3.1.0/manual/core/#timers) for all the jobs
-* `ontrack.counter.job-category.Category.count` - number of _running_ jobs in this category
-* `ontrack.counter.job.count` - number of _running_ jobs
+* `job-category.Category.*` - [timer metrics](https://dropwizard.github.io/metrics/3.1.0/manual/core/#timers) for the jobs in a given category (for example: `ontrack.counter.job-category.SVNIndexLatest`)
+* `job.*` - [timer metrics](https://dropwizard.github.io/metrics/3.1.0/manual/core/#timers) for all the jobs
+* `counter.job-category.Category.count` - number of _running_ jobs in this category
+* `counter.job.count` - number of _running_ jobs
 
 Entity metrics (_version 2.7 only_):
 
@@ -90,6 +90,10 @@ Entity metrics (_version 2.7 only_):
 * `counter.entity.validationRunStatus` - number of validation run statuses
 * `counter.entity.property` - number of properties attached to the entities
 * `counter.entity.event` - number of generated events
+
+Application errors metrics (_version 2.17_ only):
+
+* `counter.errors` - number of errors which have occurred in Ontrack - using a derivative of this value can help having an idea of the frequency of errors
 
 ## See also
 
