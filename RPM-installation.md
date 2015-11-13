@@ -15,8 +15,17 @@ rpm -i ontrack.rpm
 | Directory | Description |
 |-----------|-------------|
 | `/opt/ontrack` | Binaries and scripts |
-| `/usr/lib/ontrack` | Working directory |
+| `/usr/lib/ontrack` | Working and configuration directory |
 | `/var/log/ontrack` | Logging directory |
+
+## Configuration
+
+You can optionally create an `application.yml` configuration file in `/usr/lib/ontrack`. For example, to customise the port Ontrack is running on:
+
+```yaml
+server:
+  port: 9080
+```
 
 ## Startup
 
