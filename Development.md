@@ -2,28 +2,33 @@
 
 Following tools must be installed before you can start coding with Ontrack:
 
-* [NodeJS](https://nodejs.org/) (v0.10 or better) to get NPM
-* Bower: `npm -g install bower`
-* Grunt: `npm -g install grunt-cli`
 * JDK8u25 or better
 
 ### Launching the application
 
-In order to launch the application:
+Prepare the Web resources by launching:
 
-1. In `ontrack-web`, run `grunt watch`
-1. In `ontrack-ui`, run the `Application` main class with `--spring.profiles.active=dev` as argument.
+```bash
+./gradlew dev
+```
+
+In order to launch the application, run the `net.nemerosa.ontrack.boot.Application` class with `--spring.profiles.active=dev` as argument.
 
 The application is then available at http://localhost:8080
 
-When you need to restart the application, just restart the Java part - you can let the `grunt watch` run as long as you do not add any new Javascript file. When you add a new JS file (or delete one),
-the `watch` task should be restarted.
+### Reload of web resources
 
-Please note that Intellij IDEA allows a good integration with Grunt.
+If you develop on the web side, you can enable a [LiveReload](http://livereload.com/) watch on the web resources:
+
+```bash
+./gradlew watch
+```
+
+Upon a change in the web resources, the browser page will be reloaded automatically.
 
 ### Running the tests
 
-See [[Testing]].
+See [Testing](Testing).
 
 ### See also
 
