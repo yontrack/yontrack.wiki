@@ -40,6 +40,17 @@ service ontrack status
 service ontrack stop
 ```
 
+## Upgrade
+
+```bash
+# Stopping Ontrack
+sudo service ontrack stop
+# Updating
+sudo rpm --upgrade ontrack.rpm
+# Starting Ontrack
+sudo service ontrack start
+```
+
 ## See also
 
 * [Installation](Installation)
