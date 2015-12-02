@@ -75,21 +75,29 @@ Provided by Ontrack:
 
 * `job-category.Category.*` - [timer metrics](https://dropwizard.github.io/metrics/3.1.0/manual/core/#timers) for the jobs in a given category (for example: `ontrack.counter.job-category.SVNIndexLatest`)
 * `job.*` - [timer metrics](https://dropwizard.github.io/metrics/3.1.0/manual/core/#timers) for all the jobs
-* `counter.job-category.Category.count` - number of _running_ jobs in this category
-* `counter.job.count` - number of _running_ jobs
+* `gauge.jobs` - total number of jobs
+* `gauge.jobs.running` - number of running jobs
+* `gauge.jobs.disabled` - number of disabled jobs
+* `gauge.jobs.error` - number of jobs in error
+* `gauge.jobs.<category>` - total number of jobs for a given category
+* `gauge.jobs.<category>.running` - number of running jobs for a given category
+* `gauge.jobs.<category>.disabled` - number of disabled jobs for a given category
+* `gauge.jobs.<category>.error` - number of jobs in error for a given category
+* ~~`counter.job-category.Category.count` - number of _running_ jobs in this category~~ - deprecated since 2.18
+* ~~`counter.job.count` - number of _running_ jobs~~ - deprecated since 2.18
 
-Entity metrics (_version 2.7 only_):
+Entity metrics (_version 2.17 only_):
 
-* `counter.entity.project` - number of projects
-* `counter.entity.branch` - number of branches
-* `counter.entity.build` - number of builds
-* `counter.entity.promotionLevel` - number of promotion levels
-* `counter.entity.promotionRun` - number of promotion runs
-* `counter.entity.validationStamp` - number of validation stamps
-* `counter.entity.validationRun` - number of validation runs
-* `counter.entity.validationRunStatus` - number of validation run statuses
-* `counter.entity.property` - number of properties attached to the entities
-* `counter.entity.event` - number of generated events
+* `gauge.entity.project` - number of projects
+* `gauge.entity.branch` - number of branches
+* `gauge.entity.build` - number of builds
+* `gauge.entity.promotionLevel` - number of promotion levels
+* `gauge.entity.promotionRun` - number of promotion runs
+* `gauge.entity.validationStamp` - number of validation stamps
+* `gauge.entity.validationRun` - number of validation runs
+* `gauge.entity.validationRunStatus` - number of validation run statuses
+* `gauge.entity.property` - number of properties attached to the entities
+* `gauge.entity.event` - number of generated events
 
 Application errors metrics (_version 2.17_ only):
 
