@@ -15,7 +15,7 @@ ontrack.configure {
 }
 ontrack.project('project') {
    config {
-       gitHub 'githum.com', repository: 'nemerosa/ontrack'
+       gitHub 'github.com', repository: 'nemerosa/ontrack'
    }
 }
 assert ontrack.project('project').config.gitHub.configuration.name == 'github.com'
