@@ -59,4 +59,20 @@ ontrack.branch('project') {
 }
 ```
 
+* for a branch whose build are associated to Git commits using a Git property:
+
+```groovy
+ontrack.branch('project') {
+   branch('1.0') {
+      config {
+         gitBranch 'release/1.0', [
+            buildCommitLink: [
+               id: 'git-commit-property'
+            ]
+         ]
+      }
+   }
+}
+```
+
 [Go back to the DSL](DSL)
