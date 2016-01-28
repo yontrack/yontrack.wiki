@@ -4,6 +4,12 @@ Following tools must be installed before you can start coding with Ontrack:
 
 * JDK8u25 or better
 
+### Building locally
+
+```bash
+./gradlew clean build integrationTest
+```
+
 ### Launching the application
 
 Prepare the Web resources by launching:
