@@ -38,6 +38,13 @@ Upon a change in the web resources, the browser page will be reloaded automatica
 
 See [Testing](Testing).
 
+### Integration with IDE
+
+#### With Intellij
+
+* in `Build, Execution, Deployment > Compiler > Annotation Processors`, check `Enable annotation processing`
+* a nice to have in to install the Lombok plugin
+
 ### See also
 
 * [[Contribute]]
