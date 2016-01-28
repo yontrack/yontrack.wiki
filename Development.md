@@ -6,6 +6,8 @@ Following tools must be installed before you can start coding with Ontrack:
 
 ### Building locally
 
+> Make sure your `JAVA_HOME` environment variable points to a JDK 8 (build 25 minimum).
+
 ```bash
 ./gradlew clean build integrationTest
 ```
