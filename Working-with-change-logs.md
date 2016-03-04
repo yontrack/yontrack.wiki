@@ -27,9 +27,7 @@ The list of file changes between the two build boundaries is displayed here:
 
 ![Change log files](changelog.files.png)
 
-Each file change is associated with the corresponding changes. This includes the list of revisions for Subversion:
-
-
+Each file change is associated with the corresponding changes. This includes the list of revisions for Subversion.
 
 Additionally, you can define filters on the file changes, in order to have access to a list of files impacted by the change log.
 
@@ -62,6 +60,10 @@ This will display a dialog with:
 
 * the unified diff you can copy
 * a permalink which allows you download the diff from another source
+
+You can obtain a quick diff on one file by clicking on the icon at the right of a file in the change log:
+
+![Quick diff on file](changelog.files.quickdiff.png)
 
 ## See also
 
