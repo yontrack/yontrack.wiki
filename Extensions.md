@@ -1,0 +1,154 @@
+Ontrack allows extensions to contribute to the application, and actually, most of the core features, like [Git change logs](Working with change logs), are indeed extensions.
+
+This page explains how to create your own extensions and to deploy them along Ontrack. The same coding principles apply also for coding core extensions and to package them in the main application.
+
+> This feature is in progress and will be available in version 2.20.
+>
+> :warning: Having the possibility to have external extensions in Ontrack is very new and the way to provide them is likely to change (a bit) in the next versions.
+>
+> In particular, the extension mechanism does not provide classpath isolation between the "plugins".
+
+## Preparing an extension
+
+In order to create an extension, you have to create a Java project.
+
+> The use of Groovy is also possible.
+
+Note that Ontrack needs at least a JDK8u65 to run.
+
+Your extension needs to a Gradle project and have at least this minimal `build.gradle` file:
+
+> Maven might be supported in the future.
+
+```groovy
+buildscript {
+   repositories {
+      mavenCentral()
+      jcenter()
+   }
+   dependencies {
+      classpath 'net.nemerosa.ontrack:ontrack-extension-plugin:2.20.0'
+   }
+}
+
+repositories {
+   mavenCentral()
+}
+
+apply plugin: 'ontrack'
+```
+
+The `buildscript` section declares the version of Ontrack you're building your extension for. Both the `mavenCentral` and the `jcenter` repositories are needed to resolve the path for the `ontrack-extension-plugin` since the plugin is itself published in the Maven Central and some of its dependencies are in JCenter.
+
+> This might be simplified in later versions.
+
+The plug-in must declare the Maven Central as repository for the dependencies (Ontrack libraries are published in the Maven Central).
+
+Finally, you can apply the `ontrack` plug-in. This one will:
+
+* apply the `java` plug-in. If you want to use Groovy, you'll have to apply this plug-in yourself.
+* add the `ontrack-extension-support` module to the `compile` configuration of your extension
+* define some tasks used for running, testing and packaging your extension (see later)
+
+## Extension ID
+
+Your extension must be associated with an identifier, which will be used throughout all the extension mechanism of Ontrack.
+
+If the `name` of your extension project looks like `ontrack-extension-<xxx>` the `xxx` will be ID of your extension. For example, in the `settings.gradle` file:
+
+```groovy
+rootProject.name = 'ontrack-extension-myextension'
+```
+
+then `myextension` is your extension ID.
+
+If for any reason, you do not want to use `ontrack-extension-` as a prefix for your extension name, you must specify it using the `ontrack` Gradle extension in the `build.gradle` file:
+
+```groovy
+ontrack {
+   id 'myextension'
+}
+```
+
+## Coding an extension
+
+All your code must belong to a package starting with `net.nemerosa.ontrack` in order to be visible by the Ontrack application.
+
+Typically, this should be like: `net.nemerosa.ontrack.extension.<id>` where `id` is the ID of your extension.
+
+> This limitation about the package name is likely to removed in future versions of Ontrack.
+
+You now must declare your extension to Ontrack by creating an _extension feature_ class:
+
+```java
+package net.nemerosa.ontrack.extension.myextension;
+
+import net.nemerosa.ontrack.extension.support.AbstractExtensionFeature;
+import net.nemerosa.ontrack.model.extension.ExtensionFeatureOptions;
+import org.springframework.stereotype.Component;
+
+@Component
+public class MyExtensionFeature extends AbstractExtensionFeature {
+    public MyExtensionFeature() {
+        super(
+            "myextension",
+            "My extension",
+            "Sample extension for Ontrack",
+            ExtensionFeatureOptions.DEFAULT
+        );
+    }
+}
+```
+
+The `@Component` annotation makes this extension feature visible by Ontrack.
+
+The arguments for the extension feature constructor are:
+
+* the extension ID
+* the display name
+* a short description
+* the extension options (see below)
+
+### Extension options
+
+If your extension has some web components (templates, pages, etc.), it must declare this fact:
+
+```java
+ExtensionFeatureOptions.DEFAULT.withGui(true)
+```
+
+If your extension depends on other extensions, it must declare them. For example, to depend on GitHub and Subversion extensions, first declare them as dependencies in the `build.gradle`:
+
+```groovy
+// TODO Define a DSL version less approach in the Ontrack plugin
+```
+
+then, in your code:
+
+```java
+@Component
+public class MyExtensionFeature extends AbstractExtensionFeature {
+    @Autowired
+    public MyExtensionFeature(
+      GitHubExtensionFeature gitHubExtensionFeature,
+      SVNExtensionFeature svnExtensionFeature
+    ) {
+        super(
+            "myextension",
+            "My extension",
+            "Sample extension for Ontrack",
+            ExtensionFeatureOptions.DEFAULT
+               .withDependency(gitHubExtensionFeature)
+               .withDependency(svnExtensionFeature)
+        );
+    }
+}
+```
+
+## List of extension points
+
+## Testing & running an extension
+
+## Packaging an extension
+
+## Deploying an extension
