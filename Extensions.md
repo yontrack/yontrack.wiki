@@ -120,7 +120,10 @@ ExtensionFeatureOptions.DEFAULT.withGui(true)
 If your extension depends on other extensions, it must declare them. For example, to depend on GitHub and Subversion extensions, first declare them as dependencies in the `build.gradle`:
 
 ```groovy
-// TODO Define a DSL version less approach in the Ontrack plugin
+ontrack {
+   uses 'github'
+   uses 'svn'
+}
 ```
 
 then, in your code:
@@ -147,8 +150,58 @@ public class MyExtensionFeature extends AbstractExtensionFeature {
 
 ## List of extension points
 
+Ontrack provides the following extension points:
+
+* [Properties](Extension property) - allows to attach a property to an [entity](Model)
+* [Decorators](Extension decorator) - allows to display a decoration for an [entity](Model)
+
+Other topics:
+
+* [Creating pages](Extension pages)
+* [Creating jobs](Extension jobs)
+
 ## Testing & running an extension
 
+### Using Gradle
+
+To run your extension using Gradle:
+
+```bash
+./gradlew ontrackRun
+```
+
+This will make the application available at http://localhost:8080
+
+The working database will be available at `work/ontrack/db/data.mv.db`.
+
+The `ontrackRun` Gradle task can be run directly from Intellij IDEA and if necessary in debug mode.
+
+When running with Gradle in your IDE, if you edit some web resources and want your changes available in the browser, just rebuild your project (`Ctrl F9` in Intellij) and refresh your browser.
+
+### Using Docker
+
+In order to deploy your extension in an Ontrack Docker container, start by building:
+
+```bash
+./gradlew clean build
+```
+
+then run an Ontrack container, configured to fetch its extension directory from your extension build directory:
+
+```bash
+docker run --detach --volume `pwd`/build/libs:/var/ontrack/extensions --publish 8080:8080 nemerosa/ontrack:2.20.0
+```
+
+See the [documentation](Installing using Docker) for the Docker options.
+
 ## Packaging an extension
+
+Just run:
+
+```bash
+./gradlew clean build
+```
+
+The extension is available as a JAR in `build/libs`.
 
 ## Deploying an extension
