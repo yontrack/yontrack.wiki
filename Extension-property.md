@@ -1,0 +1,120 @@
+Any [entity](Model) in Ontrack can be associated with a set of [properties](DSL All Properties). Extensions can contribute to create new ones.
+
+A _property_ is the association some Java components and a HTML template to render it on the screen.
+
+First, a property must be associated with some data. Just create an invariant POJO like, for example:
+
+```java
+package net.nemerosa.ontrack.extension.myextension;
+
+import lombok.Data;
+
+@Data
+public class MyProperty {
+    private final String value;
+}
+```
+
+> Note that Ontrack extensions can take benefit of using [Lombok](https://projectlombok.org/) in order to reduce the typing. But this is not mandatory as all.
+
+Then, you create the _property type_ itself, by implementing the `PropertyType` interface or more easily by extending the `AbstractPropertyType` class. The parameter for this class is the data created above:
+
+```java
+@Component
+public class MyPropertyType extends AbstractPropertyType<MyProperty> {
+}
+```
+
+The `@Component` notation registers the property type in Ontrack.
+
+A property, or any [extension](Extensions) is always associated with an extension feature and this one is typically injected:
+
+```java
+@Autowired
+public MyPropertyType(MyExtensionFeature extensionFeature) {
+  super(extensionFeature);
+}
+```
+
+Now, several methods need to be implemented:
+
+* `getName` and `getDescription` return respectively a display name and a short description for the property
+
+* `getSupportedEntityTypes` returns the set of [entities](Model) the property can be applied to. For example, if your property can be applied only on projects, you can return:
+
+```java
+@Override
+public Set<ProjectEntityType> getSupportedEntityTypes() {
+  return EnumSet.of(ProjectEntityType.PROJECT);
+}
+```
+
+* `canEdit` allows you to control who can create or edit the property for an entity. The `SecurityService` allows you to test the authorisations for the current user. For example, in this sample, we authorise the edition of our property only for users being granted to the project configuration:
+
+```java
+@Override
+public boolean canEdit(ProjectEntity entity, SecurityService securityService) {
+  return securityService.isProjectFunctionGranted(entity, ProjectConfig.class);
+}
+```
+
+* `canView` allows you to control who can view the property for an entity. Like for `canEdit`, the `SecurityService` is passed along, but you will typically return `true`:
+
+```java
+@Override
+public boolean canView(ProjectEntity entity, SecurityService securityService) {
+  return true;
+}
+```
+
+* `getEditionForm` returns the form being used to create or edit the property. Ontrack uses `Form` objects to generate automatically user forms on the client. See its Javadoc for more details. In our example, we only need a text box:
+
+```java
+@Override
+public Form getEditionForm(ProjectEntity entity, MyProperty value) {
+  return Form.create()
+          .with(
+                  Text.of("value")
+                          .label("My value")
+                          .length(20)
+                          .value(value != null ? value.getName() : null)
+          );
+}
+```
+
+* the `fromClient` and `fromStorage` methods are used to parse back and forth the JSON into a property value. Typically:
+
+```java
+@Override
+public MyProperty fromClient(JsonNode node) {
+  return fromStorage(node);
+}
+
+@Override
+public MyProperty fromStorage(JsonNode node) {
+  return parse(node, ProjectCategoryProperty.class);
+}
+```
+
+* the `getSearchKey` is used to provide an indexed search value for the property:
+
+```java
+@Override
+public String getSearchKey(My value) {
+  return value.getValue();
+}
+```
+
+* finally, the `replaceValue` method is called when the property has to be cloned for another entity, using a replacement function for the text values:
+
+```java
+@Override
+public MyProperty replaceValue(MyProperty value, Function<String, String> replacementFunction) {
+  return replacementFunction.apply(value);
+}
+```
+
+## See also
+
+* [Extensions](Extensions)
+* [Decorators](Extension decorator)
