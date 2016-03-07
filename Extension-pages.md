@@ -63,3 +63,116 @@ The returned `Action` object has the following properties:
 ## Extension global settings
 
 **TODO**
+
+## Extension page
+
+> Before an extension can serve some web components, it must be declared as being GUI related. See the [documentation](Extensions) to enable this (`ExtensionFeatureOptions.DEFAULT.withGui(true)`).
+
+The extension must define an AngularJS module file at:
+
+```
+src/main/resources
+  \-- static
+     \-- extension
+         \-- myextension
+            \-- module.js
+```
+
+The `module.js` file name is fixed and is used by Ontrack to load the web components of your extension at startup.
+
+This is an AngularJS (1.2.x) module file and can declare its configuration, its services, its controllers, etc. Ontrack uses [`UI Router`](http://angular-ui.github.io/ui-router/site), version `0.2.11` for the routing of the pages, allowing a routing declaration as module level.
+
+For our example, we want to declare a page for displaying information for `extension/myextension/my-action/{project}` where `{project}` is the ID of one project:
+
+```js
+angular.module('ontrack.extension.myextension', [
+        'ot.service.core',
+        'ot.service.structure'
+    ])
+    // Routing
+    .config(function ($stateProvider) {
+        $stateProvider.state('my-action', {
+            url: '/extension/myextension/my-action/{project}',
+            templateUrl: 'extension/myextension/my-action.tpl.html',
+            controller: 'MyExtensionMyActionCtrl'
+        });
+    })
+    // Controller
+    .controller('MyExtensionMyActionCtrl', function ($scope, $stateParams, ot, otStructureService) {
+        var projectId = $stateParams.project;
+
+        // View definition
+        var view = ot.view();
+        view.commands = [
+            // Closing to the project
+            ot.viewCloseCommand('/project/' + projectId)
+        ];
+
+        // Loads the project
+        otStructureService.getProject(projectId).then(function (project) {
+            // Breadcrumbs
+            view.breadcrumbs = ot.projectBreadcrumbs(project);
+            // Title
+            view.title = "Project action for " + project.name;
+            // Scope
+            $scope.project = project;
+        });
+    })
+;
+```
+
+The routing configuration declares that the end point at `/extension/myextension/my-action/{project}` will use the `extension/myextension/my-action.tpl.html` view and the `MyExtensionMyActionCtrl` controller defined below.
+
+The `ot` and `otStructureService` are Ontrack Angular services, defined respectively by the `ot.service.core` and `ot.service.structure` modules.
+
+The `MyExtensionMyActionCtrl` controller:
+
+* gets the project ID from the state (URI) definition
+* it defines an Ontrack view, and defines a close command to go back to the project page
+* it then loads the project using the `otStructureService` service  and upon loading completes some information into the view
+
+Finally, we define a template at:
+
+```
+src/main/resources
+  \-- static
+     \-- extension
+         \-- myextension
+            \-- extension/myextension/my-action.tpl.html
+```
+
+which contains:
+
+```html
+<ot-view>
+    Action page for {{project.name}}.
+</ot-view>
+```
+
+The `ot-view` is an Ontrack directive which does all the layout magic for you. You just have to provide the content.
+
+Ontrack is using [Bootstrap 3.x](http://getbootstrap.com/) for the layout and basic styling, so you can start structuring your HTML with columns, rows, tables, etc. For example:
+
+```html
+<ot-view>
+   <div class="row">
+      <div class="col-md-12">
+         Action page for {{project.name}}.
+      </div>
+   </div>
+</ot-view>
+```
+
+## Extension API
+
+**TODO**
+
+## Extension API resource decorators
+
+**TODO**
+
+## See also
+
+* [Using assets in the HTML template](Extension assets)
+* [Using style in the HTML template](Extension style)
+* [Extensions](Extensions)
