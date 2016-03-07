@@ -126,7 +126,7 @@ src/main/resources
      \-- extension
          \-- myextension
             \-- property
-               \-- net.nemerosa.ontrack.extension.myextension.category.MyPropertyType.tpl.html
+               \-- net.nemerosa.ontrack.extension.myextension.MyPropertyType.tpl.html
 ```
 
 > Replace `myextension`, the package name and the property type accordingly of course.
@@ -149,7 +149,7 @@ src/main/resources
      \-- extension
          \-- myextension
             \-- property
-               \-- net.nemerosa.ontrack.extension.myextension.category.MyPropertyType.png
+               \-- net.nemerosa.ontrack.extension.myextension.MyPropertyType.png
 ```
 
 ### See also
