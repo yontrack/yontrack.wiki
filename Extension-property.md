@@ -2,6 +2,8 @@ Any [entity](Model) in Ontrack can be associated with a set of [properties](DSL 
 
 A _property_ is the association some Java components and a HTML template to render it on the screen.
 
+## Java components
+
 First, a property must be associated with some data. Just create an invariant POJO like, for example:
 
 ```java
@@ -77,7 +79,7 @@ public Form getEditionForm(ProjectEntity entity, MyProperty value) {
                   Text.of("value")
                           .label("My value")
                           .length(20)
-                          .value(value != null ? value.getName() : null)
+                          .value(value != null ? value.getValue() : null)
           );
 }
 ```
@@ -113,6 +115,47 @@ public MyProperty replaceValue(MyProperty value, Function<String, String> replac
   return replacementFunction.apply(value);
 }
 ```
+
+## Web components
+
+A HTML fragment (or template) must be created at:
+
+```
+src/main/resources
+  \-- static
+     \-- extension
+         \-- myextension
+            \-- property
+               \-- net.nemerosa.ontrack.extension.myextension.category.MyPropertyType.tpl.html
+```
+
+> Replace `myextension`, the package name and the property type accordingly of course.
+
+The `tpl.html` will be used as a template on the client side and will have access to the `Property` object. Typically, only its `value` field, of the property data type, will be used.
+
+The template is used the [AngularJS template](https://docs.angularjs.org/guide/templates) mechanism.
+
+For example, to display the property as bold text in our sample:
+
+```html
+<b>{{property.value.value}}</b>
+```
+
+The property must be associated with an icon, typically PNG, 24 x 24, located at:
+
+```
+src/main/resources
+  \-- static
+     \-- extension
+         \-- myextension
+            \-- property
+               \-- net.nemerosa.ontrack.extension.myextension.category.MyPropertyType.png
+```
+
+### See also
+
+* [Using assets in the HTML template](Extension assets)
+* [Using style in the HTML template](Extension style)
 
 ## See also
 
