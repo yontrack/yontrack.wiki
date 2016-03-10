@@ -37,7 +37,9 @@ For one job, you can:
 * resume it if it was paused
 * remove it if it is an invalid job
 
-You can also select a list of jobs (using the check boxes on the left or the _Select all jobs_ of the _Actions_ menu) and pause or resume all jobs in the selection.
+You can also pause or resume all the jobs using the _Actions_ menu. All jobs currently selected through the filter will be impacted.
+
+The same _Actions_ menu allows also to clear the current filter and to display all the jobs.
 
 ## Managing error messages
 
