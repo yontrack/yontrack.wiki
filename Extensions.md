@@ -205,3 +205,7 @@ Just run:
 The extension is available as a JAR in `build/libs`.
 
 ## Deploying an extension
+
+## See also
+
+* [Ontrack services](Architecture: services)
