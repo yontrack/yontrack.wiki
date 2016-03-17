@@ -2,7 +2,7 @@ Ontrack allows extensions to contribute to the application, and actually, most o
 
 This page explains how to create your own extensions and to deploy them along Ontrack. The same coding principles apply also for coding core extensions and to package them in the main application.
 
-> This feature is in progress and will be available in version 2.20.
+> This feature is in progress and will be available in version **2.20**.
 >
 > :warning: Having the possibility to have external extensions in Ontrack is very new and the way to provide them is likely to change (a bit) in the next versions.
 >
