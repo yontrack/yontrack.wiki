@@ -154,6 +154,7 @@ Ontrack provides the following extension points:
 
 * [Properties](Extension property) - allows to attach a property to an [entity](Model)
 * [Decorators](Extension decorator) - allows to display a decoration for an [entity](Model)
+* [User menu action](Extension user menu) - allows to add an entry in the connected user menu
 
 Other topics:
 
