@@ -155,10 +155,17 @@ Ontrack provides the following extension points:
 * [Properties](Extension property) - allows to attach a property to an [entity](Model)
 * [Decorators](Extension decorator) - allows to display a decoration for an [entity](Model)
 * [User menu action](Extension user menu) - allows to add an entry in the connected user menu
+*  **TODO** [Entity action](Extension entity action) - allows to add an action for the page of an entity
+*  **TODO** [Entity information](Extension entity information) - allows to add some information into the page of an entity
+*  **TODO** [Search extension](Extension search) - provides a search end point for global text based searches
+*  **TODO** [Issue service](Extension issue service) - provides support for a ticketing system
+*  **TODO** [SCM service](Extension SCM service) - provides support for a SCM system
+*  **TODO** [Account management action](Extension account management action) - allows to add an action into the account management
 
 Other topics:
 
 * [Creating pages](Extension pages)
+* [Creating services](Extension services)
 * [Creating jobs](Extension jobs)
 
 ## Testing & running an extension
