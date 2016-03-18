@@ -3,16 +3,14 @@ or wish lists.
 
 ## Switch to Postgresql for the database layer:
 
-* JSON indexation / querying for properties
-* "real" database
-* migration to be done
-
 A migration to Postgres must take the following items into account:
 
 * definition of the schema
-* integration with Liquibase or Flyway (dropping DBInit)
+* integration with ~~Liquibase or~~ Flyway (dropping DBInit)
 * definition of the different ways of working:
   * local development
+    * with Docker
+    * with a Postgres instance
   * build
   * docker
   * installation (RPM, Debian, manual)
