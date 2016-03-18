@@ -206,6 +206,26 @@ The extension is available as a JAR in `build/libs`.
 
 ## Deploying an extension
 
+### Using the Docker image
+
+The [Ontrack Docker image](Installing using Docker) uses the `/var/ontrack/extensions` volume to load extensions from. Bind this volume to your host or to a data container to start putting extensions in it. For example:
+
+```bash
+docker run --volume /extension/on/host:/var/ontrack/extensions ...
+```
+
+### Using the CentOS or Debian/Ubuntu package
+
+The [RPM](RPM installation) and [Debian](Debian installation) packages both use the `/usr/lib/ontrack/extensions` directory for the location of the extensions JAR files.
+
+### In standalone mode
+
+When running [Ontrack directly](Standalone installation), you have to set the `loader.path` to a directory containing the extensions JAR files:
+
+```bash
+java -Dloader.path=/path/to/extensions -jar ... <options>
+```
+
 ## See also
 
 * [Ontrack services](Architecture: services)
