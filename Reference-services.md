@@ -7,4 +7,4 @@ Service | Description
 StructureService | Access to projects, branches and all [entities](Model)
 SecurityService | Checks the current context for authorizations
 PropertyService | Access to the [properties](DSL All Properties) of the entities
-EntityDataService | This service allows to store and retrieve arbitrary data with entities
+EntityDataService | This service allows to store and retrieve arbitrary data with [entities](Model)

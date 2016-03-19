@@ -14,6 +14,7 @@ A migration to Postgres must take the following items into account:
   * build
   * docker
   * installation (RPM, Debian, manual)
+* extensions (like `svn`) can contribute to the schema
 * migration procedure (automated if possible)
 * use of JSON columns for configurations, properties, etc.
 * optimisation of queries using JSON operators

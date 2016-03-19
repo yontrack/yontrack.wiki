@@ -236,4 +236,4 @@ java -Dloader.path=/path/to/extensions -jar ... <options>
 
 ## See also
 
-* [Ontrack services](Architecture: services)
+* [Ontrack services](Reference services)
