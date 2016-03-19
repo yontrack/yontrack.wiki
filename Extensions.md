@@ -1,5 +1,7 @@
 Ontrack allows extensions to contribute to the application, and actually, most of the core features, like [Git change logs](Working with change logs), are indeed extensions.
 
+![Ontrack extension logo](ontrack-extension-logo.png)
+
 This page explains how to create your own extensions and to deploy them along Ontrack. The same coding principles apply also for coding core extensions and to package them in the main application.
 
 > This feature is in progress and will be available in version **2.20**.
