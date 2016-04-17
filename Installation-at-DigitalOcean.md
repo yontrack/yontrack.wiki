@@ -1,6 +1,8 @@
 Ontrack has scripts which allow an easy installation on [DigitalOcean](https://www.digitalocean.com/).
 
-Ontrack itself is deployed there, as a [demonstration installation](https://ontrack.nemerosa.net). Its deployment is part of the the continuous delivery pipeline of Ontrack itself.
+> For the installation of the version 2 of Ontrack, see this [documentation](Installation at DigitalOcean V2) instead.
+
+Ontrack itself is deployed there, as a [demonstration installation](https://ontrack.nemerosa.net). Its deployment is part of the the continuous delivery pipeline of Ontrack.
 
 > All the data examples are applicable for [Ontrack @ Ontrack]((https://ontrack.nemerosa.net) and must be adapted for your own situation.
 
@@ -9,7 +11,7 @@ Ontrack itself is deployed there, as a [demonstration installation](https://ontr
 Clone the latest version of Ontrack and switch to the version you want to install:
 
 ```bash
-git checkout 2.13.7
+git checkout 3.0.0
 ```
 
 The [Docker Machine](https://docs.docker.com/machine/) must be installed.
@@ -30,12 +32,14 @@ productionConf = gradle/env/prod
 # Final URL of the production server
 # Used for acceptance testing only
 productionUrl = https://ontrack.nemerosa.net
+# Password for the `ontrack` user of the Postgresql database
+productionPostgresqlPassword = xxx
 ```
 
 Create the DigitalOcean droplet:
 
 ```bash
-./gradlew -Ppublication productionSetup
+./gradlew -b production.gradle productionSetup
 ```
 
 This creates an `ontrack` Docker Machine. An IP will be assigned to it, and this is the moment to configure your DNS if you have a domain to assign to it.
@@ -60,33 +64,17 @@ server:
 Configure the environment of the production server:
 
 ```bash
-./gradlew -Ppublication productionEnv
+./gradlew -b production.gradle productionEnv
 ```
 
 This will upload the production configuration files onto the droplet.
 
-### Backing up the data (if applicable)
-
-```bash
-./gradlew -Ppublication productionBackup
-```
-
-This will create a `backup-<version>.tgz` file in the `build` directory.
-
-### Restoring data (if needed)
-
-Restore the data using an existing `backup.tgz` file:
-
-```bash
-./gradlew -Ppublication productionRestore -Pbackup=<path/to/backup.tgz>
-```
-
-### Installing Ontrack
+### Installing or updating Ontrack
 
 Starts a new version of Ontrack:
 
 ```bash
-./gradlew -Ppublication productionUpgrade -PontrackVersion=2.13.7
+./gradlew -b production.gradle productionUpgrade -PontrackVersion=3.0.0
 ```
 
 ### Running tests
@@ -94,7 +82,7 @@ Starts a new version of Ontrack:
 In order to validate the installation, you should run:
 
 ```bash
-./gradlew -Ppublication productionTest
+./gradlew -b production.gradle productionTest
 ```
 
 This command relies on the `productionUrl` parameter being correctly configured.
@@ -114,6 +102,11 @@ docker logs `docker-machine config ontrack` ontrack > ontrack.log
 
 See above at _Backing up the data_.
 
+## Migration from V2
+
+See [Migration from H2 to Postgresql](Migration from H2 to Postgresql).
+
 ## See also
 
 * [Installation](Installation)
+* [Migration from H2 to Postgresql](Migration from H2 to Postgresql)
