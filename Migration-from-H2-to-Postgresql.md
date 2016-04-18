@@ -63,8 +63,10 @@ java -jar ontrack-postgresql-migration.jar
 
 The migration logs the different set of data being migrated.
 
-## TODO Security files
+## Security files
 
 The passwords of the built-in users and the ones used to connect to external services are encrypted.
 
 The keys for encryption are available in the `master.key` and  `net.nemerosa.ontrack.security.EncryptionServiceImpl.encryption` files mentioned above.
+
+They must be put in the same location on the Ontrack file system.
