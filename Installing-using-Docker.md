@@ -44,6 +44,9 @@ server:
      key-alias: server
      key-store: "config/ontrack_your_domain.jks"
      key-store-password: "your store password"
+spring:
+ datasource:
+   password: "your postgres password"
 ```
 
 * a `ontrack_your_domain.jks` file which contains the SSL certificate for your web site serving Ontrack. See this [blog entry](https://nemerosa.ghost.io/2015/07/25/enabling-ssl-with-spring-boot-going-real/) to know how to create it.
