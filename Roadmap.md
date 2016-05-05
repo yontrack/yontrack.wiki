@@ -40,3 +40,13 @@ Consider:
 * migration
 * search engine
 
+## Global DSL
+
+The current Ontrack DSL can be used only remotely and cannot be run on the server.
+
+We could design a DSL which can be run, either:
+
+* remotely - interacting with the HTTP API
+* in the server - interacting directly with the services
+
+Additionally, the DSL should be extensible so that extensions can contribute to it, on the same model than the [Jenkins Job DSL](https://github.com/jenkinsci/job-dsl-plugin/wiki/Extending-the-DSL).
