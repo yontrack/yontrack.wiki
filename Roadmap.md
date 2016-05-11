@@ -50,3 +50,7 @@ We could design a DSL which can be run, either:
 * in the server - interacting directly with the services
 
 Additionally, the DSL should be extensible so that extensions can contribute to it, on the same model than the [Jenkins Job DSL](https://github.com/jenkinsci/job-dsl-plugin/wiki/Extending-the-DSL).
+
+## Web hooks
+
+Have the possibility to register Webhooks in Ontrack in order to notify other applications about changes.
