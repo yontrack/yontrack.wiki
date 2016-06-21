@@ -1,18 +1,21 @@
 A [build](Model) can be linked to other builds, using their project name and their build name.
 
-## Input
+This is particularly useful to represent dependencies between builds and projects.
+
+## Definition of links
+
+If authorized, you'll see a _Build links_ command at the top of the build page:
+
+> ![Build links command](property-build-links-command.png)
+
+Clicking on this link will open a dialog which allows you to define the list of links:
 
 > ![Build links input](property-build-links-dialog.png)
 
-The names of the project and of the build might not exist.
+Note that:
 
-## Representation
-
-The list of build links is displayed in the list of properties:
-
-> ![Build links displayed](property-build-links-display.png)
-
-A link to the build page is associated with the build name if available; if the build does not exist, a warning icon, and an associated tooltip, is displayed.
+* usually, you'll probably edit those links in an automated process using the [DSL](DSL Property Build Links)
+* you cannot define or see links to builds for which the project is not accessible to you
 
 ## Decorations
 
@@ -24,7 +27,7 @@ or in the list of builds:
 
 > ![Build links decorations in list](property-build-links-decoration-list.png)
 
-In both cases, if the build exists, the decoration is clickable. If the target build has been promoted, the associated promotions will also be displayed.
+In both cases, the decoration is clickable. If the target build has been promoted, the associated promotions will also be displayed.
 
 > ![Build links promotions](property-build-links-decoration-promotions.png)
 
@@ -38,7 +41,7 @@ The build links properties can be used for queries:
 
 In all those cases, the syntax to find a match is:
 
-* `project:` or `project:*` - all builds which contain a build link to the `project` [project](Project)
+* `project`, `project:` or `project:*` - all builds which contain a build link to the `project` [project](Project)
 * `project:build` - all builds which contain a link to the build `build` in the `project` project
 * `project:build*` - all builds which contain a link to a build starting with `build` in the `project` project. The `*` wildcard can be used in any place
 

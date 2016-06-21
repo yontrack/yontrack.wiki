@@ -25,6 +25,11 @@ By selecting the _Permalink_ option in the _Filter_ menu, you update your browse
 
 Even anonymous (unnamed) filters can be shared this way.
 
+## Build links
+
+Builds can be linked to other builds to indicate dependencies. See the [build links](Build links) documentation for more details.
+
 ## See also
 
-* [[Usage]]
+* [Model](Model)
+* [Build links](Build links)
