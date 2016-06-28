@@ -71,7 +71,7 @@ Provided by Spring Boot:
 * [session metrics](http://docs.spring.io/spring-boot/docs/1.2.2.RELEASE/reference/htmlsingle/#production-ready-session-metrics)
 * [HTTP responses](http://docs.spring.io/spring-boot/docs/1.2.2.RELEASE/reference/htmlsingle/#production-ready-metrics)
 
-Provided by Ontrack:
+Job metrics (_from version 2.22_):
 
 * `job-category.Category.*` - [timer metrics](https://dropwizard.github.io/metrics/3.1.0/manual/core/#timers) for the jobs in a given category (for example: `ontrack.counter.job-category.SVNIndexLatest`)
 * `job.*` - [timer metrics](https://dropwizard.github.io/metrics/3.1.0/manual/core/#timers) for all the jobs
@@ -83,10 +83,10 @@ Provided by Ontrack:
 * `gauge.jobs.<category>.running` - number of running jobs for a given category
 * `gauge.jobs.<category>.disabled` - number of disabled jobs for a given category
 * `gauge.jobs.<category>.error` - number of jobs in error for a given category
-* ~~`counter.job-category.Category.count` - number of _running_ jobs in this category~~ - deprecated since 2.18
-* ~~`counter.job.count` - number of _running_ jobs~~ - deprecated since 2.18
 
-Entity metrics (_version 2.17 only_):
+> Note that those metrics had disappeared since version 2.19 and have been restored in version 2.22 only.
+
+Entity metrics (_from version 2.17 only_):
 
 * `gauge.entity.project` - number of projects
 * `gauge.entity.branch` - number of branches
@@ -99,7 +99,7 @@ Entity metrics (_version 2.17 only_):
 * `gauge.entity.property` - number of properties attached to the entities
 * `gauge.entity.event` - number of generated events
 
-Application errors metrics (_version 2.17_ only):
+Application errors metrics (_from version 2.17_ only):
 
 * `counter.errors` - number of errors which have occurred in Ontrack - using a derivative of this value can help having an idea of the frequency of errors
 * `counter.errors.*` - number of errors for a given category, like `GitService` or `UIErrorHandler`)

@@ -2,7 +2,7 @@ The root entity in Ontrack is the [_project_](Managing the projects).
 
 ![Model](Model.png)
 
-Several [_branches_](Managing the branches) can be attached to a _project_. [_Builds_](Managing the builds) can be created within a branch.
+Several [_branches_](Managing the branches) can be attached to a _project_. [_Builds_](Managing the builds) can be created within a branch and [linked](Build links) to other builds.
 
 _Promotion levels_ and _validation stamps_ are attached to a _branch_:
 

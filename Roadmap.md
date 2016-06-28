@@ -1,7 +1,9 @@
 Here are big ideas for the future of Ontrack. No plan yet, just rough ideas
 or wish lists.
 
-## Switch to Postgresql for the database layer:
+## Switch to Postgresql for the database layer
+
+> Partial support in version 3.0
 
 A migration to Postgres must take the following items into account:
 
@@ -24,18 +26,31 @@ A migration to Postgres must take the following items into account:
 * caching (no existent today)
 * see impact on multi Ontrack cluster
 
-## Having pluggable extensions for Ontrack.
+## Asciidoc for documentation
 
-> Will be available in 2.20
+* Targeting HTML and PDF publication
+* Link with the code or a distinct repository
 
-As of v2, the _extensions_ are just plain modules, and even if they are
-kind of isolated from the core, they still have to be packaged together
-with the application.
+## Using Neo4J as backend
 
-The idea would be to have a pluggable system where the core Ontrack application
-can be delivered, installed and then, later on, extended with real plug-ins.
+Ontrack basically stores its data as a graph, and Neo4J would be a perfect match for the storage.
 
-Main concerns are:
+Consider:
 
-* how to deal with extensions at GUI level - especially when using AngularJS?
-* what plug-in framework to choose? Osgi? Micro services based on discovery?
+* migration
+* search engine
+
+## Global DSL
+
+The current Ontrack DSL can be used only remotely and cannot be run on the server.
+
+We could design a DSL which can be run, either:
+
+* remotely - interacting with the HTTP API
+* in the server - interacting directly with the services
+
+Additionally, the DSL should be extensible so that extensions can contribute to it, on the same model than the [Jenkins Job DSL](https://github.com/jenkinsci/job-dsl-plugin/wiki/Extending-the-DSL).
+
+## Web hooks
+
+Have the possibility to register Webhooks in Ontrack in order to notify other applications about changes.
