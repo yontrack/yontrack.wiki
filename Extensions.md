@@ -1,7 +1,5 @@
 Ontrack allows extensions to contribute to the application, and actually, most of the core features, like [Git change logs](Working with change logs), are indeed extensions.
 
-![Ontrack extension logo](ontrack-extension-logo.png)
-
 This page explains how to create your own extensions and to deploy them along Ontrack. The same coding principles apply also for coding core extensions and to package them in the main application.
 
 > This feature is in progress and will be available in version **2.20**.
@@ -150,6 +148,40 @@ public class MyExtensionFeature extends AbstractExtensionFeature {
 }
 ```
 
+### Writing tests for your extension
+
+Additionally to creating unit tests for your extension, you can
+also write integration tests, which will run with the Ontrack runtime enabled.
+
+> This feature is only available starting from version 2.23.1.
+
+When the `ontrack-extension-plugin` is applied to your code, it
+makes the `ontrack-it-utils` module available for the compilation
+of your tests.
+
+In particular, this allows you to create integration tests which
+inherit from `AbstractServiceTestSupport`, to inject directly
+the Ontrack services you need and to use utility methods to create
+a test environment.
+
+For example:
+
+```java
+public MyTest extends AbstractServiceTestSupport {
+   @Autowired
+   private StructureService structureService
+   @Test
+   public void sample_test() {
+      // Creates a project
+      Project p = doCreateProject();
+      // Can retrieve it by name...
+      asUser().withView(p).execute(() ->
+         assertTrue(structureService.findProjectByName(p.getName()).isPresent())
+      );
+   }
+}
+```
+
 ## List of extension points
 
 Ontrack provides the following extension points:
@@ -170,7 +202,7 @@ Other topics:
 * [Creating services](Extension services)
 * [Creating jobs](Extension jobs)
 
-## Testing & running an extension
+## Running an extension
 
 ### Using Gradle
 
