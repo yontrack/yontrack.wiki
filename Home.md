@@ -1,1 +1,1 @@
-* [Change logs](changelogs.md)
+* [Change logs](changelogs)
