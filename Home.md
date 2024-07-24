@@ -1,1 +1,1 @@
-* [Change logs](changelogs/README.md)
+* [Change logs](changelogs.md)
