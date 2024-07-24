@@ -6,7 +6,7 @@ The change logs below lists only major changes.
 
 ## 4.9
 
-### 4.9.5
+### 4.9.6
 
 #### Tracking of auto-versioning
 
@@ -45,6 +45,10 @@ The promotion run page, while present in the legacy UI, was still missing in the
 Finally, the auto-versioning audit now contains a link to the actual promotion run which triggered it. From there, as mentioned above, you can track the reasons of why the auto-versioning was requested in the first place.
 
 ![Tracking in the audit details](4.9.5-audit.png)
+
+### 4.9.5
+
+#1327 - the branch auto-versioning configuration is now displayed in its own page. It can be accessed either from the branch information (the (i) icon at the bottom right corner) or through the Tools dropdown. Note that this view replaces the simple YAML dump which was previously displayed in the branch information panel. The auto-versioning configuration can now be deleted by authorized users (or parts of it).
 
 ### 4.9.4
 
