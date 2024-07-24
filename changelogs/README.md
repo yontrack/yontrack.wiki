@@ -1,0 +1,64 @@
+# Change logs
+
+All releases of Ontrack are listed at https://github.com/nemerosa/ontrack/releases.
+
+The change logs below lists only major changes.
+
+## 4.9
+
+### 4.9.5
+
+#### Tracking of auto-versioning
+
+While the auto-versioning processes could always be followed using the "auto-versioning audit" page, it was always difficult to track _why_ some auto-versioning took place or most importantly, why they did not.
+
+Starting from 4.9.6, in the Ontrack Next UI, you can track this information at several levels.
+
+##### Tracking in the promotion run page
+
+When going to the details of a promotion, you can see all the possible auto-versioning processes that have or could have been requested.
+
+For each of them, you can access the potential target branch and its auto-versioning configuration.
+
+You can immediately see the status of the auto-versioning request (if it was actually requested, and if yes, its status and also a link to its detailed audit).
+
+![Tracking in the promotion run page](4.9.5-promotion-run.png)
+
+##### Tracking in the promotion level page
+
+In the promotion level page, you see a more static view of the potential auto-versioning targets:
+
+![Tracking in the promotion level page](4.9.5-promotion-level.png)
+
+This gives you a view of what are the eligible branches for the auto-versioning based on this promotion.
+
+##### Accessing the promotion runs
+
+The promotion run page, while present in the legacy UI, was still missing in the Ontrack Next UI. You can now access it from:
+
+* the history of runs in the promotion level page
+* the promotions in the build rows in the branch page
+* the history of promotions in the build page
+
+##### Tracking in the audit details
+
+Finally, the auto-versioning audit now contains a link to the actual promotion run which triggered it. From there, as mentioned above, you can track the reasons of why the auto-versioning was requested in the first place.
+
+![Tracking in the audit details](4.9.5-audit.png)
+
+### 4.9.4
+
+Thanks to #1332, the Promotion Level page now displays the list of branches that will be targeted by auto-versioning whenever this promotion is granted to a build.
+
+### 4.9.0
+
+#### Subscription names
+
+Version 4.9 introduces names for the subscriptions. Before, subscriptions were anonymous, leading to issues when modifying them (subscriptions were often duplicated).
+
+When migrating to 4.9, subscription names will be automatically generated, but the recommendation is to name them properly, using the UI or the API.
+
+If using the [Ontrack Jenkins pipeline library](https://github.com/nemerosa/ontrack-jenkins-cli-pipeline), you can upgrade to version 4.9.
+
+As of 4.x, the subscription name remains optional for backward compatibility and will be generated if not provided. It'll become required in Ontrack 5.x.
+
