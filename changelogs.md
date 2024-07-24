@@ -6,6 +6,12 @@ The change logs below lists only major changes.
 
 ## 4.9
 
+### 4.9.7
+
+Notifications linked to a promotion can now be seen in the promotion run page:
+
+![image](https://github.com/user-attachments/assets/6f362781-9b59-4bef-8bb7-99022dcc1f58)
+
 ### 4.9.6
 
 #### Tracking of auto-versioning
