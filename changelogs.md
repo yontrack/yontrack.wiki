@@ -54,11 +54,15 @@ Finally, the auto-versioning audit now contains a link to the actual promotion r
 
 ### 4.9.5
 
-#1327 - the branch auto-versioning configuration is now displayed in its own page. It can be accessed either from the branch information (the (i) icon at the bottom right corner) or through the Tools dropdown. Note that this view replaces the simple YAML dump which was previously displayed in the branch information panel. The auto-versioning configuration can now be deleted by authorized users (or parts of it).
+The branch auto-versioning configuration is now displayed in its own page. It can be accessed either from the branch information (the (i) icon at the bottom right corner) or through the Tools dropdown. Note that this view replaces the simple YAML dump which was previously displayed in the branch information panel. The auto-versioning configuration can now be deleted by authorized users (or parts of it).
+
+![image](https://github.com/user-attachments/assets/4f880e38-b493-40f0-a297-f5aa0a021947)
 
 ### 4.9.4
 
-Thanks to #1332, the Promotion Level page now displays the list of branches that will be targeted by auto-versioning whenever this promotion is granted to a build.
+The Promotion Level page now displays the list of branches that will be targeted by auto-versioning whenever this promotion is granted to a build:
+
+![image](https://github.com/user-attachments/assets/1266f94b-c1ed-4dd4-8af8-340b7f5088fe)
 
 ### 4.9.0
 
