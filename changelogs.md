@@ -6,6 +6,34 @@ The change logs below lists only major changes.
 
 ## 4.9
 
+### 4.9.9
+
+#### Automated deletion of branches for auto-versioning
+
+When auto-versioning requests are processed, the source branch (the one containing the actual version update and any post-processing result) is always created anew, deleting any previous branch.
+
+#### Version source links
+
+In the auto-versioning configurations, the `versionSource` parameter is used to control how the "version" is extracted from the build having been promoted.
+
+There is a new `link` version source having the following format, allowing to get the version from linked builds:
+
+```
+link/<project>[/<qualifier>][-><sub version>]
+```
+
+Examples: 
+
+* `link/dependency` to get the version of a build linked to the promoted build for the `dependency` project
+* `link/dependency/my-qualifier` using a qualifier
+
+The linked build can have its own version source after the `->` separator and links can be chained:
+
+* `link/dependency/my-qualifier->link/component->metaInfo/rpmVersion`
+
+This allows the launch to auto-versioning for components linked to the life-cycle of an aggregator component.
+
+
 ### 4.9.7
 
 Notifications linked to a promotion can now be seen in the promotion run page:
