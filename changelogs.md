@@ -4,6 +4,37 @@ All releases of Ontrack are listed at https://github.com/nemerosa/ontrack/releas
 
 The change logs below lists only major changes.
 
+## 4.10
+
+### 4.10.0
+
+Before this version, an auto-versioning configuration could only edit one file (or a list of files having the same format) and any special case had to be dealt with using some kind of post-processing. This could be both artificial and cumbersome in some simple cases.
+
+Starting from 4.10, an auto-versioning configuration, additional to its main or default path, format, etc., can define additional files or sets of files to be adapted as well.
+
+For example:
+
+```yaml
+configurations:
+  - # ...
+    targetPath: "gradle.properties"
+    targetProperty: "one-version"
+    additionalPaths:
+      - path: manifest.toml
+        property: global.oneVersion
+        propertyType: toml
+        versionSource: metaInfo/rpmVersion
+```
+
+In this case, we want the auto-versioning to:
+
+* update the `one-version` property of the `gradle.properties` file using the version of the build having been promoted
+* update the `global.oneVersion` property of the `manifest.toml` file, but this time using the `rpmVersion` meta-information of the build having been promoted
+
+Both changes will be part of the same PR.
+
+Post-processing is still possible and would be run after all changes have been applied first (default path & additional paths).
+
 ## 4.9
 
 ### 4.9.9
