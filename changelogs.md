@@ -35,6 +35,8 @@ Both changes will be part of the same PR.
 
 Post-processing is still possible and would be run after all changes have been applied first (default path & additional paths).
 
+> If you're using the [ontrack-jenkins-cli-pipeline](https://github.com/nemerosa/ontrack-jenkins-cli-pipeline) and want to setup additional paths, you need to use at least its version 4.10. Prior versions will keep working with Ontrack 4.10 but you won't be able to setup these additional paths.
+
 ## 4.9
 
 ### 4.9.9
