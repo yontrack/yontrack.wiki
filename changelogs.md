@@ -6,6 +6,16 @@ The change logs below lists only major changes.
 
 ## 4.10
 
+### 4.10.1
+
+In the notification recordings, it's now possible to access a page listing all properties of the recordings, as well as expanding its details in the table.
+
+On this page, as well as in the expanded rows, the subscription link (if applicable) has been refactored for more clarity. The main event responsible for the notification (like a link to a promotion run) is also available.
+
+The subscription source and the corresponding triggering event is now also displayed in the workflow list & details.
+
+Overall, this allows a complete bidirectional traceability between all elements participating into a notification: the entities, the subscriptions, the notification itself, any workflow, etc.
+
 ### 4.10.0
 
 Before this version, an auto-versioning configuration could only edit one file (or a list of files having the same format) and any special case had to be dealt with using some kind of post-processing. This could be both artificial and cumbersome in some simple cases.
