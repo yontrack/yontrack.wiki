@@ -6,7 +6,7 @@ The change logs below lists only major changes.
 
 ## 4.10
 
-### 4.10.1
+### 4.10.2
 
 In the notification recordings, it's now possible to access a page listing all properties of the recordings, as well as expanding its details in the table.
 
