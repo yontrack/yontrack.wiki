@@ -2,9 +2,21 @@
 
 All releases of Ontrack are listed at https://github.com/nemerosa/ontrack/releases.
 
-The change logs below lists only major changes.
+The changelog below lists only major changes.
 
 ## 4.10
+
+### 4.10.3
+
+In the build page, the promotion runs now show how many notifications for each status (success, running & errored) have run for them. This allows the tracking of any event linked to these promotions. Clicking these notifications goes to the promotion run page, where more details are available.
+
+![image](https://github.com/user-attachments/assets/49133272-f3ea-4d95-9217-cbf523857a13)
+
+In the branch page, the same kind of information is displayed for each build: the number of notifications for each status.
+
+![image](https://github.com/user-attachments/assets/d6ef246b-9e65-4da1-b3f7-f4ebd456f786)
+
+Clicking such an annotation goes to the build page, where the notifications linked to this build are now also displayed.
 
 ### 4.10.2
 
