@@ -4,6 +4,41 @@ All releases of Ontrack are listed at https://github.com/nemerosa/ontrack/releas
 
 The changelog below lists only major changes.
 
+## 4.11
+
+The 4.11 release introduces a couple of major changes, some visible, some in the background.
+
+### 4.11.0
+
+#### License and feature model
+
+Starting from 4.11, some features are hidden and are available only if you provide a signed license to Ontrack. Please contact the [Ontrack support](mailto:ontrack@nemerosa.com) on how to get and install a license.
+
+#### Preview of environments and deployments
+
+_Licensed feature_
+
+Ontrack now offers the possibility to go beyond CI and to deal directly with deployments, without using promotions or other means to simulate this.
+
+Please contact the [Ontrack support](mailto:ontrack@nemerosa.com) on how to get a demo.
+
+#### Workflow engine performance optimizations
+
+Workflows are a way to perform some orchestration of tasks upon some events happening in Ontrack. In 4.11, the workflow engine has been reviewed for better performances and true parallelism.
+
+#### Promotions in the build page [Next UI]
+
+The promotions in the build page are now displayed horizontally instead of vertically. This allows for a better support for extra features like deployments.
+
+#### API changes
+
+* the GraphQL `WorkflowInstance.context` field has been replaced by `WorkflowInstance.event`
+* the type of the `id` field for all project entities has been changed from `Int!` to `ID!` - the only impact is that these fields are now returned in the JSON as strings instead of numbers (`"12"` instead of `12`) 
+
+#### Misc
+
+* different warnings in the Next UI were persistent. You can now dismiss them.
+
 ## 4.10
 
 ### 4.10.3
