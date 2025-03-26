@@ -4,6 +4,17 @@ All releases of Ontrack are listed at https://github.com/nemerosa/ontrack/releas
 
 The changelog below lists only major changes.
 
+## 4.12
+
+The 4.12 introduces changes in how auto-versioning is managed in the backend.
+
+### 4.12.0
+
+The following configuration properties are not used any longer:
+
+* `ONTRACK_EXTENSION_AUTO_VERSIONING_QUEUE_PROJECTS` - it is no longer possible to create specific queues for the auto-versioning of some projects and it should not be needed any longer
+* `ONTRACK_EXTENSION_AUTO_VERSIONING_QUEUE_ASYNC` - auto-versioning management is always asynchronous
+
 ## 4.11
 
 The 4.11 release introduces a couple of major changes, some visible, some in the background.
