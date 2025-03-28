@@ -8,6 +8,12 @@ The changelog below lists only major changes.
 
 The 4.12 introduces changes in how auto-versioning is managed in the backend.
 
+### 4.12.3
+
+All dependencies of Ontrack have been upgraded to their latest compatible & secure minor version.
+
+If deploying with the Helm chart, using the [Ontrack Helm chart](https://github.com/nemerosa/ontrack-chart) 0.13.1 or later is recommended.
+
 ### 4.12.0
 
 The following configuration properties are not used any longer:
