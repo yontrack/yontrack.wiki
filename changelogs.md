@@ -4,6 +4,18 @@ All releases of Ontrack are listed at https://github.com/nemerosa/ontrack/releas
 
 The changelog below lists only major changes.
 
+## 4.13
+
+Version 4.13 introduces the Yontrack name and will be the last 4.x version before the major 5.x version.
+
+### 4.13.8
+
+* Template expressions can be escaped using a double dollar sign (`$$`). For example, in the `This is not an $${expression}` template, the result would be evaluated to `This is not an ${expression}`
+
+### 4.13.4
+
+* Parameters and commands for the Jenkins auto-versioning post-processing are templates
+
 ## 4.12
 
 The 4.12 introduces changes in how auto-versioning is managed in the backend.
