@@ -8,6 +8,10 @@ The changelog below lists only major changes.
 
 Version 4.13 introduces the Yontrack name and will be the last 4.x version before the major 5.x version.
 
+### 4.13.13
+
+* When setting `autoApproval: true` on an auto-versioning config, the "auto-merge token" was required so that an approval could be added to the auto-versioning pull request. In some setup, the pull requests don't need approval to be merged or can be added to the "Bypass list" of the GitHub repository or organization. To comply with both situations (approvals needed or not), the "auto-merge" token presence is now used to check if the pull request must be approved automatically or not. No need to change any configuration nor settings.
+
 ### 4.13.8
 
 * Template expressions can be escaped using a double dollar sign (`$$`). For example, in the `This is not an $${expression}` template, the result would be evaluated to `This is not an ${expression}`
