@@ -8,6 +8,26 @@ The changelog below lists only major changes.
 
 Version 4.13 introduces the Yontrack name and will be the last 4.x version before the major 5.x version.
 
+### 4.13.16
+
+When defining the configuration for some auto-versioning post-processing based on a GitHub workflow, there are the following changes:
+
+* added the possibility to have a list of arbitrary paramaters that can be passed to the target workflow as inputs
+* properties like `dockerImage`, `dockerCommand`, `commitMessage` and the parameters values are all considered as templates. Expressions like `${sourceBuild.release}` would be expanded using the [auto-versioning templating context](https://static.nemerosa.net/ontrack/release/latest/docs/doc/index.html#appendix-templating-contexts-auto-versioning). Note that any previous `${...}` must be escaped into `$${...}` if it is not a template
+
+Example:
+
+```yaml
+postProcessing: github
+postProcessingConfig:
+  dockerImage: some/image
+  dockerCommand: './command.sh ${VERSION}'
+  commitMessage: 'Upgrading to version ${VERSION}'
+  parameters:
+    - name: buildName
+      value: '${sourceBuild}'
+```
+
 ### 4.13.13
 
 * When setting `autoApproval: true` on an auto-versioning config, the "auto-merge token" was required so that an approval could be added to the auto-versioning pull request. In some setup, the pull requests don't need approval to be merged or can be added to the "Bypass list" of the GitHub repository or organization. To comply with both situations (approvals needed or not), the "auto-merge" token presence is now used to check if the pull request must be approved automatically or not. No need to change any configuration nor settings.
