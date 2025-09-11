@@ -1,12 +1,19 @@
-# Change logs
+# V4 release notes
 
-All releases of Ontrack are listed at https://github.com/nemerosa/ontrack/releases.
-
-The changelog below lists only major changes.
+> All releases of Ontrack are listed at https://github.com/nemerosa/ontrack/releases.
+> 
+> The changelog below lists only major changes.
 
 ## 4.13
 
 Version 4.13 introduces the Yontrack name and will be the last 4.x version before the major 5.x version.
+
+### 4.13.17
+
+When a project is linked to a GitHub repository, the corresponding decoration
+(the small GitHub icon close to the project name) is now a link to the GitHub repository.
+
+Some secrets were leaking in the CasC exported configuration (GitHub ingestion token & Slack token). They are now obfuscated. The severity was minor since only administrators could perform such an export.
 
 ### 4.13.16
 
