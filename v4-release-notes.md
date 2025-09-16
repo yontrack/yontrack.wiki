@@ -8,6 +8,20 @@
 
 Version 4.13 introduces the Yontrack name and will be the last 4.x version before the major 5.x version.
 
+### 4.13.18
+
+Build links between two projects can be _qualified_ and this can be also done
+for the links created by the auto-versioning check. While the qualifiers were
+correctly set for these links, they were not displayed in the auto-versioning
+audit.
+
+The GitHub auto-versioning post-processing workflow example has been updated
+in the documentation for more simplicity.
+
+When configuring the GitHub auto-versioning post-processing at branch level,
+you can now override more than the workflow name, but also the repository
+and the branch.
+
 ### 4.13.17
 
 When a project is linked to a GitHub repository, the corresponding decoration
