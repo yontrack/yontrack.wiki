@@ -8,6 +8,17 @@
 
 Version 4.13 introduces the Yontrack name and will be the last 4.x version before the major 5.x version.
 
+### 4.13.19
+
+The "test summary" validation data type has a new `failWhenNoResults`
+option which sets the validation to fail if there are no tests.
+
+It's set to `false` by default, so that the old behaviour is maintained
+(the validation is marked as passed if there are no tests).
+
+The Ontrack CLI (0.13.0) and the Jenkins pipeline steps (4.13) have been
+adapted to take into account this new option.
+
 ### 4.13.18
 
 Build links between two projects can be _qualified_ and this can be also done
