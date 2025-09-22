@@ -8,6 +8,33 @@
 
 Version 4.13 introduces the Yontrack name and will be the last 4.x version before the major 5.x version.
 
+### 4.13.20
+
+New `createValidationRunByRelease` mutation which allows
+to create a validation for a build using only its project
+name and its release label.
+
+For example:
+
+```graphql
+mutation {
+    createValidationRunByRelease(input: {
+        project: "yontrack",
+        buildRelease: "4.13.20",
+        # ...
+    }) {
+        # ...
+        errors {
+            message
+        }
+    }
+}
+```
+
+This can be convenient when external components call Yontrack
+to perform a validation in one call and knowing only
+the project and the release.
+
 ### 4.13.19
 
 The "test summary" validation data type has a new `failWhenNoResults`
