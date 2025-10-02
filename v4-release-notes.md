@@ -8,6 +8,29 @@
 
 Version 4.13 introduces the Yontrack name and will be the last 4.x version before the major 5.x version.
 
+### 4.13.23
+
+When using Jira Cloud and using service accounts (not
+linked to any user) for automation, the API URL is not the
+same as the UI URL.
+
+The Jira API URL can now be specified separately either in the
+UI configuration or in Casc:
+
+```yaml
+ontrack:
+    config:
+        jira:
+            - name: jira
+              url: https://jira.nemerosa.com
+              apiUrl: https://api.atlassian.com/cloudid
+              user: ...
+              password: ...
+```
+
+In most of views, when a link to a build is displayed, the
+display name (the value of the release property), when available, is now displayed instead of the build name..
+
 ### 4.13.20
 
 New `createValidationRunByRelease` mutation which allows
