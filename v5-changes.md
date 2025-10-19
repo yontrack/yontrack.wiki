@@ -136,6 +136,13 @@ Following metrics have been added:
   * ontrack_extension_scm_branch_info_promotions - given a build, how long does it take to find its promotions
 * GitHub
   * ontrack_extension_github_ratelimit_search_exceeded - count of times the search API rate limit has been exceeded
+* CI configuration
+  * ontrack_extension_config_project_duration - time to configure a project
+  * ontrack_extension_config_branch_duration - time to configure a branch
+  * ontrack_extension_config_build_duration - time to configure a build
+  * ontrack_extension_config_project_count - number of configured projects
+  * ontrack_extension_config_branch_count - number of configured branches
+  * ontrack_extension_config_build_count - number of configured builds
 
 ## Background jobs
 
