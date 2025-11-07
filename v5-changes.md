@@ -95,6 +95,11 @@ The `scmChangeLog` field must be used instead. For example:
 
 > Note that many other fields are available.
 
+# SCM catalog is disabled by default
+
+The SCM catalog is now disabled by default. In case you need it, you can reactivate it using the `ontrack.config.extension.scm.catalog.enabled` property or
+`ONTRACK_CONFIG_EXTENSION_SCM_CATALOG_ENABLED` environment variable.
+
 # Git pull requests are not supported by default
 
 The support for pull requests in Yontrack has been removed by default.
