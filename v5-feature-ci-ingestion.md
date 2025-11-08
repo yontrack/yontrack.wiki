@@ -161,10 +161,33 @@ These environment variables are used for:
 * `VERSION` - used by Yontrack to detect the version (label/release name)
 * `BUILD_NUMBER` - used by Yontrack to create a suffix for the build technical name
 
-## GitHub action (**still to be done**)
+## GitHub action
+
+> See https://github.com/nemerosa/ontrack-github-actions-cli-config/
+
+Example:
 
 ```yaml
-- uses: nemerosa/ontrack-cli-github-action-configure-build
-  with:
-    config: .yontrack/ci.yaml
+  - name: "Yontrack configuration"
+    id: yontrack-config
+    uses: nemerosa/ontrack-github-actions-cli-config@main
+    env:
+      YONTRACK_URL: ${{ vars.YONTRACK_URL }}
+      YONTRACK_TOKEN: ${{ secrets.YONTRACK_TOKEN }}
+    with:
+      version: <CLI version>
 ```
+
+The configuration file is expected at `.yontrack/ci.yaml` (this can be changed using the `config` parameter).
+
+The following environment variables are passed to Yontrack:
+
+* `GITHUB_SERVER_URL`
+* `GITHUB_REPOSITORY`
+* `GITHUB_REF_NAME`
+* `GITHUB_RUN_ID`
+* `GITHUB_RUN_NUMBER`
+* `GITHUB_WORKFLOW`
+* `GITHUB_EVENT_NAME`
+* `GITHUB_ACTIONS`
+* `GITHUB_SHA`
