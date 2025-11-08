@@ -148,6 +148,9 @@ Following metrics have been added:
   * ontrack_extension_config_project_count - number of configured projects
   * ontrack_extension_config_branch_count - number of configured branches
   * ontrack_extension_config_build_count - number of configured builds
+* Casc
+  * ontrack_extension_casc_error_count - number of errors when loading Casc
+  * ontrack_extension_casc_loading_time - time to load Casc
 
 ## Background jobs
 
