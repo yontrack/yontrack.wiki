@@ -109,6 +109,10 @@ If you need them, you can reactivate them using the `ontrack.config.extension.gi
 > It’s possible, but not planned yet, that the way that pull requests are dealt with by Yontrack could be revisited in
 > the future. Feedback on this is welcome!
 
+# Dependency changes
+
+* Postgres version has been upgraded from 15 to 17. See [migration notes](v5-migration) for possible impacts.
+
 # Operations
 
 ## Application configuration
