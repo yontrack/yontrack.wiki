@@ -378,6 +378,7 @@ The following endpoints have been removed:
     * /rest/user/*
 * Misc
     * PUT /extension/indicators/portfolios/global-indicators/update
+    * GET /rest/admin/status - use the GraphQL `systemHealth` root query instead
 
 > Prefer using the GraphQL API because of its wider coverage. The Next UI of Yontrack is using exclusively the GraphQL
 > API.
