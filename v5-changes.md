@@ -112,6 +112,7 @@ If you need them, you can reactivate them using the `ontrack.config.extension.gi
 # Dependency changes
 
 * Postgres version has been upgraded from 15 to 17. See [migration notes](v5-migration) for possible impacts.
+* Rabbit MQ has been upgraded from 3.13.7 to 4.1.3 - no migration needed
 
 # Operations
 
