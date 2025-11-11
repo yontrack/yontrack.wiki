@@ -117,8 +117,20 @@ If you need them, you can reactivate them using the `ontrack.config.extension.gi
 
 ## Application configuration
 
+Removals:
+
 * `ONTRACK_CONFIG_UI_ENABLED` has been removed (always true)
 * `ONTRACK_CONFIG_UI_URI` has been removed (always points to the root URL defined by `ONTRACK_CONFIG_URL`)
+* `ONTRACK_EXTENSION_AUTO_VERSIONING_QUEUE_ASYNC` is not used any longer
+* `ONTRACK_EXTENSION_AUTO_VERSIONING_QUEUE_PROJECTS` is not used any longer
+* `ONTRACK_CONFIG_EXTENSION_NOTIFICATIONS_PROCESSING_QUEUE_ASYNC` is not used any longer
+* `ONTRACK_CONFIG_EXTENSION_NOTIFICATIONS_PROCESSING_QUEUE_CONCURRENCY` is not used any longer
+
+Additions:
+
+* `ONTRACK_CONFIG_EXTENSION_NOTIFICATIONS_PROCESSING_QUEUE_LISTENER_QUEUES` defaults to `5` and is used to configure the number of queues used by the notification listening queue.
+
+* `ONTRACK_CONFIG_EXTENSION_NOTIFICATIONS_PROCESSING_QUEUE_PROCESSING_QUEUES` defaults to `5` and is used to configure the number of queues used by the notification processing queue.
 
 ## Casc changes
 
@@ -167,11 +179,6 @@ Following jobs have been added:
 ## Webhooks
 
 Webhook management is available in the UI only if webhooks are enabled.
-
-## Configuration properties changes
-
-* `ontrack.extension.auto-versioning.queue.async` is not used any longer
-* `ontrack.extension.auto-versioning.queue.projects` is not used any longer
 
 # Deprecations and removals
 
