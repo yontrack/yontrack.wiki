@@ -132,3 +132,16 @@ kubectl scale sts/$INSTANCE-yontrack-chart --replicas 1
 
 > If using ArgoCD for your deployments, remove the "deny" sync window 
 > that you had created before the migration.
+
+# Migration of Elasticsearch
+
+Elasticsearch has been upgraded from 7.17.3 to 9.2.0.
+
+If you're using an external Elasticsearch cluster, you'll need to upgrade it to at least version 9.
+
+If you're using the Yontrack Helm chart and deploy Elasticsearch as a service, no action is required. The following things will be done automatically:
+
+1. the old Elasticsearch PVC will be unbound (we may need to delete it manually, depending on your setup)
+2. a new Elasticsearch PVC will be created for the updated Elasticsearch version
+3. the Yontrack `Pod` has now an init container that will wait for Elasticsearch to be ready before starting the application
+4. the Elasticsearch new indices will be created and populated on startup (only once)

@@ -46,6 +46,19 @@ The Next UI is now the unique UI of Yontrack.
 
 > In case some elements were available in the legacy UI and are no longer available in V5, please contact the support.
 
+# UI changes
+
+## Search box
+
+The search box has been completely reworked: it now presents the results
+directly under the search box, instead of being presented in a separate
+page. The results are also grouped per type:
+
+![Search box](v5-changes-search-box.png)
+
+This search now also replaces the "project search" box which was previously
+available in the home page.
+
 # GraphQL changes
 
 Besides the elements that were already deprecated in V4 and have been removed in V5 (
@@ -97,7 +110,8 @@ The `scmChangeLog` field must be used instead. For example:
 
 # SCM catalog is disabled by default
 
-The SCM catalog is now disabled by default. In case you need it, you can reactivate it using the `ontrack.config.extension.scm.catalog.enabled` property or
+The SCM catalog is now disabled by default. In case you need it, you can reactivate it using the
+`ontrack.config.extension.scm.catalog.enabled` property or
 `ONTRACK_CONFIG_EXTENSION_SCM_CATALOG_ENABLED` environment variable.
 
 # Git pull requests are not supported by default
@@ -109,10 +123,19 @@ If you need them, you can reactivate them using the `ontrack.config.extension.gi
 > It’s possible, but not planned yet, that the way that pull requests are dealt with by Yontrack could be revisited in
 > the future. Feedback on this is welcome!
 
+# Search of meta-information has been removed
+
+Searching builds, branches, projects, etc. based on their meta-information has been removed from the general text-based
+search.
+
+It remains available through dedicated queries.
+
 # Dependency changes
 
 * Postgres version has been upgraded from 15 to 17. See [migration notes](v5-migration) for possible impacts.
 * Rabbit MQ has been upgraded from 3.13.7 to 4.1.3 - no migration needed
+* Elasticsearch version has been upgraded from 7.17.3 to 9.2.0 - See [migration notes](v5-migration) for possible
+  impacts.
 
 # Operations
 
@@ -129,21 +152,24 @@ Removals:
 
 Additions:
 
-* `ONTRACK_CONFIG_EXTENSION_NOTIFICATIONS_PROCESSING_QUEUE_LISTENER_QUEUES` defaults to `5` and is used to configure the number of queues used by the notification listening queue.
+* `ONTRACK_CONFIG_EXTENSION_NOTIFICATIONS_PROCESSING_QUEUE_LISTENER_QUEUES` defaults to `5` and is used to configure the
+  number of queues used by the notification listening queue.
 
-* `ONTRACK_CONFIG_EXTENSION_NOTIFICATIONS_PROCESSING_QUEUE_PROCESSING_QUEUES` defaults to `5` and is used to configure the number of queues used by the notification processing queue.
+* `ONTRACK_CONFIG_EXTENSION_NOTIFICATIONS_PROCESSING_QUEUE_PROCESSING_QUEUES` defaults to `5` and is used to configure
+  the number of queues used by the notification processing queue.
 
 ## Casc changes
 
 * `group-mappings` syntax has changed. Each item has only two attributes:
-  * `idp` - the name of the group as provided by the IdP
-  * `group` - the name of the group in Yontrack
+    * `idp` - the name of the group as provided by the IdP
+    * `group` - the name of the group in Yontrack
 
 * `main-build-links` settings have been removed.
 
 ## Removal of application logs
 
-In V4, Yontrack was storing error logs internally, and these were accessible through endpoints like `/rest/admin/logs`. These have been removed.
+In V4, Yontrack was storing error logs internally, and these were accessible through endpoints like `/rest/admin/logs`.
+These have been removed.
 
 Error logs, like any other logs, must now be retrieved through operational logs output by Yontrack as JSON.
 
@@ -152,22 +178,25 @@ Error logs, like any other logs, must now be retrieved through operational logs 
 Following metrics have been added:
 
 * Getting timing information about getting SCM branch info about a commit:
-  * ontrack_extension_scm_branch_info_branches - when getting some information about a commit, how does it take to find the associated branches
-  * ontrack_extension_scm_branch_info_index - given the list of branches, how long does it take to get the list of corresponding Yontrack branches
-  * ontrack_extension_scm_branch_info_build - given an indexed branch, how long does it take to find the earliest build after the commit
-  * ontrack_extension_scm_branch_info_promotions - given a build, how long does it take to find its promotions
+    * ontrack_extension_scm_branch_info_branches - when getting some information about a commit, how does it take to
+      find the associated branches
+    * ontrack_extension_scm_branch_info_index - given the list of branches, how long does it take to get the list of
+      corresponding Yontrack branches
+    * ontrack_extension_scm_branch_info_build - given an indexed branch, how long does it take to find the earliest
+      build after the commit
+    * ontrack_extension_scm_branch_info_promotions - given a build, how long does it take to find its promotions
 * GitHub
-  * ontrack_extension_github_ratelimit_search_exceeded - count of times the search API rate limit has been exceeded
+    * ontrack_extension_github_ratelimit_search_exceeded - count of times the search API rate limit has been exceeded
 * CI configuration
-  * ontrack_extension_config_project_duration - time to configure a project
-  * ontrack_extension_config_branch_duration - time to configure a branch
-  * ontrack_extension_config_build_duration - time to configure a build
-  * ontrack_extension_config_project_count - number of configured projects
-  * ontrack_extension_config_branch_count - number of configured branches
-  * ontrack_extension_config_build_count - number of configured builds
+    * ontrack_extension_config_project_duration - time to configure a project
+    * ontrack_extension_config_branch_duration - time to configure a branch
+    * ontrack_extension_config_build_duration - time to configure a build
+    * ontrack_extension_config_project_count - number of configured projects
+    * ontrack_extension_config_branch_count - number of configured branches
+    * ontrack_extension_config_build_count - number of configured builds
 * Casc
-  * ontrack_extension_casc_error_count - number of errors when loading Casc
-  * ontrack_extension_casc_loading_time - time to load Casc
+    * ontrack_extension_casc_error_count - number of errors when loading Casc
+    * ontrack_extension_casc_loading_time - time to load Casc
 
 ## Background jobs
 
@@ -190,7 +219,8 @@ confirmation that they are used.
 
 # Git remote repositories deprecated
 
-Only Git repositories accessible through an API (GitHub, Bitbucket Server/Cloud, GitLab, etc.) are supported. Raw Git repositories are no longer supported and will be removed in V6.
+Only Git repositories accessible through an API (GitHub, Bitbucket Server/Cloud, GitLab, etc.) are supported. Raw Git
+repositories are no longer supported and will be removed in V6.
 
 ### Combined issue service
 
@@ -243,6 +273,8 @@ Root queries:
 * indicatorPortfolioOfPortfolios - removed, use indicator views instead
 * gitCommitInfo - removed, use scmCommitInfo instead
 * gitIssueInfo - removed, use gitIssueInfo instead
+* search - the `type` argument is now required (the list of search types can be accessed through the `searchResultTypes`
+  query)
 
 Fields:
 
