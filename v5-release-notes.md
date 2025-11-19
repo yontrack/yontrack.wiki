@@ -6,10 +6,10 @@
 ## Overview of changes
 
 * Security revamp (completed)
-* Next UI only (ongoing)
-* [Ingestion of CI configuration](v5-feature-ci-ingestion) (ongoing)
-* [Universal search box](v5-feature-universal-search-box) (ongoing)
-* Upgrade to Elasticsearch 9 (ongoing)
+* Next UI only (completed)
+* [Ingestion of CI configuration](v5-feature-ci-ingestion) (completed)
+* [Universal search box](v5-feature-universal-search-box) (completed)
+* Upgrade to Elasticsearch 9 (completed)
 
 ## Changes
 
