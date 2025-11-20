@@ -3,9 +3,13 @@ V5 migration from V4
 
 # Migration of authentication
 
+> Note that Yontrack V5 does not support multiple authentication providers.
+
 ## Ontrack built-in users to Keycloak
 
-TBD
+The migration of built-in users to Keycloak is not supported out of the box.
+
+> Please contact the support if you need assistance on this topic.
 
 ## LDAP to Keycloak LDAP delegation
 
@@ -13,7 +17,59 @@ TBD
 
 ## OIDC
 
-TBD
+### Okta
+
+Given the following OIDC configuration as code:
+
+```yaml
+ontrack:
+  config:
+    oidc:
+      - id: "okta"
+        name: "Okta"
+        description: "Okta"
+        issuerId: "https://****/oauth2/default"
+        clientId: "****"
+        clientSecret: "****"
+        groupFilter: "ontrack-.*"
+        forceHttps: true
+        disabled: false
+        groupClaim: null
+```
+
+You must remove this configuration from any Casc.
+
+You need to use the following Helm values:
+
+```yaml
+auth:
+  keycloak:
+    enabled: false
+  oidc:
+    enabled: true
+    # Display name for your IdP (used for the login page)
+    name: Okta
+    # OIDC issuer URL
+    issuer: <same as in the old issuerId field>
+    # Credentials used to contact the OIDC provider
+    credentials:
+      # Either stored in a secret (recommended)
+      secret:
+        # Using a secret
+        enabled: true
+        # The secret is expected to have the following keys: clientId & clientSecret
+        secretName: <secret name>
+  # Okta specifics: the JWT emitted by this IdP is not fully OIDC compliant
+  jwt:
+    # The `typ` attribute emitted by Okta does is not the expected "JWT" value
+    typ: application/okta-internal-at+jwt
+    # The email in the access token is contained in the `sub` claim
+    claims:
+      email: sub
+```
+
+> The use of an external secret backed by a secret manager is highly recommended. 
+> See the chart documentation for more details.
 
 If you were using the groups settings in your OIDC provider definition, you now need to define it using the
 `ONTRACK_CONFIG_SECURITY_AUTHORIZATION_JWT_CLAIMS_GROUPS` environment variables
