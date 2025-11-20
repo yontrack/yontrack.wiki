@@ -87,7 +87,30 @@ TBD
 
 ## Migration of group mappings
 
-TBD
+If your configuration as code looks like:
+
+```yaml
+ontrack:
+  admin:
+    group-mappings:
+    - provider: "oidc"
+      providerKey: "okta"
+      providerGroup: "ontrack-admin"
+      group: "Administrators"
+```
+
+you can now use:
+
+```yaml
+ontrack:
+  admin:
+    group-mappings:
+      - idp: "ontrack-admin"
+        group: "Administrators"
+```
+
+In short, since only one source of authentication is supported, it's now not needed
+any longer to specify the authentication provider.
 
 # Migration of data
 
