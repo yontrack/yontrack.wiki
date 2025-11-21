@@ -83,7 +83,49 @@ to configure Keycloak to federate your providers and connect Yontrack to Keycloa
 
 ## Migration of users and groups
 
-TBD
+⚠️ Some precautions are required before performing the migration when it comes
+to users and groups.
+
+The following migration is done automatically when upgrading from V4 to V5:
+
+* the default admin user is deleted
+* passwords are deleted (for built-in users)
+* account _names_ are removed and only the _emails_ are kept
+  * in case of email duplicates, the most recent one is kept
+
+Emails become the unique identifiers for users.
+
+When upgrading from V4 to V5, Yontrack will look for a specific user using their email
+and set it as the default admin user. Settings to consider are (in the chart:
+
+```yaml
+auth:
+  # -- Configuration of the initial administrator
+  admin:
+    # -- Their email
+    email: "admin@ontrack.local"
+    # -- Their full name (if not provided)
+    fullName: "Administrator"
+    # -- Force the creation/update of the administrator user even if it already exists
+    force: false
+```
+
+Identify the email which must be used as the administrator and update the chart accordingly using the `auth.admin.email` value.
+
+Optionally use the `auth.admin.fullName` value to reset the full name of the administrator.
+
+By default, if this user is already existing, it will be kept. This can lead, in
+some cases, to a situation where no administrator is left.
+
+To force the creation of an administrator user based on this email, set the
+`auth.admin.force` value to `true`.
+
+> In case you don't use the Helm chart, you can use the following environment
+> variables to configure the administrator:
+>
+> * `ONTRACK_CONFIG_SECURITY_AUTHORIZATION_ADMIN_EMAIL`
+> * `ONTRACK_CONFIG_SECURITY_AUTHORIZATION_ADMIN_FULLNAME`
+> * `ONTRACK_CONFIG_SECURITY_AUTHORIZATION_ADMIN_FORCE`
 
 ## Migration of group mappings
 
