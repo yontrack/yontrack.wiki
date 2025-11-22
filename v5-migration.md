@@ -127,6 +127,74 @@ To force the creation of an administrator user based on this email, set the
 > * `ONTRACK_CONFIG_SECURITY_AUTHORIZATION_ADMIN_FULLNAME`
 > * `ONTRACK_CONFIG_SECURITY_AUTHORIZATION_ADMIN_FORCE`
 
+### Preparing the migration
+
+Before performing the migration, you can check what will be the state of your users in V5 and in particular check if you need to pay attention to the administrator user.
+
+First, make sure you upgrade your V4 instance to at least `4.13.26`.
+
+Create or reuse an API token for an administrator user.
+
+Run the following command:
+
+```shell
+curl -H "X-Ontrack-Token: <token>" https://<ontrack>/rest/migration/v5/status | jq .
+```
+
+> The use of `jq` is optional, but makes the output easier to read.
+
+The output looks like:
+
+```json
+{
+  "users": {
+    "finalUsers": [
+      {
+        "id": 2,
+        "email": "ci@yontrack.com",
+        "fullName": "Jenkins",
+        "groups": []
+      },
+      {
+        "id": 4,
+        "email": "damien@yontrack.com",
+        "fullName": "Yontrack service account",
+        "groups": []
+      }
+    ],
+    "conflicts": {
+      "damien.coraboeuf@yontrack.com": [
+        {
+          "id": 3,
+          "email": "damien@yontrack.com",
+          "fullName": "Damien",
+          "groups": [
+            "Administrators"
+          ]
+        },
+        {
+          "id": 4,
+          "email": "damien@yontrack.com",
+          "fullName": "Yontrack service account",
+          "groups": []
+        }
+      ]
+    }
+  }
+}
+```
+
+The `finalUsers` section contains the users that will be kept in V5, together with their groups.
+
+The `conflicts` section contains the list of emails, and their associated users, which are duplicated among several users.
+
+In the example above, we have an issue, because their is no administrator user left in V5.
+
+Which action should be taken?
+
+* either you perform some cleanup _before_ the migration, and remove the duplicated users
+* or you perform the migration, and the administrator user will be created automatically using the values listed in the previous section.
+
 ## Migration of group mappings
 
 If your configuration as code looks like:
