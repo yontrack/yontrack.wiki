@@ -311,6 +311,16 @@ Mutations:
 * unlockAccount - removed, not replaced
 * changePassword - removed, not replaced
 
+### SCMChangeLog.render
+
+Upon getting a `SCMChangeLog`, the `render` field is now available.
+It can be used to render the change log with exactly the same options
+as for the changelogs in the templating functions.
+
+As well as providing more options than the existing `export` field
+(which is kept and not deprecated), the `render` field allows to unify
+the rendering of changelogs throughout all your automated processes.
+
 ## Rest API changes
 
 The following endpoints have been removed:
