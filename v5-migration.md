@@ -5,7 +5,7 @@ V5 migration from V4
 
 > Note that Yontrack V5 does not support multiple authentication providers.
 
-## Ontrack built-in users to Keycloak
+## Yontrack built-in users to Keycloak
 
 The migration of built-in users to Keycloak is not supported out of the box.
 
@@ -268,7 +268,7 @@ Deploy Yontrack 5. It'll create a new database (empty).
 
 > If using ArgoCD for your deployments, create a "deny" sync window on your application to prevent any sync during the migration.
 
-* Scale down the Ontrack instance:
+* Scale down the Yontrack instance:
 
 ```bash
 kubectl scale sts/$INSTANCE-yontrack-chart --replicas 0
@@ -322,7 +322,7 @@ WHERE table_schema = 'public'
 AND table_type = 'BASE TABLE';
 ```
 
-* Restore the Ontrack service:
+* Restore the Yontrack service:
 
 ```bash
 kubectl scale sts/$INSTANCE-yontrack-chart --replicas 1
