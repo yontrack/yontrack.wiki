@@ -13,7 +13,18 @@ The migration of built-in users to Keycloak is not supported out of the box.
 
 ## LDAP to Keycloak LDAP delegation
 
-TBD
+> Please contact the support if you need assistance on this topic.
+
+In a nutshell, the LDAP settings must be removed and converted as Helm values.
+
+The authentication to the LDAP is managed by Keycloak and Yontrack uses Keycloak
+as an OIDC proxy:
+
+```
+Yontrack -(oidc)-> Keycloak -(ldap)-> LDAP
+```
+
+See the documentation of the [Yontrack chart](https://github.com/nemerosa/ontrack-chart/) for the LDAP configuration.
 
 ## OIDC
 
