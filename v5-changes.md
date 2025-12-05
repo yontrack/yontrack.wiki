@@ -130,6 +130,13 @@ search.
 
 It remains available through dedicated queries.
 
+# GitHub workflow notifications
+
+It's now possible to configure notifications to trigger GitHub Actions workflows on events. They can be launched with
+any parameters, in synchronous or asynchronous mode.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/notifications/github-workflow.html) for more details.
+
 # Dependency changes
 
 * Postgres version has been upgraded from 15 to 17. See [migration notes](v5-migration) for possible impacts.
