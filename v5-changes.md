@@ -38,6 +38,18 @@ and not exhaustively:
 
 > See [V5 authentication changes](v5-authentication-changes) for more details.
 
+# Auto-versioning changes
+
+The auto-versioning has been completely reworked in V5 and this has allowed the addition of additional features:
+
+* auto-versioning can now be configured to run on a schedule based on a cron expression - for example, you can configure
+  your auto-versioning to run at night instead of immediately after a build is promoted
+* auto-versioning requests can now be rescheduled. This avoids going through another promotion. You just go to the
+  auto-versioning details for the request and click on the "Reschedule" button
+* throttling of auto-versioning is now explicitly visible ("throttled" requests instead of "processing cancelled")
+
+> See the Yontrack documentation for more details.
+
 # Legacy UI is gone
 
 The legacy UI has been replaced by the Next UI, which was still in experimental state in V4.
@@ -135,7 +147,9 @@ It remains available through dedicated queries.
 It's now possible to configure notifications to trigger GitHub Actions workflows on events. They can be launched with
 any parameters, in synchronous or asynchronous mode.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/notifications/github-workflow.html) for more details.
+> See
+> the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/notifications/github-workflow.html)
+> for more details.
 
 # Dependency changes
 
