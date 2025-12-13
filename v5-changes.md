@@ -1,6 +1,14 @@
 V5 changes
 ==========
 
+# Quick links to the main new features
+
+* [Authentication changes](#authentication-changes)
+* [Auto-versioning scheduling & rescheduling](#auto-versioning-changes)
+* [GitHub Actions workflows notifications](#github-workflow-notifications)
+* [Search box revisited](#search-box)
+* [Revisited documentation](#documentation)
+
 # Name change
 
 Ontrack has become Yontrack. This changes reflects a more profound transformation, especially when it comes to support
@@ -157,6 +165,14 @@ any parameters, in synchronous or asynchronous mode.
 * Rabbit MQ has been upgraded from 3.13.7 to 4.1.3 - no migration needed
 * Elasticsearch version has been upgraded from 7.17.3 to 9.2.0 - See [migration notes](v5-migration) for possible
   impacts.
+
+# Documentation
+
+The Yontrack documentation has been completely reworked, in terms of content as well as accessibility.
+
+It is now available at [https://docs.yontrack.com](https://docs.yontrack.com).
+
+Most pages include an "Edit this page" icon linking to GitHub, so you can propose changes via a pull request.
 
 # Operations
 
