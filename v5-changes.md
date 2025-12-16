@@ -7,6 +7,7 @@ V5 changes
 * [Auto-versioning scheduling & rescheduling](#auto-versioning-changes)
 * [GitHub Actions workflows notifications](#github-workflow-notifications)
 * [Search box revisited](#search-box)
+* [YAML Path](#yaml-path)
 * [Revisited documentation](#documentation)
 
 # Name change
@@ -56,7 +57,40 @@ The auto-versioning has been completely reworked in V5 and this has allowed the 
   auto-versioning details for the request and click on the "Reschedule" button
 * throttling of auto-versioning is now explicitly visible ("throttled" requests instead of "processing cancelled")
 
-> See the Yontrack documentation for more details.
+> See the [Yontrack documentation](https://docs.yontrack.com) for more details.
+
+## YAML Path
+
+In the auto-versioning configuration, when you want to target a field in a YAML file, you can now use
+the [JSON Path](https://goessner.net/articles/JsonPath/) syntax instead of using the (still supported but heavy) Spring EL syntax.
+
+You set `targetPropertyType` to `yaml-path` and put a JSON path expression in the `targetProperty` parameter.
+
+Example, given the following YAML file:
+
+```yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: yontrack
+  namespace: argocd
+spec:
+  project: yontrack-production-eu
+  sources:
+    - repoURL: https://github.com/yontrack/yontrack
+      targetRevision: main
+      ref: values
+    - repoURL: registry/yontrack
+      chart: yontrack-saas
+      targetRevision: 1.0.2
+```
+
+You can refer to the `targetRevision` field using:
+
+```yaml
+targetPropertyType: yaml-path
+targetProperty: '$.spec.sources[1].targetRevision'
+```
 
 # Legacy UI is gone
 
