@@ -8,6 +8,7 @@ V5 changes
 * [GitHub Actions workflows notifications](#github-workflow-notifications)
 * [Search box revisited](#search-box)
 * [YAML Path](#yaml-path)
+* [Display URLs](#display-urls)
 * [Revisited documentation](#documentation)
 
 # Name change
@@ -62,7 +63,8 @@ The auto-versioning has been completely reworked in V5 and this has allowed the 
 ## YAML Path
 
 In the auto-versioning configuration, when you want to target a field in a YAML file, you can now use
-the [JSON Path](https://goessner.net/articles/JsonPath/) syntax instead of using the (still supported but heavy) Spring EL syntax.
+the [JSON Path](https://goessner.net/articles/JsonPath/) syntax instead of using the (still supported but heavy) Spring
+EL syntax.
 
 You set `targetPropertyType` to `yaml-path` and put a JSON path expression in the `targetProperty` parameter.
 
@@ -112,6 +114,17 @@ page. The results are also grouped per type:
 
 This search now also replaces the "project search" box which was previously
 available in the home page.
+
+## Display URLs
+
+When creating integration with Yontrack, you can now use _display URLs_ to
+provide a link to projects, branches and builds in Yontrack.
+
+| Entity  | URL                                                                                  |
+|---------|--------------------------------------------------------------------------------------|
+| Project | `<your instance>/display/project/<project name>`                                     |
+| Branch  | `<your instance>/display/branch/<project name>/<branch name>`                        |
+| Build   | `<your instance>/display/build/<project name>/<branch name>/<build name or release>` |
 
 # GraphQL changes
 
@@ -190,7 +203,8 @@ It's now possible to configure notifications to trigger GitHub Actions workflows
 any parameters, in synchronous or asynchronous mode.
 
 > See
-> the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/notifications/github-workflow.html)
+>
+the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/notifications/github-workflow.html)
 > for more details.
 
 # Dependency changes
