@@ -1,8 +1,6 @@
 V5 CI Ingestion
 ===============
 
-> The examples below are still subject to change and are only for illustration purposes.
-
 The usual way of feeding data into Yontrack was to use the GraphQL CLI, either directly or via integrations like Jenkins
 pipeline steps, GitHub actions, CLI, etc.
 
@@ -20,13 +18,13 @@ configuration:
     branch:
       validations:
         BUILD:
-          tests: {}
+          tests: { }
         UI_UNIT:
-          tests: {}
+          tests: { }
         KDSL.ACCEPTANCE:
-          tests: {}
+          tests: { }
         PLAYWRIGHT:
-          tests: {}
+          tests: { }
       promotions:
         BRONZE:
           validations:
@@ -154,7 +152,8 @@ The following environment variables are passed to Yontrack:
 
 These environment variables are used for:
 
-* `JENKINS_URL` - used by Yontrack to detect that the call is coming from Jenkins. It can also be set explicitly by using `ci: 'jenkins'` in the step.
+* `JENKINS_URL` - used by Yontrack to detect that the call is coming from Jenkins. It can also be set explicitly by
+  using `ci: 'jenkins'` in the step.
 * `GIT_URL` - used by Yontrack to detect the Git URL and therefore the SCM type (Bitbucket, GitHub, GitLab, etc.)
 * `GIT_COMMIT` - used by Yontrack to get the commit being built
 * `JOB_NAME` and `BUILD_NUMBER` - used by Yontrack to create a link to the job

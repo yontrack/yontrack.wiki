@@ -4,6 +4,7 @@ V5 changes
 # Quick links to the main new features
 
 * [Authentication changes](#authentication-changes)
+* [CI config](#ci-config)
 * [Auto-versioning scheduling & rescheduling](#auto-versioning-changes)
 * [GitHub Actions workflows notifications](#github-workflow-notifications)
 * [Search box revisited](#search-box)
@@ -47,6 +48,13 @@ and not exhaustively:
 * Optimised checks of security in the Yontrack backend, leading to overall better performance
 
 > See [V5 authentication changes](v5-authentication-changes) for more details.
+
+# CI Config
+
+This is a major new feature in Yontrack, simplifying the way Yontrack components (projects, builds, etc.)  are
+configured from CI engines.
+
+See the [details of this feature](v5-feature-ci-ingestion.md) for more information.
 
 # Auto-versioning changes
 
@@ -206,6 +214,13 @@ any parameters, in synchronous or asynchronous mode.
 >
 the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/notifications/github-workflow.html)
 > for more details.
+
+# Environments
+
+Environments and slots can now be defined using the new [CI config](#ci-config) feature, instead of CasC only. This
+offers more flexibility and less maintenance.
+
+See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/environments/environments.html#configuration) for more details.
 
 # Dependency changes
 
