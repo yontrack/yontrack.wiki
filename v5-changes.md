@@ -134,6 +134,20 @@ provide a link to projects, branches and builds in Yontrack.
 | Branch  | `<your instance>/display/branch/<project name>/<branch name>`                        |
 | Build   | `<your instance>/display/build/<project name>/<branch name>/<build name or release>` |
 
+## Widgets
+
+### Warning option for the branch status widget
+
+The _Branch statuses_ widget has now an option to display warnings when some promotions or validations have not been
+granted for a given amount of time. This is optional and each promotion & validation can be configured individually.
+
+![v5-changes-branch-statuses-warnings](v5-changes-branch-statuses-warnings.png)
+
+### All projects widget
+
+The _All projects_ widget has been added. It displays a simple view of all projects in Yontrack, using pagination and
+filtering.
+
 # GraphQL changes
 
 Besides the elements that were already deprecated in V4 and have been removed in V5 (
@@ -220,7 +234,9 @@ the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integr
 Environments and slots can now be defined using the new [CI config](#ci-config) feature, instead of CasC only. This
 offers more flexibility and less maintenance.
 
-See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/environments/environments.html#configuration) for more details.
+See
+the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/environments/environments.html#configuration)
+for more details.
 
 # Dependency changes
 
