@@ -240,6 +240,7 @@ for more details.
 
 # Dependency changes
 
+* The base image of Yontrack is now based on Java 21 LTS
 * Postgres version has been upgraded from 15 to 17. See [migration notes](v5-migration) for possible impacts.
 * Rabbit MQ has been upgraded from 3.13.7 to 4.1.3 - no migration needed
 * Elasticsearch version has been upgraded from 7.17.3 to 9.2.0 - See [migration notes](v5-migration) for possible
