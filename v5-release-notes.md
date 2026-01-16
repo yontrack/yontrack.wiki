@@ -15,7 +15,7 @@ See [V5 migration](v5-migration).
 
 ### 5.0.4
 
-* #1517 GraphQL semantic changelog always returns issues
+* [#1517](https://github.com/nemerosa/ontrack/issues/1517) GraphQL semantic changelog always returns issues
 
 #### 5.0.3
 
