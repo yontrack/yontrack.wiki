@@ -12,6 +12,11 @@ See [V5 migration](v5-migration).
 
 ### 5.0
 
+
+### 5.0.4
+
+* #1517 GraphQL semantic changelog always returns issues
+
 #### 5.0.3
 
 Semantic changelogs based on [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) are now supported.
