@@ -12,6 +12,58 @@ See [V5 migration](v5-migration).
 
 ### 5.0
 
+### 5.0.13
+
+* [#1530](https://github.com/nemerosa/ontrack/issues/1530) Fixed the Prometheus endpoint
+
+### 5.0.12
+
+* [#1528](https://github.com/nemerosa/ontrack/issues/1528) The search box now focuses on sections having actual results
+* [#1529](https://github.com/nemerosa/ontrack/issues/1529) Indexation of commits/issues must not fail for one single repository
+
+### 5.0.8
+
+* [#1524](https://github.com/nemerosa/ontrack/issues/1524) Cannot read properties of undefined (reading 'forEach') in some very heavy dependency graphs
+* [#1526](https://github.com/nemerosa/ontrack/issues/1526) Searchbox should be aligned to the left
+* [#1527](https://github.com/nemerosa/ontrack/issues/1527) Searchbox optimizations
+
+### 5.0.7
+
+[#1510](https://github.com/nemerosa/ontrack/issues/1510) Alternative way of displaying state of links at branch level using a table
+
+* When clicking on a branch link, highlighting the consumer and the dependency:
+
+![Branch link node highlight](5.0.7-branch-link-node-highlight.png)
+
+* When clicking on a branch link, highlighting the upstream and downstream dependencies:
+
+![Branch node highlight](5.0.7-branch-node-highlight.png)
+
+* In the branch nodes, there is a button to restrict the graph to the selected branch node and its upstream and downstream dependencies:
+
+![Branch node focus](5.0.7-branch-node-focus.png)
+
+* Finally, by clicking on the table button in the bottom right corner:
+
+![Branch graph table button](5.0.7-branch-graph-table-button.png)
+
+you can display the _downstream_ dependencies in a table:
+
+![Branch deps table](5.0.7-branch-deps-tables.png)
+
+You can also filter the table to see only errors:
+
+![Branch deps tables filter](5.0.7-branch-deps-tables-filter.png)
+
+### 5.0.6
+
+[#1522](https://github.com/nemerosa/ontrack/issues/1522) More details when logging a JSON parsing error for a configuration.
+
+### 5.0.5
+[#1518](https://github.com/nemerosa/ontrack/issues/1518) In branch dependency graphs, when not using
+  the last build, the link node is displayed with a different color:
+
+![Branch link colour](5.0.5-branch-link-colour.png)
 
 ### 5.0.4
 
