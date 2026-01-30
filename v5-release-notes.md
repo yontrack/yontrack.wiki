@@ -12,6 +12,14 @@ See [V5 migration](v5-migration).
 
 ### 5.0
 
+### 5.0.14
+
+* [#1531](https://github.com/nemerosa/ontrack/issues/1531) Document the metrics for the background jobs
+* [#1534](https://github.com/nemerosa/ontrack/issues/1534) Missing metrics in the documentation
+
+A new metric has been added to monitor the duration of the background jobs:
+`ontrack_job_duration`
+
 ### 5.0.13
 
 * [#1530](https://github.com/nemerosa/ontrack/issues/1530) Fixed the Prometheus endpoint
