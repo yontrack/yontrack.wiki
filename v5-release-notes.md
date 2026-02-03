@@ -12,6 +12,24 @@ See [V5 migration](v5-migration).
 
 ### 5.0
 
+### 5.0.18
+
+* [#1537](https://github.com/nemerosa/ontrack/issues/1537) Wrong location of the deployment error mention
+
+### 5.0.17
+
+* [#1536](https://github.com/nemerosa/ontrack/issues/1536) Adding more information to the job history tooltip
+
+![Admin jobs history](5.0.17-admin-jobs-history.png)
+
+### 5.0.16
+
+* [#1533](https://github.com/nemerosa/ontrack/issues/1533) A deployment must be marked as failed (error) if one of its workflows fails
+
+### 5.0.15
+
+* [#1532](https://github.com/nemerosa/ontrack/issues/1532) Storing and displaying the history of job executions
+
 ### 5.0.14
 
 * [#1531](https://github.com/nemerosa/ontrack/issues/1531) Document the metrics for the background jobs
