@@ -12,6 +12,25 @@ See [V5 migration](v5-migration).
 
 ### 5.0
 
+### 5.0.19
+
+[#1540](https://github.com/nemerosa/ontrack/issues/1540) In the AV audit, have an option to display the state of all displayed PRs
+
+In several places:
+
+* auto-versioning audit table
+* auto-versioning audit details
+* branch links graph
+* branch links table
+
+You can now click a "Load PR statuses" to see the state of all PRs displayed in the page.
+
+> In the "auto-versioning audit details" page, the PR status is already loaded.
+
+Example:
+
+![PR statuses](5.0.19-pr-statuses.png)
+
 ### 5.0.18
 
 * [#1537](https://github.com/nemerosa/ontrack/issues/1537) Wrong location of the deployment error mention
