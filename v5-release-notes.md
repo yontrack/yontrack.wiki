@@ -10,7 +10,17 @@ See [V5 migration](v5-migration).
 
 ## Changelog
 
-### 5.0
+### 5.0.23
+
+In the branch links graph, when selecting a branch node, the associated links and the corresponding other branch nodes are now displayed.
+
+In the build page, in the downstream & upstream views, you can now filter on project names.
+
+In the promotion run page and in the promotion level page, when looking at the auto-versioning trail
+(where you can see the targets of auto-versioning for this promotion), you can now filter on project name
+and on the eligibility of the target.
+
+In the build links graph, it's now possible to navigate to the links of another build directly from the graph.
 
 ### 5.0.19
 
