@@ -10,6 +10,37 @@ See [V5 migration](v5-migration).
 
 ## Changelog
 
+### 5.0.25
+
+In the branch links graph, there is now a button to display the changelog to the latest build when not using this one:
+
+![Branch link graph changelog](5.0.25-branch-links-graph-changelog.png)
+
+### 5.0.24
+
+In the list of auto-versioning targets for a promotion or a promotion run, only the eligible targets are displayed
+by default. There is a new filter to display all targets and/or to filter them on project name.
+
+In the [CI config](https://docs.yontrack.com/yontrack/ref/latest/content/configuration/ci-config.html#auto-versioning),
+you can now specify a filter based on the SCM branch name. For example:
+
+```yaml
+version: v1
+configuration:
+  default:
+    branch:
+      autoVersioning:
+        branchFilter:
+          includes:
+            - main
+            - 'release\\.*'
+          excludes:
+            - 'release\\1\..*'
+```
+
+    #1548 Missing filter on the branch for the AV extension in the CI config
+
+
 ### 5.0.23
 
 In the branch links graph, when selecting a branch node, the associated links and the corresponding other branch nodes are now displayed.
