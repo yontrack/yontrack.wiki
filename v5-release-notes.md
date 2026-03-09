@@ -10,6 +10,33 @@ See [V5 migration](v5-migration).
 
 ## Changelog
 
+### 5.0.27
+
+#### CI config for branches only
+
+The [CI Config](https://docs.yontrack.com/yontrack/ref/latest/content/configuration/ci-config.html) feature
+now supports to configure only the project & branch, which can be useful in some cases.
+
+The GraphQL mutation is `configureBranch`.
+
+The [Jenkins pipeline library](https://github.com/nemerosa/ontrack-jenkins-cli-pipeline) step `ontrackCliCIConfigBranch` 
+is available in version 5.0.20.
+
+The [CLI](https://github.com/nemerosa/ontrack-cli) command `ci config-branch` is available in version 5.0.5.
+
+#### Promotion notification
+
+The new `yontrack-promotion` notification channel is available to create a promotion for any arbitrary build.
+
+It's configured with the project, branch, build & promotion names, all being templates.
+
+Additionally, the `waitForPromotion` flag can be used to wait for the promotion associated notifications to be completed
+and successful. The `waitForPromotionTimeout` parameter can be used to set the timeout for the waiting time.
+
+### 5.0.26
+
+Auto-versioning cron schedule was not displayed correctly in the UI.
+
 ### 5.0.25
 
 In the branch links graph, there is now a button to display the changelog to the latest build when not using this one:
