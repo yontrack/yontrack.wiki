@@ -1,6 +1,16 @@
 V5 migration from V4
 ====================
 
+# Helm chart changes
+
+The [Yontrack Helm chart](https://github.com/nemerosa/ontrack-chart) version must be at least
+[`5.0.x`](https://github.com/nemerosa/ontrack-chart/releases).
+
+Notable changes:
+
+* the license key must now by at `ontrack.config.license.key`
+* [ingress configuration](https://github.com/nemerosa/ontrack-chart/releases) has been simplified
+
 # Migration of authentication
 
 > Note that Yontrack V5 does not support multiple authentication providers.
