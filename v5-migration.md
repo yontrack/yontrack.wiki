@@ -64,8 +64,7 @@ You need to use the following Helm values:
 
 ```yaml
 auth:
-  keycloak:
-    enabled: false
+  kind: oidc
   oidc:
     enabled: true
     # Display name for your IdP (used for the login page)
