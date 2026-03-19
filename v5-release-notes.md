@@ -10,6 +10,52 @@ See [V5 migration](v5-migration).
 
 ## Changelog
 
+### 5.0.33
+
+Fixed a bug where branches could not be deleted any longer when they had been the target of auto-versioning.
+
+The connection retry mechanism used by the GitHub integration in Yontrack has been improved:
+
+* connection retries are now done upon an HTTP 5xx error
+* connection retries can also be done upon an HTTP 400 error using the `ONTRACK_CONFIG_EXTENSION_GIT_REMOTE_RETRYON400`
+  configuration environment variable
+
+Configuration properties for the retry mechanism are available in the
+[Git configuration properties](https://docs.yontrack.com/yontrack/ref/latest/content/generated/configurations/net.nemerosa.ontrack.extension.git.GitConfigProperties.html).
+
+### 5.0.32
+
+Yontrack now supports refreshing the OAuth2 tokens, allowing for longer session times.
+
+### 5.0.31
+
+Fixed a bug in the project environments dashboard, where environments were not displayed.
+
+### 5.0.30
+
+Added the `NEXTAUTH_SCOPE` environment variable for the Yontrack UI Docker image, allowing to set the OAuth2 scope.
+
+> It defaults to `openid profile email`.
+
+This is available as a value in the [Yontrack chart](https://github.com/nemerosa/ontrack-chart) version `5.0.30`.
+
+### 5.0.29
+
+The `ONTRACK_CONFIG_SECURITY_AUTHORIZATION_JWT_CLAIMS_GROUPS` value, used to set specific claims to identify groups
+when using OIDC, was not working.
+
+### 5.0.28
+
+When using the [CI config](https://docs.yontrack.com/yontrack/ref/latest/content/configuration/ci-config.html)
+feature, clients like the [Jenkins pipeline library](https://github.com/nemerosa/ontrack-jenkins-cli-pipeline)
+or the [CLI](https://github.com/nemerosa/ontrack-cli) can now set the issue service (like JIRA) using
+the `YONTRACK_CI_SCM_ISSUES` environment variable instead of having to define it explicitly.
+
+> The legacy `ONTRACK_SCM_ISSUES` is still supported but deprecated.
+
+The format is `<service id>:<service name`. For example, of your JIRA configuration in Yontrack is called "MyJira",
+the value to set is `jira:MyJira`.
+
 ### 5.0.27
 
 #### CI config for branches only
