@@ -10,6 +10,30 @@ See [V5 migration](v5-migration).
 
 ## Changelog
 
+### 5.0.38
+
+[#1582](https://github.com/nemerosa/ontrack/issues/1582) Wrong merge of validations & promotions in
+the [CI config](https://docs.yontrack.com/yontrack/ref/latest/content/configuration/ci-config.html)
+when defining promotion levels auto-promotion using conditional validations & promotions.
+
+### 5.0.37
+
+Nodes in a workflow that were relying on asynchronous processes (like
+the [promotion notification](https://docs.yontrack.com/yontrack/ref/latest/content/generated/notifications/notification-backend-yontrack-promotion.html))
+were not waiting for these processes to be completed before passing to the next node(s).
+
+### 5.0.35 / 5.0.36
+
+The retry connection mechanism, used to leverage connection instabilities to GitHub, has been made
+[configurable using CasC](https://docs.yontrack.com/yontrack/ref/latest/content/operations/git-connectivity.html).
+
+### 5.0.34
+
+The link to the promotion runs was missing in several places:
+
+* promotion notification
+* branch links graph nodes
+
 ### 5.0.33
 
 Fixed a bug where branches could not be deleted any longer when they had been the target of auto-versioning.
@@ -65,7 +89,7 @@ now supports to configure only the project & branch, which can be useful in some
 
 The GraphQL mutation is `configureBranch`.
 
-The [Jenkins pipeline library](https://github.com/nemerosa/ontrack-jenkins-cli-pipeline) step `ontrackCliCIConfigBranch` 
+The [Jenkins pipeline library](https://github.com/nemerosa/ontrack-jenkins-cli-pipeline) step `ontrackCliCIConfigBranch`
 is available in version 5.0.20.
 
 The [CLI](https://github.com/nemerosa/ontrack-cli) command `ci config-branch` is available in version 5.0.5.
@@ -113,10 +137,10 @@ configuration:
 
     #1548 Missing filter on the branch for the AV extension in the CI config
 
-
 ### 5.0.23
 
-In the branch links graph, when selecting a branch node, the associated links and the corresponding other branch nodes are now displayed.
+In the branch links graph, when selecting a branch node, the associated links and the corresponding other branch nodes
+are now displayed.
 
 In the build page, in the downstream & upstream views, you can now filter on project names.
 
@@ -128,7 +152,8 @@ In the build links graph, it's now possible to navigate to the links of another 
 
 ### 5.0.19
 
-[#1540](https://github.com/nemerosa/ontrack/issues/1540) In the AV audit, have an option to display the state of all displayed PRs
+[#1540](https://github.com/nemerosa/ontrack/issues/1540) In the AV audit, have an option to display the state of all
+displayed PRs
 
 In several places:
 
@@ -157,7 +182,8 @@ Example:
 
 ### 5.0.16
 
-* [#1533](https://github.com/nemerosa/ontrack/issues/1533) A deployment must be marked as failed (error) if one of its workflows fails
+* [#1533](https://github.com/nemerosa/ontrack/issues/1533) A deployment must be marked as failed (error) if one of its
+  workflows fails
 
 ### 5.0.15
 
@@ -178,17 +204,20 @@ A new metric has been added to monitor the duration of the background jobs:
 ### 5.0.12
 
 * [#1528](https://github.com/nemerosa/ontrack/issues/1528) The search box now focuses on sections having actual results
-* [#1529](https://github.com/nemerosa/ontrack/issues/1529) Indexation of commits/issues must not fail for one single repository
+* [#1529](https://github.com/nemerosa/ontrack/issues/1529) Indexation of commits/issues must not fail for one single
+  repository
 
 ### 5.0.8
 
-* [#1524](https://github.com/nemerosa/ontrack/issues/1524) Cannot read properties of undefined (reading 'forEach') in some very heavy dependency graphs
+* [#1524](https://github.com/nemerosa/ontrack/issues/1524) Cannot read properties of undefined (reading 'forEach') in
+  some very heavy dependency graphs
 * [#1526](https://github.com/nemerosa/ontrack/issues/1526) Searchbox should be aligned to the left
 * [#1527](https://github.com/nemerosa/ontrack/issues/1527) Searchbox optimizations
 
 ### 5.0.7
 
-[#1510](https://github.com/nemerosa/ontrack/issues/1510) Alternative way of displaying state of links at branch level using a table
+[#1510](https://github.com/nemerosa/ontrack/issues/1510) Alternative way of displaying state of links at branch level
+using a table
 
 * When clicking on a branch link, highlighting the consumer and the dependency:
 
@@ -198,7 +227,8 @@ A new metric has been added to monitor the duration of the background jobs:
 
 ![Branch node highlight](5.0.7-branch-node-highlight.png)
 
-* In the branch nodes, there is a button to restrict the graph to the selected branch node and its upstream and downstream dependencies:
+* In the branch nodes, there is a button to restrict the graph to the selected branch node and its upstream and
+  downstream dependencies:
 
 ![Branch node focus](5.0.7-branch-node-focus.png)
 
@@ -216,11 +246,13 @@ You can also filter the table to see only errors:
 
 ### 5.0.6
 
-[#1522](https://github.com/nemerosa/ontrack/issues/1522) More details when logging a JSON parsing error for a configuration.
+[#1522](https://github.com/nemerosa/ontrack/issues/1522) More details when logging a JSON parsing error for a
+configuration.
 
 ### 5.0.5
+
 [#1518](https://github.com/nemerosa/ontrack/issues/1518) In branch dependency graphs, when not using
-  the last build, the link node is displayed with a different color:
+the last build, the link node is displayed with a different color:
 
 ![Branch link colour](5.0.5-branch-link-colour.png)
 
