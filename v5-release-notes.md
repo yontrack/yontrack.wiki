@@ -10,6 +10,63 @@ See [V5 migration](v5-migration).
 
 ## Changelog
 
+### 5.0.45
+
+Not using the SCM API any longer to index the commits of a repository, but using the locally synchronized Git working
+copies. This improves the accuracy and the performance of the searches for commits & issues. This also reduces the cost
+of fetching this information when using GitHub.
+
+### 5.0.43/ 5.0.44
+
+* Missing display for the "promotion dependencies" property
+* Configuration of the "auto-disabling branches" property at project level
+
+### 5.0.42
+
+* Adapting the display of the auto-versioning requests when they are scheduled.
+* Fixing a bug in the Yontrack promotion notification configuration
+
+### 5.0.41
+
+Fixed [#1587](Global function 'NotificationRecordingAccess' is required for Yontrack promotion notification).
+
+### 5.0.40
+
+Add support for NEXTAUTH_ISSUER_INTERNAL for in-cluster Keycloak setups.
+
+This allows the specification of the Keycloak issuer URL when using Keycloak as the authentication provider in an
+in-cluster setup.
+
+This is used by default by the [Yontrack chart](https://github.com/nemerosa/ontrack-chart) starting from version 5.0.37.
+
+### 5.0.39
+
+It's now possible to configure the promotion dependencies (the list of promotions that must be there before a promotion
+is possible) using the [CI config](https://docs.yontrack.com/yontrack/ref/latest/content/configuration/ci-config.html).
+
+For example:
+
+```yaml
+version: v1
+configuration:
+  defaults:
+    branch:
+      promotions:
+        GOLD: { }
+        PLATINUM:
+          dependsOn:
+            - GOLD
+```
+
+In this example, `PLATINUM` promotion is only possible after `GOLD` promotion.
+
+The semantic of `dependsOn` is different from `promotions`:
+
+* `promotions` define the list of other promotions that participate in the auto-promotion of this promotion ("if BRONZE
+  is granted and the listed validations are OK, then SILVER is granted automatically")
+* `dependsOn` defines the list of promotions that must be completed before the promotion can be completed ("trying to
+  promote to SILVER without having completed BRONZE" will fail)
+
 ### 5.0.38
 
 [#1582](https://github.com/nemerosa/ontrack/issues/1582) Wrong merge of validations & promotions in
