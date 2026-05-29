@@ -10,27 +10,85 @@ See [V5 migration](v5-migration).
 
 ## Changelog
 
-### 5.0.45
+### 5.1
+
+#### 5.1.0
+
+##### Management of validation stamps
+
+The management of validation stamps has been restored: accessible
+from the branch page, you can list the validation stamps, create new ones,
+and delete existing ones. You can also reorder them.
+
+##### Auto-versioning can push directly to a branch
+
+When configuring auto-versioning, you can now choose to push directly to a branch instead of creating a pull request:
+
+```yaml
+configurations:
+  - pushMode: PUSH
+    # ...
+```
+
+By using the `pushMode` property set to `PUSH` (instead of `PR` by default), you can directly push the auto-versioning changes to the specified branch without creating a pull request first.
+
+See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/auto-versioning/auto-versioning.html#push-mode) for more details.
+
+##### Auto-versioning inline docs & JSON schema
+
+When looking at the auto-versioning configuration in the UI, the field names are now the same ones as in the [config](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/auto-versioning/auto-versioning.html#configuration):
+
+![AV config fields](5.1.0-av-config-fields.png)
+
+Additionally, the JSON schema for the auto-versioning configuration is now available in the user resources:
+
+![AV JSON schema](5.1.0-av-json-schema.png)
+
+##### Auto-versioning audit layout
+
+In the auto-versioning audit page, the layout has been improved.
+
+You can now select the list of columns you want to display:
+
+![AV Audit layout columns](5.1.0-av-audit-layout-columns.png)
+
+The table extends horizontally to the available width and you can scroll horizontally.
+
+##### Miscellaneous
+
+Fixed a recurring issue with the "Yontrack promotion" notification when used in a workflow triggered by a non-admin user.
+
+Fixed an issue where the outcome of the "Yontrack promotion" (the link to the created promotion) was not displayed immediately. 
+
+### 5.0
+
+#### 5.0.46
+
+Fixing some missing display when using GitHub auto-versioning post-processing based on a GitHub workflow.
+
+Added new GraphQL mutations to support the deletion of links between builds.
+
+#### 5.0.45
 
 Not using the SCM API any longer to index the commits of a repository, but using the locally synchronized Git working
 copies. This improves the accuracy and the performance of the searches for commits & issues. This also reduces the cost
 of fetching this information when using GitHub.
 
-### 5.0.43/ 5.0.44
+#### 5.0.43/ 5.0.44
 
 * Missing display for the "promotion dependencies" property
 * Configuration of the "auto-disabling branches" property at project level
 
-### 5.0.42
+#### 5.0.42
 
 * Adapting the display of the auto-versioning requests when they are scheduled.
 * Fixing a bug in the Yontrack promotion notification configuration
 
-### 5.0.41
+#### 5.0.41
 
 Fixed [#1587](Global function 'NotificationRecordingAccess' is required for Yontrack promotion notification).
 
-### 5.0.40
+#### 5.0.40
 
 Add support for NEXTAUTH_ISSUER_INTERNAL for in-cluster Keycloak setups.
 
@@ -39,7 +97,7 @@ in-cluster setup.
 
 This is used by default by the [Yontrack chart](https://github.com/nemerosa/ontrack-chart) starting from version 5.0.37.
 
-### 5.0.39
+#### 5.0.39
 
 It's now possible to configure the promotion dependencies (the list of promotions that must be there before a promotion
 is possible) using the [CI config](https://docs.yontrack.com/yontrack/ref/latest/content/configuration/ci-config.html).
@@ -67,31 +125,31 @@ The semantic of `dependsOn` is different from `promotions`:
 * `dependsOn` defines the list of promotions that must be completed before the promotion can be completed ("trying to
   promote to SILVER without having completed BRONZE" will fail)
 
-### 5.0.38
+#### 5.0.38
 
 [#1582](https://github.com/nemerosa/ontrack/issues/1582) Wrong merge of validations & promotions in
 the [CI config](https://docs.yontrack.com/yontrack/ref/latest/content/configuration/ci-config.html)
 when defining promotion levels auto-promotion using conditional validations & promotions.
 
-### 5.0.37
+#### 5.0.37
 
 Nodes in a workflow that were relying on asynchronous processes (like
 the [promotion notification](https://docs.yontrack.com/yontrack/ref/latest/content/generated/notifications/notification-backend-yontrack-promotion.html))
 were not waiting for these processes to be completed before passing to the next node(s).
 
-### 5.0.35 / 5.0.36
+#### 5.0.35 / 5.0.36
 
 The retry connection mechanism, used to leverage connection instabilities to GitHub, has been made
 [configurable using CasC](https://docs.yontrack.com/yontrack/ref/latest/content/operations/git-connectivity.html).
 
-### 5.0.34
+#### 5.0.34
 
 The link to the promotion runs was missing in several places:
 
 * promotion notification
 * branch links graph nodes
 
-### 5.0.33
+#### 5.0.33
 
 Fixed a bug where branches could not be deleted any longer when they had been the target of auto-versioning.
 
@@ -104,15 +162,15 @@ The connection retry mechanism used by the GitHub integration in Yontrack has be
 Configuration properties for the retry mechanism are available in the
 [Git configuration properties](https://docs.yontrack.com/yontrack/ref/latest/content/generated/configurations/net.nemerosa.ontrack.extension.git.GitConfigProperties.html).
 
-### 5.0.32
+#### 5.0.32
 
 Yontrack now supports refreshing the OAuth2 tokens, allowing for longer session times.
 
-### 5.0.31
+#### 5.0.31
 
 Fixed a bug in the project environments dashboard, where environments were not displayed.
 
-### 5.0.30
+#### 5.0.30
 
 Added the `NEXTAUTH_SCOPE` environment variable for the Yontrack UI Docker image, allowing to set the OAuth2 scope.
 
@@ -120,12 +178,12 @@ Added the `NEXTAUTH_SCOPE` environment variable for the Yontrack UI Docker image
 
 This is available as a value in the [Yontrack chart](https://github.com/nemerosa/ontrack-chart) version `5.0.30`.
 
-### 5.0.29
+#### 5.0.29
 
 The `ONTRACK_CONFIG_SECURITY_AUTHORIZATION_JWT_CLAIMS_GROUPS` value, used to set specific claims to identify groups
 when using OIDC, was not working.
 
-### 5.0.28
+#### 5.0.28
 
 When using the [CI config](https://docs.yontrack.com/yontrack/ref/latest/content/configuration/ci-config.html)
 feature, clients like the [Jenkins pipeline library](https://github.com/nemerosa/ontrack-jenkins-cli-pipeline)
@@ -137,7 +195,7 @@ the `YONTRACK_CI_SCM_ISSUES` environment variable instead of having to define it
 The format is `<service id>:<service name`. For example, of your JIRA configuration in Yontrack is called "MyJira",
 the value to set is `jira:MyJira`.
 
-### 5.0.27
+#### 5.0.27
 
 #### CI config for branches only
 
@@ -160,17 +218,17 @@ It's configured with the project, branch, build & promotion names, all being tem
 Additionally, the `waitForPromotion` flag can be used to wait for the promotion associated notifications to be completed
 and successful. The `waitForPromotionTimeout` parameter can be used to set the timeout for the waiting time.
 
-### 5.0.26
+#### 5.0.26
 
 Auto-versioning cron schedule was not displayed correctly in the UI.
 
-### 5.0.25
+#### 5.0.25
 
 In the branch links graph, there is now a button to display the changelog to the latest build when not using this one:
 
 ![Branch link graph changelog](5.0.25-branch-links-graph-changelog.png)
 
-### 5.0.24
+#### 5.0.24
 
 In the list of auto-versioning targets for a promotion or a promotion run, only the eligible targets are displayed
 by default. There is a new filter to display all targets and/or to filter them on project name.
@@ -194,7 +252,7 @@ configuration:
 
     #1548 Missing filter on the branch for the AV extension in the CI config
 
-### 5.0.23
+#### 5.0.23
 
 In the branch links graph, when selecting a branch node, the associated links and the corresponding other branch nodes
 are now displayed.
@@ -207,7 +265,7 @@ and on the eligibility of the target.
 
 In the build links graph, it's now possible to navigate to the links of another build directly from the graph.
 
-### 5.0.19
+#### 5.0.19
 
 [#1540](https://github.com/nemerosa/ontrack/issues/1540) In the AV audit, have an option to display the state of all
 displayed PRs
@@ -227,26 +285,26 @@ Example:
 
 ![PR statuses](5.0.19-pr-statuses.png)
 
-### 5.0.18
+#### 5.0.18
 
 * [#1537](https://github.com/nemerosa/ontrack/issues/1537) Wrong location of the deployment error mention
 
-### 5.0.17
+#### 5.0.17
 
 * [#1536](https://github.com/nemerosa/ontrack/issues/1536) Adding more information to the job history tooltip
 
 ![Admin jobs history](5.0.17-admin-jobs-history.png)
 
-### 5.0.16
+#### 5.0.16
 
 * [#1533](https://github.com/nemerosa/ontrack/issues/1533) A deployment must be marked as failed (error) if one of its
   workflows fails
 
-### 5.0.15
+#### 5.0.15
 
 * [#1532](https://github.com/nemerosa/ontrack/issues/1532) Storing and displaying the history of job executions
 
-### 5.0.14
+#### 5.0.14
 
 * [#1531](https://github.com/nemerosa/ontrack/issues/1531) Document the metrics for the background jobs
 * [#1534](https://github.com/nemerosa/ontrack/issues/1534) Missing metrics in the documentation
@@ -254,24 +312,24 @@ Example:
 A new metric has been added to monitor the duration of the background jobs:
 `ontrack_job_duration`
 
-### 5.0.13
+#### 5.0.13
 
 * [#1530](https://github.com/nemerosa/ontrack/issues/1530) Fixed the Prometheus endpoint
 
-### 5.0.12
+#### 5.0.12
 
 * [#1528](https://github.com/nemerosa/ontrack/issues/1528) The search box now focuses on sections having actual results
 * [#1529](https://github.com/nemerosa/ontrack/issues/1529) Indexation of commits/issues must not fail for one single
   repository
 
-### 5.0.8
+#### 5.0.8
 
 * [#1524](https://github.com/nemerosa/ontrack/issues/1524) Cannot read properties of undefined (reading 'forEach') in
   some very heavy dependency graphs
 * [#1526](https://github.com/nemerosa/ontrack/issues/1526) Searchbox should be aligned to the left
 * [#1527](https://github.com/nemerosa/ontrack/issues/1527) Searchbox optimizations
 
-### 5.0.7
+#### 5.0.7
 
 [#1510](https://github.com/nemerosa/ontrack/issues/1510) Alternative way of displaying state of links at branch level
 using a table
@@ -301,30 +359,30 @@ You can also filter the table to see only errors:
 
 ![Branch deps tables filter](5.0.7-branch-deps-tables-filter.png)
 
-### 5.0.6
+#### 5.0.6
 
 [#1522](https://github.com/nemerosa/ontrack/issues/1522) More details when logging a JSON parsing error for a
 configuration.
 
-### 5.0.5
+#### 5.0.5
 
 [#1518](https://github.com/nemerosa/ontrack/issues/1518) In branch dependency graphs, when not using
 the last build, the link node is displayed with a different color:
 
 ![Branch link colour](5.0.5-branch-link-colour.png)
 
-### 5.0.4
+#### 5.0.4
 
 * [#1517](https://github.com/nemerosa/ontrack/issues/1517) GraphQL semantic changelog always returns issues
 
-#### 5.0.3
+##### 5.0.3
 
 Semantic changelogs based on [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) are now supported.
 
 See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/changelogs/changelogs.html)
 for more information.
 
-#### 5.0.2
+##### 5.0.2
 
 The [Jenkins pipeline library](https://github.com/nemerosa/ontrack-jenkins-cli-pipeline) step [
 `ontrackCliAutoVersioning`](https://github.com/nemerosa/ontrack-jenkins-cli-pipeline/blob/main/vars/ontrackCliAutoVersioning.md)
@@ -339,7 +397,7 @@ In order for these old property names to work, your Yontrack version must be at 
 > [`ontrackCliCiConfig`](https://github.com/nemerosa/ontrack-jenkins-cli-pipeline/blob/main/vars/ontrackCliCIConfig.md)
 > step.
 
-#### 5.0.1
+##### 5.0.1
 
 A single auto-versioning configuration can now be disabled using the `disabled` flag. For example:
 
