@@ -12,6 +12,19 @@ See [V5 migration](v5-migration).
 
 ### 5.1
 
+#### 5.1.3
+
+* [#1606](https://github.com/nemerosa/ontrack/issues/1606) Fixed missing Changelog button in the Validation run history
+
+#### 5.1.2
+
+* [#1607](https://github.com/nemerosa/ontrack/issues/1607) Standard filter validation selection is now sorted and searchable
+* [#1608](https://github.com/nemerosa/ontrack/issues/1608) Fixed missing display for the new `PUSHING` auto-versioning state
+
+#### 5.1.1
+
+Documentation and CI updates for the repository rename to `yontrack`.
+
 #### 5.1.0
 
 ##### Management of validation stamps
