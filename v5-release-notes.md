@@ -12,6 +12,15 @@ See [V5 migration](v5-migration).
 
 ### 5.1
 
+#### 5.1.4
+
+* New widget: "dependencies as a tree" — select a promotion and this widget displays the latest promoted build and its dependencies as a tree:
+
+![Widget dependencies as a tree](5.1.4-widget-dependencies-tree.png)
+
+* [#1612](https://github.com/yontrack/yontrack/issues/1612) - fixing UI issue where the promoter is not displayed in the promotion run popup
+* [#1613](https://github.com/yontrack/yontrack/issues/1613) - using slightly bigger icons for the validation stamps in the branch overview page
+
 #### 5.1.3
 
 * [#1606](https://github.com/nemerosa/ontrack/issues/1606) Fixed missing Changelog button in the Validation run history
