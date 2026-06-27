@@ -12,6 +12,27 @@ See [V5 migration](v5-migration).
 
 ### 5.1
 
+#### 5.1.5
+
+Field definitions can now be attached to promotion levels and filled in for promotion runs. This can be used to store meta-information at the promotion run level.
+
+In the UI, defining fields for promotion levels looks like this:
+
+![Promotion levels fields](5.1.5-promotion-level-fields.png)
+
+In this example, we define a field called `acceptance` that is of type _Link_ and is required.
+
+When creating a promotion run, this field must be filled in:
+
+![Promotion run field form](5.1.5-promotion-run-field-form.png)
+
+The field is then displayed in the promotion run page or the tooltips:
+
+![Promotion run fields](5.1.5-promotion-run-fields.png)
+
+The field definitions and values can, of course, be accessed programmatically using the GraphQL API. And the different
+clients will soon be able to use them.
+
 #### 5.1.4
 
 * New widget: "dependencies as a tree" — select a promotion and this widget displays the latest promoted build and its dependencies as a tree:
