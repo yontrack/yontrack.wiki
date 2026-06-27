@@ -33,6 +33,8 @@ The field is then displayed in the promotion run page or the tooltips:
 The field definitions and values can, of course, be accessed programmatically using the GraphQL API. And the different
 clients will soon be able to use them.
 
+> For more information, see the documentation at https://docs.yontrack.com/yontrack/ref/latest/content/concepts/model/promotion-level-fields.html
+
 #### 5.1.4
 
 * New widget: "dependencies as a tree" — select a promotion and this widget displays the latest promoted build and its dependencies as a tree:
