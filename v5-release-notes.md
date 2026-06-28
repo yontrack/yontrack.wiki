@@ -12,6 +12,21 @@ See [V5 migration](v5-migration).
 
 ### 5.1
 
+#### 5.1.6
+
+Promotion level fields (introduced in 5.1.5) can now be defined directly in the [CI config](https://docs.yontrack.com/yontrack/ref/latest/content/configuration/ci-config.html#fields). For example:
+
+```yaml
+branch:
+  promotions:
+    BRONZE:
+      fields:
+        - name: ticket
+          displayName: Ticket
+          type: TEXT
+          required: true
+```
+
 #### 5.1.5
 
 Field definitions can now be attached to promotion levels and filled in for promotion runs. This can be used to store meta-information at the promotion run level.
