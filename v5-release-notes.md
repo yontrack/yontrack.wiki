@@ -12,6 +12,22 @@ See [V5 migration](v5-migration).
 
 ### 5.1
 
+### 5.1.8
+
+The [Yontrack promotion](https://docs.yontrack.com/yontrack/ref/latest/content/generated/notifications/notification-backend-yontrack-promotion.html) can now set fields on the promotion run it creates.
+
+### 5.1.7
+
+In the DORA charts for the promotions, for a given interval, the _start date_ of this interval was displayed, leading to some confusion. This has been replaced by the _end date_ of the interval.
+
+The field values for a promotion run are now accessible using a template. For example:
+
+```text
+${promotionRun.field?name=report}
+```
+
+to access the value of the `report` field.
+
 #### 5.1.6
 
 Promotion level fields (introduced in 5.1.5) can now be defined directly in the [CI config](https://docs.yontrack.com/yontrack/ref/latest/content/configuration/ci-config.html#fields). For example:
