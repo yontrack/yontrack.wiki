@@ -12,11 +12,79 @@ See [V5 migration](v5-migration).
 
 ### 5.1
 
-### 5.1.8
+#### 5.1.9
+
+##### Dashboards as code
+
+Shared dashboards no longer have to be built by hand in the UI: they can now be defined in YAML, stored
+in any repository you control, and applied to Yontrack from your CI pipeline.
+
+A dashboard file is a list of dashboards, each one with its name and its widgets:
+
+```yaml
+- name: "CI/CD Pipeline Status"
+  widgets:
+    - key: "home/BranchStatuses"
+      layout: { x: 0, y: 0, w: 12, h: 30 }
+      config:
+        branches:
+          - project: "MyProject"
+            branch: "main"
+        promotionConfigs:
+          - promotionLevel: "STAGING"
+          - promotionLevel: "PRODUCTION"
+        displayValidationResults: true
+
+    - key: "home/LastActiveProjects"
+      layout: { x: 0, y: 30, w: 6, h: 25 }
+      config:
+        count: 10
+```
+
+To apply such a file, use the _Dashboard_ menu > _Import dashboards as YAML_, or call the new
+`applyDashboards` GraphQL mutation from your pipeline.
+
+To get started from a dashboard you have already built in the UI, select it and use the _Dashboard_
+menu > _Export as YAML_ — this gives you a ready-to-use snippet to put under version control. The same
+is available programmatically through the `asYaml` field of a dashboard.
+
+Applying a file is idempotent and non-destructive: dashboards are matched by UUID, then by name, and
+dashboards which are _not_ listed in the YAML are never deleted. Dashboards managed as code and
+dashboards created in the UI can therefore coexist.
+
+> This is deliberately not part of the CasC (Configuration as Code) mechanism, which is tied to the
+> deployment of the server: dashboards are owned by the teams, not by the people who deploy Yontrack.
+> The `DashboardSharing` permission is required.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/dashboards/dashboards-as-code.html)
+> for the complete format, and the
+> [widget reference](https://docs.yontrack.com/yontrack/ref/latest/content/dashboards/widgets/index.html)
+> for the list of available widgets and their configuration.
+
+##### Auto-versioning in PUSH mode does not leave branches behind
+
+When auto-versioning is configured
+with [`pushMode: PUSH`](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/auto-versioning/auto-versioning.html#push-mode),
+Yontrack still creates a temporary upgrade branch, so that post-processing can run on it, before merging
+it into the target branch. This branch used to be left on the remote, leaking one branch per version.
+
+It is now deleted right after the merge. The cleanup is done on a best effort basis: the version change
+has already landed, so a failed deletion does not turn a successful auto-versioning into an error.
+
+`PR` mode is unchanged: there, the branch is the head of the pull request and its lifecycle belongs to
+the SCM.
+
+##### Search in code snippets
+
+`Ctrl+F` (or `Cmd+F`) now opens a search box inside the YAML and JSON viewers and editors — CasC,
+GitHub ingestion payloads, queue records, notification outputs, dashboard export, etc. — making large
+payloads much easier to navigate.
+
+#### 5.1.8
 
 The [Yontrack promotion](https://docs.yontrack.com/yontrack/ref/latest/content/generated/notifications/notification-backend-yontrack-promotion.html) can now set fields on the promotion run it creates.
 
-### 5.1.7
+#### 5.1.7
 
 In the DORA charts for the promotions, for a given interval, the _start date_ of this interval was displayed, leading to some confusion. This has been replaced by the _end date_ of the interval.
 
