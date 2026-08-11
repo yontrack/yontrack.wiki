@@ -12,6 +12,18 @@ See [V5 migration](v5-migration).
 
 ### 5.1
 
+#### 5.1.10
+
+After several years of using legacy PNG icons for the validation run statuses, it was time to modernize them. The new icons are SVGs, which are more flexible and scalable, and they are also more visually appealing. They have also been made easier to understand by adapting both the colours and the shape.
+
+Before:
+
+![Icons before](5.1.10-vrs-icon-before.png)
+
+After:
+
+![Icons after](5.1.10-vrs-icon-after.png)
+
 #### 5.1.9
 
 ##### Dashboards as code
