@@ -24,6 +24,8 @@ After:
 
 ![Icons after](5.1.10-vrs-icon-after.png)
 
+> Note that statuses that are granted directly are using full-color disks whereas statuses that are granted indirectly are using hollow disks.
+
 #### 5.1.9
 
 ##### Dashboards as code
