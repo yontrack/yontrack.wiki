@@ -26,6 +26,8 @@ After:
 
 > Note that statuses that are granted directly are using full-color disks whereas statuses that are granted indirectly are using hollow disks.
 
+![All statues](5.1.10-vrs-icon-all.png)
+
 #### 5.1.9
 
 ##### Dashboards as code
