@@ -81,8 +81,7 @@ deep changelogs.
 
 Both `${av.changelog}` and `${av.semanticChangelog}` also work now when the auto-versioning is
 [triggered from a workflow node](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/auto-versioning/auto-versioning.html#triggering-from-a-workflow)
-— typically a slot deployment. In this case, there is no source promotion and the changelog used to
-be rendered empty.
+— typically a slot deployment. The changelog used to be rendered empty in this case.
 
 > See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/auto-versioning/auto-versioning.html#pr-title-and-body).
 
@@ -108,11 +107,11 @@ checking for a typo.
 
 ##### Faster changelog page
 
-The changelog page used to wait for its issues before displaying anything. Issues may require calls
-to a remote issue service (JIRA, GitHub, ...), so the whole page was held back by its slowest part.
+The changelog page used to wait for its issues before displaying anything, and issues can take a
+while to come back when they are managed by a remote issue service (JIRA, GitHub, ...).
 
-The page and its commits are now displayed as soon as they are available, and the issues keep loading
-in their own cell, with their own loading indicator.
+The page and its commits are now displayed straight away, while the issues keep loading in their own
+cell.
 
 ##### Auto-promotion on fixed validations
 
@@ -120,13 +119,12 @@ A validation run which failed and was later marked as `FIXED` is considered as p
 Yontrack — except by the auto-promotion, which ignored it. Marking a failed run as `FIXED` therefore
 never granted the promotion it should have.
 
-Any validation status flagged as passed, `FIXED` included, is now taken into account, and changing
-the status of an existing validation run re-evaluates the promotions of the build.
+Marking a validation run as `FIXED` now grants the promotion, like any other passed status.
 
 ##### Exact matches first in the build search
 
-When searching for the complete name or release label of a build, the exact match was ranked exactly
-like the builds merely sharing a prefix with it: searching for `V1-V11` could return `V1-V21` first.
+When searching for the complete name or release label of a build, the exact match was ranked like
+any build merely sharing a prefix with it: searching for `V1-V11` could return `V1-V21` first.
 
 The exact match now comes first in the results, whatever its case.
 
@@ -135,9 +133,8 @@ The exact match now comes first in the results, whatever its case.
 
 ##### Dashboards, layouts and charts
 
-* a page layout you arranged by hand is now restored the next time you open the page. It was being
-  discarded and replaced by the default layout. The _reset_ action still goes back to the default
-  layout
+* a page layout you arranged by hand is now restored the next time you open the page, instead of
+  falling back to the default layout. Resetting it still goes back to the default layout
 * the title of the chart widgets follows the interval and the period you select. This was mostly
   visible when re-importing a [dashboard from YAML](#dashboards-as-code) with different chart
   options: the widgets were showing their previous options in their title
@@ -150,10 +147,10 @@ The exact match now comes first in the results, whatever its case.
 
 ##### Documentation
 
-The auto-versioning documentation has been rewritten against the code, with a number of behaviours
-which had never been documented: the end-to-end sequence and the eligibility rules, the branch
-expressions, the `link` version source, the upgrade branch, the reviewers and the PR templates, the
-build links and the back validation, and the triggering from a workflow. The CI config extensions,
+The auto-versioning documentation has been rewritten, with a number of behaviours which had never
+been documented: the end-to-end sequence and the eligibility rules, the branch expressions, the
+`link` version source, the upgrade branch, the reviewers and the PR templates, the build links and
+the back validation, and the triggering from a workflow. The CI config extensions,
 the CLI and the GitHub Actions integrations are documented as well.
 
 > [#1156](https://github.com/yontrack/yontrack/issues/1156) The support for **TOML** target files in
@@ -167,30 +164,21 @@ the CLI and the GitHub Actions integrations are documented as well.
 ##### Dashboard YAML export ready to use
 
 The YAML produced by the _Dashboard_ menu > _Export as YAML_, introduced
-in [5.1.9](#dashboards-as-code), was not directly usable: it exported a single dashboard instead of a
-list, carried the UUIDs of the dashboard and of its widgets, started with a `---` marker and could
-contain `config: null` entries.
+in [5.1.9](#dashboards-as-code), had to be edited by hand before it could be used.
 
-The export is now a ready-to-use file: it can be saved as is, put under version control and applied
-back using the _Import dashboards as YAML_ menu or the `applyDashboards` mutation, on any
-installation. The UUIDs, which are local to one installation, are no longer exported.
+It is now ready to use: save it as is, put it under version control, and apply it back using the
+_Import dashboards as YAML_ menu or the `applyDashboards` mutation, on any installation.
 
-##### Workflows are no longer left stuck by a database blip
+##### Workflows are no longer left stuck by a database issue
 
-A transient PostgreSQL connectivity issue could exhaust the connection pool and leave workflows
-damaged for good: a node stayed in `WAITING` and its instance in `RUNNING` forever, with no way to
-tell what had happened.
+A temporary database issue could leave workflows damaged for good: a node stayed _waiting_ and its
+workflow _running_ forever, with no way to tell what had happened.
 
-* a node which fails is now marked in `ERROR`, with the reason, and its instance is stopped — a
-  failed workflow is visible as such instead of hanging
-* transactions are retried when they fail because of a transient database issue, like a connection
-  loss or an exhausted connection pool. This is configurable under `ontrack.config.tx`: `retries` (3
-  by default, set it to 0 to disable), `retryDelay` (1s, doubled at each attempt) and `retryMaxDelay`
-  (10s)
-* the workflow engine and the notifications hold far fewer connections while they run, and the
-  maximum size of the connection pool is raised from 10 to 30
-* a notification which was actually sent is no longer reported as being in error because its
-  recording failed
+* workflows now go through a temporary database issue: the operations failing because of one are
+  retried automatically. The retries can be tuned under `ontrack.config.tx`
+* a node which really cannot be run is marked in error, with the reason, and its workflow is
+  stopped — a failed workflow is now visible as such instead of hanging
+* a notification which was actually sent is no longer reported as being in error
 
 Also fixed: the JSON schema of the notification channels, which was not available for some channels.
 
