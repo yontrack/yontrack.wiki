@@ -175,7 +175,7 @@ A temporary database issue could leave workflows damaged for good: a node stayed
 workflow _running_ forever, with no way to tell what had happened.
 
 * workflows now go through a temporary database issue: the operations failing because of one are
-  retried automatically. The retries can be tuned under `ontrack.config.tx`
+  retried automatically
 * a node which really cannot be run is marked in error, with the reason, and its workflow is
   stopped — a failed workflow is now visible as such instead of hanging
 * a notification which was actually sent is no longer reported as being in error
