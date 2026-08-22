@@ -10,7 +10,189 @@ See [V5 migration](v5-migration).
 
 ## Changelog
 
+### 5.2
+
+The 5.2 line focuses on the **changelogs** and on making the information you look for easier to reach.
+
+* changelog pages can now be linked to using **build names**, without knowing any internal ID
+* auto-versioning pull requests can carry a **semantic changelog**, grouped by conventional commit type
+* the changelog page displays its commits immediately, without waiting for the **issues**
+* builds can be filtered on their **display name** using a regular expression
+* searching for a complete build name or release label returns the **exact match first**
+* **auto-promotion** now takes the validations marked as `FIXED` into account
+* dashboards and charts keep the **layout and the options** you gave them
+
+> **Do not use 5.2.0**: the changelog page was unusable in this version, which has been withdrawn.
+> Use 5.2.1 instead.
+
+#### 5.2.1
+
+##### Changelog permalinks using build names
+
+Linking to a changelog page used to require the internal IDs of the two builds, which meant looking
+them up first. A changelog URL can now be written by hand, using the name of the project and the
+names of the two builds:
+
+```
+/extension/scm/my-project/changelog?from=1.2.0&to=1.3.0
+```
+
+This makes it possible to publish a changelog link from a release note, a chat message or a CI job,
+where only the version numbers are known.
+
+Each boundary is looked for using the _display name_ of the builds first (their release label when
+they have one), and then using their name. The boundaries can be given in any order: the changelog is
+always computed from the oldest build to the most recent one.
+
+Build names being unique inside a branch and not inside a project, an optional `fromBranch` /
+`toBranch` removes any ambiguity:
+
+```
+/extension/scm/my-project/changelog?from=1.2.0&fromBranch=release-1.2&to=1.3.0&toBranch=release-1.3
+```
+
+When the project, one of the branches or one of the builds cannot be found, the page now tells you
+exactly what is missing, instead of displaying a generic error. This applies more widely: "not found"
+errors are now reported with their actual message in the UI.
+
+The URL based on the build IDs keeps working, and the same lookup is available through the API using
+the new `scmChangeLogByName` GraphQL query, which supports deep changelogs like `scmChangeLog`.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/changelogs/changelogs.html#using-a-permalink).
+
+##### Semantic changelog in auto-versioning pull requests
+
+The pull requests created by auto-versioning can now embed a changelog grouped
+by [conventional commit](https://www.conventionalcommits.org/en/v1.0.0/) type, using the new
+`semanticChangelog` field of the `av` templating context:
+
+```yaml
+prTitleTemplate: "Deploying ${sourceProject} version ${VERSION}"
+prBodyTemplateFormat: "markdown"
+prBodyTemplate: |
+  Deployment of ${sourceProject} version ${VERSION}.
+
+  ${av.semanticChangelog?issues=true&emojis=true}
+```
+
+The reviewers of the PR then see what is actually being upgraded, without having to open Yontrack.
+The usual parameters are available: `issues`, `emojis`, `sections`, `exclude` and `dependencies` for
+deep changelogs.
+
+Both `${av.changelog}` and `${av.semanticChangelog}` also work now when the auto-versioning is
+[triggered from a workflow node](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/auto-versioning/auto-versioning.html#triggering-from-a-workflow)
+— typically a slot deployment. In this case, there is no source promotion and the changelog used to
+be rendered empty.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/integrations/auto-versioning/auto-versioning.html#pr-title-and-body).
+
+##### Filtering builds on their display name
+
+The standard build filter of a branch has a new `With display name` criterion, which keeps only the
+builds whose display name — their release label when they have one, their name otherwise — matches a
+regular expression.
+
+Because it works on the display name, a single filter covers both the labelled and the unlabelled
+builds of a branch: a build labelled `1.2.0` is matched by `^1\.2\.` whatever its name is, and a
+build with no label is matched on its own name. The criterion can be used as an ad hoc filter or
+saved in a named filter, like the other ones.
+
+The pattern is a PostgreSQL POSIX regular expression, matched in a case-insensitive and unanchored
+way: use `^` and `$` to anchor it, and start it with `(?c)` to make it case-sensitive. A pattern
+which is not a valid regular expression is rejected when saving a filter; used as an ad hoc filter,
+it returns no build rather than an error — a filter which unexpectedly comes back empty is worth
+checking for a typo.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/concepts/build-filtering/index.html),
+> which now covers the complete list of the standard filter criteria.
+
+##### Faster changelog page
+
+The changelog page used to wait for its issues before displaying anything. Issues may require calls
+to a remote issue service (JIRA, GitHub, ...), so the whole page was held back by its slowest part.
+
+The page and its commits are now displayed as soon as they are available, and the issues keep loading
+in their own cell, with their own loading indicator.
+
+##### Auto-promotion on fixed validations
+
+A validation run which failed and was later marked as `FIXED` is considered as passed everywhere in
+Yontrack — except by the auto-promotion, which ignored it. Marking a failed run as `FIXED` therefore
+never granted the promotion it should have.
+
+Any validation status flagged as passed, `FIXED` included, is now taken into account, and changing
+the status of an existing validation run re-evaluates the promotions of the build.
+
+##### Exact matches first in the build search
+
+When searching for the complete name or release label of a build, the exact match was ranked exactly
+like the builds merely sharing a prefix with it: searching for `V1-V11` could return `V1-V21` first.
+
+The exact match now comes first in the results, whatever its case.
+
+> The search indexes are reset and repopulated once, in the background, at the first startup of
+> 5.2.1. No action is required, but the searches may be incomplete while this runs.
+
+##### Dashboards, layouts and charts
+
+* a page layout you arranged by hand is now restored the next time you open the page. It was being
+  discarded and replaced by the default layout. The _reset_ action still goes back to the default
+  layout
+* the title of the chart widgets follows the interval and the period you select. This was mostly
+  visible when re-importing a [dashboard from YAML](#dashboards-as-code) with different chart
+  options: the widgets were showing their previous options in their title
+* in the validation stamp page, changing the interval or the period of the charts had no effect at
+  all; the charts are now reloaded with the options you select, which are also remembered from one
+  visit to the next
+* [#1634](https://github.com/yontrack/yontrack/issues/1634) the changelog page collapsed into the
+  top-left corner of the screen, all its widgets being reduced to a 1x1 slot. This is the regression
+  which made 5.2.0 unusable
+
+##### Documentation
+
+The auto-versioning documentation has been rewritten against the code, with a number of behaviours
+which had never been documented: the end-to-end sequence and the eligibility rules, the branch
+expressions, the `link` version source, the upgrade branch, the reviewers and the PR templates, the
+build links and the back validation, and the triggering from a workflow. The CI config extensions,
+the CLI and the GitHub Actions integrations are documented as well.
+
+> [#1156](https://github.com/yontrack/yontrack/issues/1156) The support for **TOML** target files in
+> auto-versioning was documented but has never actually been available. The documentation now says so
+> explicitly.
+
 ### 5.1
+
+#### 5.1.11
+
+##### Dashboard YAML export ready to use
+
+The YAML produced by the _Dashboard_ menu > _Export as YAML_, introduced
+in [5.1.9](#dashboards-as-code), was not directly usable: it exported a single dashboard instead of a
+list, carried the UUIDs of the dashboard and of its widgets, started with a `---` marker and could
+contain `config: null` entries.
+
+The export is now a ready-to-use file: it can be saved as is, put under version control and applied
+back using the _Import dashboards as YAML_ menu or the `applyDashboards` mutation, on any
+installation. The UUIDs, which are local to one installation, are no longer exported.
+
+##### Workflows are no longer left stuck by a database blip
+
+A transient PostgreSQL connectivity issue could exhaust the connection pool and leave workflows
+damaged for good: a node stayed in `WAITING` and its instance in `RUNNING` forever, with no way to
+tell what had happened.
+
+* a node which fails is now marked in `ERROR`, with the reason, and its instance is stopped — a
+  failed workflow is visible as such instead of hanging
+* transactions are retried when they fail because of a transient database issue, like a connection
+  loss or an exhausted connection pool. This is configurable under `ontrack.config.tx`: `retries` (3
+  by default, set it to 0 to disable), `retryDelay` (1s, doubled at each attempt) and `retryMaxDelay`
+  (10s)
+* the workflow engine and the notifications hold far fewer connections while they run, and the
+  maximum size of the connection pool is raised from 10 to 30
+* a notification which was actually sent is no longer reported as being in error because its
+  recording failed
+
+Also fixed: the JSON schema of the notification channels, which was not available for some channels.
 
 #### 5.1.10
 
