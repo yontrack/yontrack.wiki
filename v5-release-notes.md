@@ -75,6 +75,22 @@ to someone deleting a promotion.
 > See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/concepts/model/auto-promotion.html),
 > which now covers auto promotion and its revocation in one page.
 
+##### Monitoring the revocations
+
+Two new metrics report how many auto promotions are being revoked, both tagged by project and by
+promotion level:
+
+* `ontrack_extension_general_auto_promotion_revoke_count` — the number of promotions revoked because
+  one of their prerequisites was no longer valid
+* `ontrack_extension_general_auto_promotion_revoke_error_count` — the number of revocations which
+  failed, to be read together with the count above
+
+A promotion level revoking constantly is usually a sign of a flaky validation rather than of a
+broken pipeline, and this is now visible from your monitoring.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/generated/metrics/index.html)
+> for the complete list of the metrics.
+
 ##### The auto promotion form shows its validations and promotions again
 
 When editing the _Auto promotion_ property of a promotion level, the form displayed only the
