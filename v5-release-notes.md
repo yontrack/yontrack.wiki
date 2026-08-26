@@ -21,9 +21,73 @@ The 5.2 line focuses on the **changelogs** and on making the information you loo
 * searching for a complete build name or release label returns the **exact match first**
 * **auto-promotion** now takes the validations marked as `FIXED` into account
 * dashboards and charts keep the **layout and the options** you gave them
+* an auto promotion can now be **revoked** when one of its prerequisites is no longer valid
 
 > **Do not use 5.2.0**: the changelog page was unusable in this version, which has been withdrawn.
 > Use 5.2.1 instead.
+
+#### 5.2.2
+
+##### Revoking a promotion which is no longer deserved
+
+A promotion which had been granted used to stay granted, even when the validations which triggered
+it later failed: a build could keep showing its `SILVER` promotion while the validation behind it
+was red.
+
+The _Auto promotion_ property has a new option — _"Revoke the promotion when a prerequisite is no
+longer valid"_ — which removes the promotion as soon as one of its prerequisites, a required
+validation stamp or a required promotion, stops being valid. The same is available from the
+[CI config](https://docs.yontrack.com/yontrack/ref/latest/content/configuration/ci-config.html#auto-revocation):
+
+```yaml
+branch:
+  promotions:
+    - BRONZE:
+        validations:
+          - build
+        autoRevoke: true
+```
+
+The option is opt-in and disabled by default: nothing changes for the promotions you have today
+unless you enable it.
+
+> Revoking a promotion **deletes** it, but does not undo its effects: the notifications already
+> sent, the workflows already started and the auto-versioning pull requests already opened stay as
+> they are.
+
+Three behaviours are worth knowing before enabling it:
+
+* deleting a promotion by hand also deletes every downstream promotion which required it and has the
+  option enabled — a prerequisite is no longer valid whoever made it untrue. This is also what makes
+  "undo a mis-promotion" work down the whole chain
+* adding a new prerequisite which then fails on an already promoted build revokes that old
+  promotion; nothing happens when the property is edited, only when an actual failing run appears
+* every run of the promotion level is revoked, including the ones created by hand: enabling the
+  option declares the promotion level fully auto-managed
+
+Enabling the option does not re-evaluate the builds which are already promoted — revocation is
+forward-looking, and only reacts to a prerequisite becoming invalid from that point on.
+
+A revocation sends an `auto_promotion_revoked` event, on top of the `delete_promotion_run` event for
+the run itself: you can therefore be notified about automatic revocations specifically, as opposed
+to someone deleting a promotion.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/latest/content/concepts/model/auto-promotion.html),
+> which now covers auto promotion and its revocation in one page.
+
+##### The auto promotion form shows its validations and promotions again
+
+When editing the _Auto promotion_ property of a promotion level, the form displayed only the
+_Including_ / _Excluding_ regular expressions: the selectors for the validation stamps and for the
+promotions were missing, and the values already saved were not pre-selected.
+
+Both selectors are displayed again, with the values you had stored.
+
+##### Counting the content of an installation
+
+The `entityCounts` GraphQL query returned the number of projects only. It now also returns the
+number of branches, promotion levels, validation stamps, builds, promotion runs and validation runs,
+making it possible to size an installation, or to feed a monitoring dashboard, in one call.
 
 #### 5.2.1
 
