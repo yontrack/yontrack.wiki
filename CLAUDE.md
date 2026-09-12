@@ -136,14 +136,17 @@ own explanation and needs no link.
 shown: `5.1.10-vrs-icon-before.png`, `5.0.7-branch-deps-tables-filter.png`. Referenced as
 `![Alt text](5.1.10-vrs-icon-before.png)`.
 
-An agent has no screenshots. Where one would help, it leaves a marker on its own line and moves on:
+An agent takes its own where it can — from the images the product repository already publishes
+under `ontrack-docs/`, or from the demo environment once a human has signed it in. The procedure is
+in the _The screenshots_ step of `/release-notes`. Where it cannot, it leaves a marker on its own
+line and moves on:
 
 ```
 **[SCREENSHOT: `5.2.3-auto-revoke-option.png` — the _Auto promotion_ form with the new option]**
 ```
 
-The human takes the shot during review. **A page is never pushed while a `[SCREENSHOT:` marker
-remains**: either the image is added, or the marker is deleted.
+The human takes any remaining shot during review. **A page is never pushed while a `[SCREENSHOT:`
+marker remains**: either the image is added, or the marker is deleted.
 
 ### The index
 
