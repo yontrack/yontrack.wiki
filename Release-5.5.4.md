@@ -48,10 +48,12 @@ for example.
 
 The back validation is now recorded for every outcome, in both the `PR` and `PUSH` modes: `PASSED`
 when the change was actually applied, `FAILED` otherwise — missing SCM configuration, timeout, a
-change rejected by the version rule, or a target already holding the expected version.
+change rejected by the version rule, or a target already holding the expected version. The
+validation stamp is created on the branch of the source build when it does not exist yet.
 
 > Configurations which already declare a `backValidation` start recording it in these cases after
-> the upgrade, including `FAILED` runs for targets which already held the version. A promotion
+> the upgrade. With `pushMode: PUSH`, this creates the validation stamp on source branches which
+> never had one. Targets which already held the version produce `FAILED` runs, and a promotion
 > which depends on that validation stamp is affected accordingly.
 
 > See the
