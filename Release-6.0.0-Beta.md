@@ -7,7 +7,7 @@
 Yontrack already keeps — what agents did, whether the record can be trusted, how exposed a release
 is, and how a group of products delivers — and it takes out what the 5 line had deprecated.
 
-**[VIDEO: `.videos/yontrack-6.mp4` — Yontrack 6 — not on YouTube yet]**
+https://github.com/user-attachments/assets/3f2a9c1e-…
 
 * **coding agents** get their own accounts, sign their own actions, and are held to the same gates
   as everybody else; commits and builds written with an agent are marked
@@ -61,7 +61,7 @@ A coding agent used to call Yontrack with somebody's token — a person's, or a 
 actions were signed with that account's name, and nothing on the record told an agent from a
 person, so nobody could rule on what agents do, or audit it.
 
-**[VIDEO: `.videos/agents-under-control.mp4` — Yontrack Agents under Control — https://www.youtube.com/watch?v=9seSvLyqkIs]**
+https://github.com/user-attachments/assets/e8935070-29ce-404c-850b-a006b1a389f9
 
 An agent is now an account of its own, identified as `<slug>[agent]` — `claude-code-ci[agent]` —
 with a display name, the tool it is (Claude Code, Codex, Copilot, Devin or any other), and exactly
@@ -180,7 +180,7 @@ Nothing used to record the history of a build in a form which could be checked: 
 name, several changes posted no event at all, and anybody with access to the database could rewrite
 the past.
 
-**[VIDEO: `.videos/audit-trail.mp4` — Yontrack Audit Trail — https://www.youtube.com/watch?v=Wpytufcz1-8]**
+https://github.com/user-attachments/assets/248f182a-e264-47d4-b318-4231a3633de5
 
 With the _Audit trail_ licensed feature, `extension.audit-trail`, every build keeps a trail: one
 entry per change — its creation, properties, links, validations and their evidence, promotions, run
@@ -251,7 +251,7 @@ A security scan could only be posted as counts per severity, on a CHML validatio
 findings themselves were lost, and nothing said when a vulnerability appeared, where it was still
 exposed, or when it was fixed.
 
-**[VIDEO: `.videos/security-findings.mp4` — Yontrack Security Findings — https://www.youtube.com/watch?v=JcH9ib7oIWU]**
+https://github.com/user-attachments/assets/fe2104ff-c016-4337-855e-4653afdb27e2
 
 A scan is now sent as the report of a validation run on a stamp of the new _Security findings_ type.
 The run gets its status from the counts per severity, with the same thresholds as CHML, and every
@@ -324,7 +324,7 @@ function, granted by default to every role. Withhold it from a role to restrict 
 The promotion charts and the `ontrack_dm_*` metrics measured a promotion level, one chart at a time.
 There was no single place to see how a project delivers.
 
-**[VIDEO: `.videos/delivery-scorecard.mp4` — Yontrack Delivery Scorecard — https://www.youtube.com/watch?v=qr5ffHSKihw]**
+https://github.com/user-attachments/assets/3f714735-2163-4d11-9c9a-e15b98779804
 
 Every project is now read every day, from what Yontrack already records, into nine **readings**:
 
@@ -420,7 +420,7 @@ spinner, _Waiting for approval_ — and still blocks the deployment.
 The events could only be read through `/rest/events`, one entity at a time, and nothing ever
 deleted them.
 
-**[VIDEO: `.videos/events.mp4` — Yontrack Events UI & Download — https://www.youtube.com/watch?v=NyHx9yjn0kw]**
+https://github.com/user-attachments/assets/25b009ee-aff1-4bb9-9254-eb91c1a2b612
 
 _Information_ > _Events_ lists every event of the instance, newest first, filtered by time, user,
 event type, project and actor, and exports what the filter selects as CSV or JSON. It is reserved

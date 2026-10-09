@@ -152,43 +152,44 @@ marker remains**: either the image is added, or the marker is deleted.
 
 ### Videos
 
-Short videos of the main features are made in the `yontrack/yontrack-videos` repository, attached
-as mp4s to its releases, and published on the
-[Yontrack YouTube channel](https://www.youtube.com/@yontrackchannel). That repository is
-**private**: never link its release assets from the wiki.
+Short videos of the main features are made in the `yontrack/yontrack-videos` repository and attached
+as mp4s to its releases. That repository is **private**: never link its release assets from the
+wiki.
 
 A video plays **in the page**: the mp4 is uploaded to GitHub, which hosts it under
 `https://github.com/user-attachments/assets/<uuid>` and draws a player for that URL when it stands
-alone on its line. The YouTube link follows it, for sharing and full screen:
+alone on its line, with a blank line before and after it:
 
 ```markdown
 https://github.com/user-attachments/assets/<uuid>
-
-[Watch on YouTube](https://www.youtube.com/watch?v=Wpytufcz1-8)
 ```
 
-**Only a human can upload**: drag the mp4 into the editor of the wiki — or into an issue comment,
-never submitted — and copy the URL GitHub writes there. So an agent places a marker, naming the
-local mp4 and the YouTube link, and the human swaps it for the two lines above during review:
+No link to YouTube is added.
 
-```
-**[VIDEO: `.videos/audit-trail.mp4` — Yontrack Audit Trail — https://www.youtube.com/watch?v=Wpytufcz1-8]**
-```
-
-A video presenting the release as a whole goes in the lead; a video on one feature goes right after
-the first paragraph of that feature's section. One video per section at most, and only where it
-shows what the section is about. The most recent release of a video is the one to use.
-
-The agent downloads the mp4s into `.videos/` at the root of the checkout, which git ignores:
+**Only a human can upload.** An agent downloads the mp4s into `.videos/` at the root of the
+checkout, which git ignores, and leaves a marker where each video goes:
 
 ```bash
 gh release download <tag> -R yontrack/yontrack-videos --pattern '*.mp4' --dir .videos
 ```
 
-The YouTube ids come from the channel's feed, which needs no sign-in:
-`https://www.youtube.com/feeds/videos.xml?channel_id=UCghDz13B1D9tDB00GGo51Xg`. A video not on
-YouTube yet has `not on YouTube yet` in place of the link in its marker; the human then uploads it
-without the YouTube line, or leaves it out.
+```
+**[VIDEO: `.videos/audit-trail.mp4` — Yontrack Audit Trail]**
+```
+
+The human then:
+
+1. opens <https://github.com/yontrack/yontrack/issues/new>, as an upload box only — the issue is
+   never submitted
+2. drags the mp4s from `.videos/` into its description, and waits for every
+   `[Uploading <file>…]` placeholder to become a `https://github.com/user-attachments/assets/…` URL
+3. checks which URL is which in the _Preview_ tab, copies them, and closes the tab without
+   submitting
+4. replaces each marker with its URL
+
+A video presenting the release as a whole goes in the lead; a video on one feature goes right after
+the first paragraph of that feature's section. One video per section at most, and only where it
+shows what the section is about. The most recent release of a video is the one to use.
 
 **A page is never pushed while a `[VIDEO:` marker remains**, as for screenshots.
 

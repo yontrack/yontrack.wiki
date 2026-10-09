@@ -209,13 +209,11 @@ For anything the first two cannot produce, leave a marker on its own line and mo
 ### Videos
 
 Then the videos (`CLAUDE.md` > _Videos_). The releases of `yontrack-videos` say what each video
-covers, and the channel's feed gives the YouTube ids:
+covers:
 
 ```bash
 gh release list -R yontrack/yontrack-videos --limit 30
 gh release view <tag> -R yontrack/yontrack-videos --json name,body
-curl -s "https://www.youtube.com/feeds/videos.xml?channel_id=UCghDz13B1D9tDB00GGo51Xg" \
-  | grep -oE '<(yt:videoId|title|published)>[^<]+'
 ```
 
 For each video which shows a section of the page — its most recent release only — download the mp4
