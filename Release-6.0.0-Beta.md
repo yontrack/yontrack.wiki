@@ -1,0 +1,696 @@
+# Release 6.0.0 Beta
+
+> 6.0 is in beta: this page covers it up to `6.0-beta.0`, and changes with each beta until 6.0.0.
+> Do not run a beta in production.
+
+6.0 is the first release of the 6 line. It answers four questions about a delivery from the record
+Yontrack already keeps — what agents did, whether the record can be trusted, how exposed a release
+is, and how a group of products delivers — and it takes out what the 5 line had deprecated.
+
+**[VIDEO: `.videos/yontrack-6.mp4` — Yontrack 6 — not on YouTube yet]**
+
+* **coding agents** get their own accounts, sign their own actions, and are held to the same gates
+  as everybody else; commits and builds written with an agent are marked
+* every build keeps a signed, hash-chained **audit trail**, and validation runs carry their
+  **evidence** files
+* **security findings** are read from your scanners' reports and followed finding by finding,
+  branch by branch, with how long each one stayed exposed
+* a **delivery scorecard** reads every project every day, and **estates** set targets for groups of
+  projects
+* search runs on **Postgres**, from a ⌘K command palette, and Elasticsearch is no longer needed
+* the features deprecated in the 5 line are **removed**, and the platform moves to JDK 25 and
+  Spring Boot 4
+
+> **This release needs attention on upgrade.** Read [Upgrading from 5.x](#upgrading-from-5x) and
+> [Removed in 6.0](#removed-in-60) before upgrading: indicators, the delivery-metrics extension and
+> pure-Git support are gone with their data, deprecated GraphQL fields and CasC keys are removed,
+> and the [GitHub workflow `id` input](#github-workflows-no-longer-receive-the-id-input-by-default),
+> [sign-out](#signing-out-ends-the-identity-providers-session) and
+> [GraphQL query limits](#graphql-queries-are-limited-in-cost) change their defaults.
+
+**Contents**
+
+* [Coding agents have their own accounts](#coding-agents-have-their-own-accounts)
+* [Commits and builds written with an agent are marked](#commits-and-builds-written-with-an-agent-are-marked)
+* [Ruling on agents and following their activity](#ruling-on-agents-and-following-their-activity)
+* [What a build is missing](#what-a-build-is-missing)
+* [Every build keeps a signed audit trail](#every-build-keeps-a-signed-audit-trail)
+* [Validation runs carry their evidence](#validation-runs-carry-their-evidence)
+* [Security findings are kept finding by finding](#security-findings-are-kept-finding-by-finding)
+* [Where a finding is exposed, and for how long](#where-a-finding-is-exposed-and-for-how-long)
+* [Every project has a delivery scorecard](#every-project-has-a-delivery-scorecard)
+* [Estates set targets for groups of projects](#estates-set-targets-for-groups-of-projects)
+* [A deployment can fail, and be recorded after the fact](#a-deployment-can-fail-and-be-recorded-after-the-fact)
+* [An events page, with an export and a retention](#an-events-page-with-an-export-and-a-retention)
+* [Search from anywhere with ⌘K](#search-from-anywhere-with-k)
+* [Upgrading from 5.x](#upgrading-from-5x)
+* [Elasticsearch is no longer needed](#elasticsearch-is-no-longer-needed)
+* [Removed in 6.0](#removed-in-60)
+* [GitHub workflows no longer receive the `id` input by default](#github-workflows-no-longer-receive-the-id-input-by-default)
+* [Signing out ends the identity provider's session](#signing-out-ends-the-identity-providers-session)
+* [GraphQL queries are limited in cost](#graphql-queries-are-limited-in-cost)
+* [The pull request cache is used when it is enabled](#the-pull-request-cache-is-used-when-it-is-enabled)
+* [Deprecated in 6.0, removed in 7.0](#deprecated-in-60-removed-in-70)
+* [Smaller changes](#smaller-changes)
+* [Fixes](#fixes)
+* [Beta history](#beta-history)
+
+## Coding agents have their own accounts
+
+A coding agent used to call Yontrack with somebody's token — a person's, or a CI account's. Its
+actions were signed with that account's name, and nothing on the record told an agent from a
+person, so nobody could rule on what agents do, or audit it.
+
+**[VIDEO: `.videos/agents-under-control.mp4` — Yontrack Agents under Control — https://www.youtube.com/watch?v=9seSvLyqkIs]**
+
+An agent is now an account of its own, identified as `<slug>[agent]` — `claude-code-ci[agent]` —
+with a display name, the tool it is (Claude Code, Codex, Copilot, Devin or any other), and exactly
+one **owner**, a person who answers for it. You register one from the user menu, _User
+information_ > _My agents_ > _Register an agent_, and administrators see them all in _System_ >
+_Agents_. An agent never signs in through the identity provider: it works with tokens which its
+owner generates on its page, used in the `X-Ontrack-Token` header like any other. It may send two
+optional headers, `X-Yontrack-Agent-Session` and `X-Yontrack-Agent-Session-Link`, to say which of
+its sessions acted.
+
+Every action of an agent is signed `<slug>[agent]`, never with its owner's name, and carries the
+agent, its tool, its owner and its session, as they were at the time of the action. A badge — a
+robot, "by _Claude_, owned by _owner_" — shows it wherever an actor is shown: builds, validation
+runs, promotions, deployments, the events, the administration pages and the mobile build screen.
+The build page gains an _Agents_ section listing what agents did on it.
+
+![The build page of an assisted build, with the agent's badge and its tooltip](6.0.0-agents-badges-build.png)
+
+An agent has its owner's rights, narrowed by the **agent policy**:
+
+* it reads what its owner can read, and records evidence — builds, validation runs, links,
+  properties — as a CI pipeline does
+* it promotes only to a promotion level which admits agents, and deploys only into a slot which
+  does
+* it never satisfies a manual admission rule: in a slot which admits agents, the agent starts the
+  deployment and a person approves it
+* it never changes configuration, deletes, overrides or cancels
+
+A role granted to the agent itself is ignored, so demoting or deleting the owner bounds the agent at
+once. _Agents admitted_ is set on the promotion level page, or with `agents: true` on the promotion
+in `.yontrack/ci.yaml`, and on a slot in its _Setup_ tab, or with `agentsAdmitted: true`. Neither
+admits agents by default. Auto promotion is not concerned: when an agent's validations complete a
+level, Yontrack promotes as before.
+
+Subscriptions can follow agents with the `actor:agent`, `actor:human` and `agent:<slug>` keywords —
+`actor:agent GOLD` on new promotions.
+
+> Agents already working with a person's or a CI token are not converted: register an agent and give
+> it a token of its own. Deleting a person deletes their agents and their tokens.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/agents/index.html).
+
+## Commits and builds written with an agent are marked
+
+Nothing used to tell which commits had been written with a coding agent. The change log now reads,
+for each commit, the agents which assisted it, from the trailers of its message and from the bot
+logins of the SCM:
+
+```
+Co-Authored-By: Claude <noreply@anthropic.com>
+Assisted-by: Cursor
+```
+
+Claude Code, Codex, Copilot and Devin are recognised out of the box, and a human `Co-Authored-By` is
+not an assistant. Other conventions are added in _System_ > _Settings_ > _Agent markers_. The change
+log page marks each assisted commit, and its header says _1 of 12 commits assisted_. Templated
+change logs list the assistants with the `assistants=true` and `assistedCount=true` options, off by
+default, so existing templates render as before.
+
+Each build is marked in turn: its _Assisted change_ property, computed in the background from the
+commits since the previous build, holds the assistants and _N of M commits_. It shows as an
+_Assisted_ badge, posts a `build_assisted` event once, and is offered as a filter of the branch
+page — _Assisted_, and _Created by_ humans, agents or one agent. A build with no SCM can have it set
+by CI, with `yontrack build assisted --from-git A..B` from Yontrack CLI 6.0.0.
+
+![The _Agents_ section of a build: the assistants from git, and the actions of agents](6.0.0-agents-build-section.png)
+
+**[SCREENSHOT: `6.0.0-changelog-assisted.png` — the change log page with the assisted marker on a commit and _1 of 12 commits assisted_ in its header]**
+
+> Builds created before 6.0 have no _Assisted change_: they are counted as _Unknown_, and the
+> property is only computed for a build when it is created or its commit is set.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/integrations/changelogs/changelogs.html#agent-markers).
+
+## Ruling on agents and following their activity
+
+Recording agents is part of the product. Ruling on them, and following what they do across the
+projects, is the _Agent governance_ licensed feature, `extension.agents`. It adds:
+
+* _Assisted builds require_, on a promotion level: the validation stamps an assisted build must
+  pass before it is promoted — a `CODE.REVIEW` by a person, for example — whoever promotes it. It
+  fails closed: a build whose assistance is unknown counts as assisted
+* _Evidence from non-agents only_, on a validation stamp: an agent can neither create a run on it
+  nor change one
+* an _Activity_ tab on each agent, for its owner and the administrators
+* the _Agent activity_ dashboard widget — builds, promotions and deployments by agents, and the
+  share of assisted builds — and the _Information_ > _Latest agent actions_ page
+
+![The _Agent activity_ widget over the last 30 days](6.0.0-agents-activity-widget.png)
+
+Without the licence, both properties are kept and shown with a notice, but do nothing, and the
+activity views say they are not licensed. The actions are still recorded.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/appendix/licensing.html#agent-governance).
+
+## What a build is missing
+
+The _Auto promotion conditions_ of 5.5 said what an auto promotion was waiting for, but not what
+the promotion checks or a slot's admission rules required, nor that a level without auto promotion
+needs a person.
+
+Each promotion level a build has not reached, and each slot it is not deployed into, now has a
+_What's missing_ button on the build page. It lists everything the build lacks, grouped — the
+validations missing or failed, the promotions required, the checks refused and why, a manual
+approval — or says _Ready_ and offers the promotion. It is read-only, and needs nothing more than
+seeing the project. Agents ask the same question through `Build.readiness` in GraphQL before
+acting, and are told when their own policy is what stops them.
+
+![_What's missing for SILVER_: a failed and a missing validation](6.0.0-build-readiness.png)
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/concepts/model/index.html#readiness).
+
+## Every build keeps a signed audit trail
+
+Nothing used to record the history of a build in a form which could be checked: events kept a user
+name, several changes posted no event at all, and anybody with access to the database could rewrite
+the past.
+
+**[VIDEO: `.videos/audit-trail.mp4` — Yontrack Audit Trail — https://www.youtube.com/watch?v=Wpytufcz1-8]**
+
+With the _Audit trail_ licensed feature, `extension.audit-trail`, every build keeps a trail: one
+entry per change — its creation, properties, links, validations and their evidence, promotions, run
+info and deployments — written in the same transaction as the change, chained to the previous entry
+by its hash, and signed by a key of the instance. Each entry names who acted and how: the account,
+the token by its name, the identity provider's subject, or the reason of a system action such as an
+auto promotion. A time or a user supplied by the caller is kept apart from the server's, so a
+backdated validation shows as such.
+
+The _Audit trail_ command of the build page opens the trail, with a _Verification_ badge — _Intact_,
+_Partial_ for a build older than its trail, _Broken at seq N_ — its entries, and _Export JSON_. The
+export is self-sufficient and can be verified offline with the public key. A daily job verifies the
+trails which changed, and posts `trail.verification.failed` when one has been tampered with.
+
+![The _Audit trail_ page of a build: _Intact_, its evidence — one file deleted — and its first entries](6.0.0-audit-trail-page.png)
+
+The key is generated and kept in the confidential store at first use. With the read-only `secret`
+store, it must be provisioned as `audit-trail.ed25519` beside the encryption key; until it is,
+entries are written unsigned and an error message says so.
+
+> **Keep the key.** There is no key rollover yet: a lost or replaced key makes every earlier
+> signature fail to verify. Back it up with the confidential store, and share it across a cluster.
+
+> A trail goes with its build: deleting a build, a branch or a project deletes their trails and
+> evidence. A trail is not written while the licence is off, and the gap is not detected.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/audit-trail/index.html).
+
+## Validation runs carry their evidence
+
+A validation run carried a status, a description and data, but not the report it was based on —
+which stayed in a CI log until the log expired.
+
+Files — scan reports, SBOMs, test results — can now be attached to a validation run as
+**evidence**. Each is stored in an S3-compatible bucket of yours, recorded by its SHA-256 in the
+build's trail, and never changed: a new upload is a new evidence. CI uploads it with a multipart
+`POST` on `/rest/extension/audit-trail/validation-runs/<id>/evidence`, with the same right as
+creating the run.
+
+The validation run page lists its evidence, with an _Upload evidence_ button, and the build's
+_Audit trail_ page lists the evidence of all its runs. _Verify including evidence_ re-reads every
+file against its SHA-256, and _Download all_ gives a ZIP of the evidence, its manifest and the
+trail, to hand over to an auditor. Only PDF, JSON, text and images are shown in the browser; everything
+else, HTML reports included, is downloaded. Deleting an evidence needs the new `EvidenceDelete`
+function, held by project owners and administrators only, so that a pipeline cannot erase what it
+attached, and is recorded in the trail.
+
+The storage is configured with the `ontrack.extension.audit-trail.storage.*` properties —
+`endpoint`, `bucket`, `region`, `path-style` (`true` for MinIO), `access-key`, `secret-key`, and `max-size`,
+50 MB by default. While the licence is on and the storage is not configured or not reachable, a
+message says so on every page, and the `evidenceStorage` health component is `DEGRADED`.
+
+The Helm chart 6.x takes the bucket under `auditTrail.storage.*`, or deploys a MinIO-compatible
+storage of its own with `auditTrail.minio.enabled: true`. It routes the uploads through an Ingress
+of their own, with a body size to match, and maps the instance key from an external secret with
+`ontrack.config.secret_key_store.external.auditTrail`.
+
+> The bucket is not in your database backups: back it up on its own. The health of the instance
+> can now be `DEGRADED`, with an HTTP 200 — monitoring which only expects `UP` and `DOWN` must
+> accept it. Without the Helm chart, CI reaches the upload at `/rest/extension/audit-trail`: an
+> ingress routing only `/graphql` and `/hook` to the backend must add that path.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/audit-trail/index.html#evidence-storage).
+
+## Security findings are kept finding by finding
+
+A security scan could only be posted as counts per severity, on a CHML validation stamp: the
+findings themselves were lost, and nothing said when a vulnerability appeared, where it was still
+exposed, or when it was fixed.
+
+**[VIDEO: `.videos/security-findings.mp4` — Yontrack Security Findings — https://www.youtube.com/watch?v=JcH9ib7oIWU]**
+
+A scan is now sent as the report of a validation run on a stamp of the new _Security findings_ type.
+The run gets its status from the counts per severity, with the same thresholds as CHML, and every
+finding is kept: one weakness — a CVE, a rule — at one location of one project. Exposure is followed
+per branch and per stamp, so a finding is resolved on `main` when the latest scan of `main` no
+longer reports it, whatever `release/1.0` says. Bumping a package to a version which is still
+vulnerable keeps the finding open. An accepted finding — read from a `.trivyignore.yaml`, a VEX
+document or a SARIF suppression, never decided in Yontrack — is counted apart and never fails the
+run.
+
+```yaml
+SECURITY.IMAGE:
+  security-findings:
+    warningLevel: HIGH
+    warningValue: 1
+    failedLevel: CRITICAL
+    failedValue: 1
+```
+
+The report is sent with the CLI, from Yontrack CLI 6.0.0, or with the `validateBuildWithFindings`
+mutation:
+
+```bash
+yontrack validate --validation SECURITY.IMAGE findings --format trivy --kind IMAGE --report trivy.json
+```
+
+Three formats are read: Yontrack's own `findings` format, SARIF 2.1 — CodeQL, ZAP and any SARIF
+tool — and Trivy JSON. SARIF and Trivy are the _Native scanner formats_ licensed feature,
+`extension.findings.native-formats`; the `findings` format, and everything below, need no licence.
+A `security_finding_new` event is posted when a finding becomes exposed on a branch, and
+`security_finding_resolved` when it is fixed.
+
+> A threshold counts exactly one severity, as with CHML: `failedLevel: HIGH` does not fail a report
+> with only `CRITICAL` findings. Set the failure on `CRITICAL` and the warning on `HIGH`.
+
+> A stamp switched from CHML to _Security findings_ keeps its chart history. A `sarif` or `trivy`
+> report sent without the licence is refused, and fails the pipeline step. Trivy must run with
+> `--show-suppressed` for its accepted findings to be reported as accepted rather than resolved.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/integrations/findings/findings.html).
+
+## Where a finding is exposed, and for how long
+
+The project page has a _Security_ section — the open findings by severity, and per branch — which
+opens the project's findings page, filtered by severity, state, branch, scanner and kind. Its
+_Exposed for_ column gives how long each finding has been exposed, longest first, and _fixed after
+3 days_ for a resolved one.
+
+![The findings of a project, sorted by how long they have been exposed](6.0.0-findings-project-findings.png)
+
+The page of a finding draws its exposure timeline, one lane per branch: the build it was discovered
+in, the build it was fixed in, and how long it was exposed in between, with its earlier periods when
+it came back. The validation run page lists the findings of its scan, and searching a CVE —
+`CVE-2024-38816` — lists the branches where it is exposed.
+
+![The page of a finding: exposed for 9 days on `main` until 2.4.3, still exposed on `release-2.3`](6.0.0-findings-finding.png)
+
+Two dashboard widgets, _Project findings_ and _Branch findings_, and a _Findings_ command on the
+branch page, coloured by the highest open severity, give the same counts at a glance.
+
+![The _Project findings_ and _Branch findings_ widgets](6.0.0-findings-widgets.png)
+
+Findings are visible to everybody who can see the project, through the new `ProjectFindingsView`
+function, granted by default to every role. Withhold it from a role to restrict them.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/integrations/findings/findings.html#reading-the-findings).
+
+## Every project has a delivery scorecard
+
+The promotion charts and the `ontrack_dm_*` metrics measured a promotion level, one chart at a time.
+There was no single place to see how a project delivers.
+
+**[VIDEO: `.videos/delivery-scorecard.mp4` — Yontrack Delivery Scorecard — https://www.youtube.com/watch?v=qr5ffHSKihw]**
+
+Every project is now read every day, from what Yontrack already records, into nine **readings**:
+
+| Reading | Key |
+|---------|-----|
+| Lead time | `delivery.leadTime` |
+| Frequency | `delivery.frequency` |
+| Success rate | `delivery.successRate` |
+| Time to restore | `delivery.mttr` |
+| Test pass rate | `quality.testPassRate` |
+| Test flakiness | `quality.testFlakiness` |
+| Security maturity | `security.maturity` |
+| Remediation time | `security.remediationTime` |
+| Overdue findings | `security.overdue` |
+
+A project's readings go up to each branch's last promotion level, over the last 90 days. A reading
+with nothing to measure says why — _No failure in window_, no test stamp — and is never a fake zero.
+The project page shows them in a _Scorecard_ section, each with its 90-day history, and the
+_Project scorecard_ dashboard widget does the same.
+
+![The _Scorecard_ section of a project: its readings against the targets of an estate](6.0.0-scorecard-section.png)
+
+The readings are computed by a daily job, at 02:00 by default, and kept for 730 days; the window,
+the retention and the schedule are in _System_ > _Settings_ > _Delivery scorecard_. Every
+computation is exported as the `ontrack_reading` metric, to InfluxDB or Elastic.
+
+The four promotion charts are kept, under the same names and options, but now read the same
+samples. Three of them measure differently: the time to restore starts at the **first** build which
+was not promoted after a promoted one, not the last; the lead time of a build is counted once, in
+the period of its first promotion; and the success rate leaves out the builds still in flight.
+
+> Existing promotion chart widgets change on upgrade: expect longer times to restore for any outage
+> longer than one build.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/scorecard/scorecard.html).
+
+## Estates set targets for groups of projects
+
+An **estate** is a group of projects selected by their labels — `portfolio:product` — with a
+target for each reading and a marker saying how far a delivery goes: a promotion level, or an
+environment. Read up to an environment, the lead time ends at the first deployment there, and the
+success rate and the time to restore come from the failed deployments (see
+[below](#a-deployment-can-fail-and-be-recorded-after-the-fact)). Each project of an estate gets one
+more set of readings, judged against its targets — met or missed, never a score.
+
+The _Scorecards_ entry of the user menu shows each estate as a heatmap, one row per project and one
+column per reading, worst projects first. Its _Findings fan-out_ tab lists the most widespread open
+findings across the estate, and for one finding, every project and branch where it is exposed,
+accepted or fixed.
+
+![An estate: its projects against its targets, worst first](6.0.0-estate-view.png)
+
+![The fan-out of `CVE-2024-38816` across the projects of an estate](6.0.0-estate-fanout.png)
+
+Estates are managed from the _Estates_ entry of the user menu, by the roles which manage labels, or
+under `ontrack.config.estates` in CasC. They are the _Delivery scorecard_ licensed feature,
+`extension.scorecard`; the readings of a project on its own are not licensed.
+
+> The estates of CasC are authoritative: an estate missing from the list is deleted, with its
+> history. A label used by an estate can no longer be deleted.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/scorecard/estates.html).
+
+## A deployment can fail, and be recorded after the fact
+
+A deployment could be started, finished or cancelled, but not fail: a deployment which went wrong
+was cancelled, like one replaced by a newer one. And everything was recorded at the time of the
+call.
+
+A running deployment can now be marked as failed — _Mark as failed_ on the deployment page, the
+`failSlotPipeline` mutation, or `yontrack slot pipeline fail` with Yontrack CLI 6.0.0 — with a
+message. `FAILED` is final, the slot keeps running its last deployment, a `slot-pipeline-failed`
+event is posted, and slot workflows can be triggered _On deployment failed_.
+
+A deployment can also be recorded after the fact, with a `dateTime` on its start, finish, failure or
+cancellation — `--date` with the CLI — to import a history, or for a CI which reports late. It is
+refused in the future, or before what it follows.
+
+![A running deployment, with _Mark as failed_ beside _Finish the deployment_](6.0.0-deployment-mark-as-failed.png)
+
+A slot workflow still running, or a manual approval not answered yet, used to be shown on the
+deployment page as an error, in red, with a red _Override_ button. It is now shown as pending — a
+spinner, _Waiting for approval_ — and still blocks the deployment.
+
+> API clients reading the status of a deployment must expect `FAILED`. `SlotPipeline.errorMessage`
+> now reports the failed checks only: a client using it to know whether a deployment is blocked
+> must also read `pendingMessage`.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/integrations/environments/environments.html#failed-deployments).
+
+## An events page, with an export and a retention
+
+The events could only be read through `/rest/events`, one entity at a time, and nothing ever
+deleted them.
+
+**[VIDEO: `.videos/events.mp4` — Yontrack Events UI & Download — https://www.youtube.com/watch?v=NyHx9yjn0kw]**
+
+_Information_ > _Events_ lists every event of the instance, newest first, filtered by time, user,
+event type, project and actor, and exports what the filter selects as CSV or JSON. It is reserved
+to the new `EventsAudit` global function, held by administrators only, who see every event whatever
+the project permissions. The same is available through the `events` GraphQL query.
+
+![_Information_ > _Events_, with an action of an agent among the events](6.0.0-events-page.png)
+
+Events can now be deleted after a retention, set in _System_ > _Settings_ > _Events_ or in CasC.
+It is off by default, `0` keeping them forever:
+
+```yaml
+ontrack:
+  config:
+    settings:
+      events:
+        retentionDays: 365
+```
+
+Changes which used to post no event now do: build links added and removed, run info set and
+deleted, validation runs deleted or their data changed, and deployments deleted or their workflows
+overridden. They can be subscribed to like the others.
+
+> Deleted events cannot be recovered: export them first.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/operations/events.html).
+
+## Search from anywhere with ⌘K
+
+The search box of the navigation bar listed its results under itself, from an Elasticsearch index.
+
+A command palette replaces it. It opens from any page with ⌘K, Ctrl+K or `/`, and, before you type,
+lists the projects, branches and builds you visited last. As you type, it offers the pages of the
+user menu which match, then the three best results of each type, with their counts: projects,
+branches, builds, releases, build links, Git branches, commits, issues, SCM catalog entries and
+security findings. _See all results_ opens a search page, with one filter per type, the matched
+words highlighted, and an address which can be shared — `/search?q=billing&type=build`.
+
+An exact name or identifier — a version, a full commit hash, a CVE — comes first, then a prefix,
+then words of a message, then, when little else matches, similar spellings. Counts above 1000 are
+shown as _1000+_. Results show the current names of projects and branches, after a rename too.
+
+![The command palette for `2.4`: builds, releases, a commit and a project](6.0.0-command-palette.png)
+
+> The `search` GraphQL query takes new arguments, `query` and `types`: its `token` and `type`
+> arguments are deprecated.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/search/index.html).
+
+## Upgrading from 5.x
+
+6.0 upgrades in place from any 5.x release: the database migrations run at the first start. From
+4.x, upgrade to a 5.x release first and start it once — 6.0 no longer carries the conversions of
+5.0.
+
+Since 5.5.6, Yontrack 5 counts every use of a feature which 6.0 removes. Before upgrading, run 5.5.6
+or 5.5.7 through your usual activity — CI pipelines, CasC, API clients — and list what was used:
+
+```
+sum by (surface, item) (ontrack_deprecated_usage_total)
+```
+
+Every item it lists must be migrated first. Two removals are not counted, and are checked by hand:
+the `ingestion.yml` files of GitHub ingestion, and pure-Git projects (see
+[Removed in 6.0](#removed-in-60)).
+
+The platform changes underneath:
+
+* Yontrack runs on **JDK 25**. Nothing changes when you run the `nemerosa/ontrack` image; running
+  the JAR yourself needs JDK 25
+* it runs on **Spring Boot 4**, with no property renamed. The metrics export to Elasticsearch uses
+  the 9 client: an Elasticsearch 8 server receiving it must be upgraded
+* the dates of the REST API (`/rest/...`) used to be written as arrays of numbers. They are now
+  timestamps, `"2025-11-04T09:12:30.123400Z"`. GraphQL is unchanged
+* the Postgres `pg_trgm` extension is needed, and created at the first start. If the database user
+  of Yontrack cannot create extensions, create it once beforehand
+* the Helm chart 6.x is published at `oci://registry-1.docker.io/yontrack/yontrack-chart` only; its
+  pre-releases need `--devel` or an explicit `--version`
+
+> See the [migration guide](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/appendix/migration-to-v6.html#upgrade-path).
+
+## Elasticsearch is no longer needed
+
+Yontrack 5 needed an Elasticsearch cluster for its search. Yontrack 6 searches in its Postgres
+database, and a change is searchable as soon as it is made.
+
+Elasticsearch is now only used by the metrics export, when it is enabled. Without it, retire the
+cluster and the `spring.elasticsearch.*` properties; with the Helm chart, remove
+`elasticsearch.enabled` and the values of the Elasticsearch sub-chart, which is gone, and delete its
+volume.
+
+At the first start, the search is rebuilt in the background. Yontrack is usable meanwhile, but the
+searches are incomplete and say _Search index is being built_ until it is done — the commits take
+longest. The `elasticsearch` jobs become the `search` jobs, and the `ontrack_elasticsearch_*`
+metrics become `ontrack_search_*`.
+
+> `elasticsearch.enabled: true` makes the Helm chart 6.x fail to render.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/operations/search-index.html).
+
+## Removed in 6.0
+
+What the 5 line deprecated is removed. Most of it was counted by `ontrack_deprecated_usage_total`.
+
+**Indicators.** Project indicators, their categories, types, views and portfolios, the GitHub
+compliance checks, and the indicators computed from Jenkins pipelines and SonarQube are removed,
+with no replacement. Their data, the `PROJECT_INDICATOR_MANAGER` and `GLOBAL_INDICATOR_MANAGER`
+roles and their grants are deleted at the first start, and the `ontrack_indicator` metric stops.
+
+**The delivery-metrics extension.** The seven `ontrack_dm_*` metrics are removed, with the _E2E
+Promotion Metrics Export_ settings and the `delivery-metrics` jobs. Lead time, success rate and time
+to restore are exported as `ontrack_reading` instead — one point per project and reading a day, so
+dashboards are rebuilt rather than renamed. The four _time since_ metrics have no replacement.
+
+**Pure-Git support.** The _Git configuration_ of a project, and the Git configurations, are removed:
+code is read from GitHub, GitLab or Bitbucket only. A project still using it is left with no SCM at
+the first start — no change log, no commit — until it is given one. Move these projects before
+upgrading.
+
+**The GraphQL API.** These fields are removed:
+
+| Removed | Use instead |
+|---------|-------------|
+| `Account.name` | `Account.email` |
+| `PromotionLevel.promotionRuns` | `promotionRunsPaginated` |
+| `PromotionLevel.autoVersioningTrail`, `PromotionRun.autoVersioningTrail` | `autoVersioningTrailPaginated` |
+| `AutoVersioningOrder.targetPaths` | `targetPath` |
+| `SearchResult.page`, `SearchResult.uri` | no replacement |
+| `VersionInfo.date` | no replacement |
+| `HookResponse.info` | `infoLink` |
+| `EventSubscriptionPayload.id` | `EventSubscriptionPayload.name` |
+
+**Subscriptions need a name**, in GraphQL and in CasC — 5.x named an unnamed one after a hash of its
+content. To keep a subscription created from an unnamed CasC entry, give it the name shown on the
+_Subscriptions_ page.
+
+**Auto-versioning** no longer reads the short attribute names: `project`, `branch`, `promotion`,
+`path`, `regex`, `property`, `propertyRegex` and `propertyType` are `sourceProject`,
+`sourceBranch`, `sourcePromotion`, `targetPath`, `targetRegex`, `targetProperty`,
+`targetPropertyRegex` and `targetPropertyType`. A CI configuration still using one fails to apply.
+
+**GitHub ingestion** reads `.github/ontrack/ingestion.yml` in `version: v2` only. A `v1` file keeps
+its validation stamp names with `version: v2` and `vs-name-normalization: LEGACY`. This one is not
+counted by 5.5: check the files by hand.
+
+**And** the `POST` image endpoints of the promotion levels (use `PUT`), the `#.user?field=name`
+templating (use `email`), and the `ontrack.extension.elastic.metrics.api-compatibility-mode`
+property.
+
+> The CasC keys of the removed settings are ignored with a warning, and do not stop the startup.
+
+> See the [migration guide](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/appendix/migration-to-v6.html#removed).
+
+## GitHub workflows no longer receive the `id` input by default
+
+5.5.7 introduced the _Send workflow ID_ switch on the GitHub configurations, `workflowSendId`, on
+by default. It is now off by default: the auto-versioning post-processing and the GitHub workflow
+notifications no longer send the `id` input, and follow the run GitHub returns.
+
+The GitHub configurations stored by Yontrack — created in the UI or through GraphQL — are migrated
+with the switch on, and do not change. A configuration defined in **CasC** without the key is read
+again at every start, and becomes off.
+
+> A workflow which still declares the `id` input is then refused by GitHub, which requires the
+> inputs of a dispatch to match the inputs of the workflow. Either add `workflowSendId: true` to
+> the configuration in CasC, or remove the `id` input and its artifact upload from the workflows.
+> On a GitHub Enterprise Server which does not return the run, keep it on.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/start/configuration/github.html#dispatching-workflows).
+
+## Signing out ends the identity provider's session
+
+_Sign out_ used to end the Yontrack session only: the session at the identity provider survived, and
+signing in again took one click and no password. Signing out now ends both.
+
+Nothing has to change with the Keycloak provider of the UI. With a generic OIDC provider
+(`NEXTAUTH_PROVIDER=oidc` — Auth0, Microsoft Entra ID…), register
+`https://<your-yontrack>/api/auth/signout-complete` as a post-logout redirect URI at the provider;
+until then, signing out leaves the user on the provider's page. `NEXTAUTH_FEDERATED_SIGNOUT=false`
+on the UI keeps the old behaviour.
+
+> On Microsoft Entra ID, signing out of Yontrack signs the browser out of Entra — Outlook and Teams
+> included.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/security/oidc.html#sign-out).
+
+## GraphQL queries are limited in cost
+
+A GraphQL query of any size used to be accepted. A query above one of four limits is now refused
+before it runs, with an `ExecutionAborted` error:
+
+| `ontrack.config.graphql.limits.*` | Default |
+|-----------------------------------|---------|
+| `max-aliases` | `30` |
+| `max-directives-per-location` | `3` |
+| `max-depth` | `25` |
+| `max-complexity` | `1000` |
+
+The UI, the CLI and the MCP server stay well within them. A script with a very large query must
+split it, or raise the limit. `ontrack.config.graphql.limits.mode: WARN` lets the queries run and
+logs them instead, to see what would be refused before enforcing it; both modes count in
+`ontrack_graphql_limits_exceeded_total`.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/security/graphql-limits.html).
+
+## The pull request cache is used when it is enabled
+
+The cache of the pull requests worked the wrong way round: enabled — the default — every lookup went
+to the SCM, and disabling it turned it on. It is now used when enabled, for 6 hours by default
+(`ontrack.config.extension.git.pull-requests.cache.duration`).
+
+This concerns installations with `ontrack.config.extension.git.pull-requests.enabled: true` only.
+The title and status of a pull request may now be up to 6 hours old; set
+`ontrack.config.extension.git.pull-requests.cache.enabled: false` to read them every time, as
+before.
+
+## Deprecated in 6.0, removed in 7.0
+
+These keep working in every 6.x release, are counted by `ontrack_deprecated_usage_total`, and are
+removed in 7.0:
+
+* the `token` and `type` arguments of the `search` query, and its `pageInfo` and `pageItems`
+* the `/rest/events/root` and `/rest/events/<type>/<id>` endpoints — the `events` GraphQL query
+  replaces them, for administrators only
+* authenticating a GitHub configuration with a user and a password — use a token or a GitHub App
+* the kebab-case CasC aliases of the GitHub configurations, of the webhooks and of
+  `channel-config` — `workflow-send-id` becomes `workflowSendId`
+* the `ontrack.extension.queue.general.warn-if-async` property, replaced by `warn-if-sync`
+* the `ONTRACK_SCM_ISSUES` CI variable, replaced by `YONTRACK_CI_SCM_ISSUES`
+
+> Once `/rest/events` is removed, only administrators will be able to read the events.
+
+> See the [migration guide](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.0/content/appendix/migration-to-v6.html#newly-deprecated).
+
+## Smaller changes
+
+* [#1195](https://github.com/yontrack/yontrack/issues/1195) the _Builds_ and _Pipeline_ views of
+  a branch have the _Auto refresh_ the _Delivery map_ had, from 5 seconds to 10 minutes. A refresh
+  keeps the builds shown and the builds selected. _Load more_ no longer shows builds twice after a
+  reload
+* [#2003](https://github.com/yontrack/yontrack/issues/2003) GitHub ingestion used to re-validate a
+  stamp by deleting its validation run and creating it again, losing its status history. Sending the
+  same status again now updates the run in place; a different status creates a new run beside the
+  old one
+* [#2042](https://github.com/yontrack/yontrack/issues/2042),
+  [#2043](https://github.com/yontrack/yontrack/issues/2043) the `slot-pipeline-*` events and
+  `update_build_display_name` used to carry the time and the user of the build's creation. They now
+  carry those of the action
+* [#1951](https://github.com/yontrack/yontrack/issues/1951) the auto-versioning success notification
+  of a direct push used to show an empty _Pull request_ line. It now links the commit, through the
+  new `CHANGE_NAME` and `CHANGE_LINK` values
+* [#1738](https://github.com/yontrack/yontrack/issues/1738) _Force deployment_ used to report a
+  success when the deployment was refused. The refusal is now shown in the dialog
+* [#1932](https://github.com/yontrack/yontrack/issues/1932) the headers of long tables stay visible
+  as they scroll
+* [#2039](https://github.com/yontrack/yontrack/issues/2039) in the lists of projects, the label chips
+  are quieter, so that the project names stand out
+* the UI moves to Next.js 16, React 19 and Ant Design 6, whose default look is adopted
+
+## Fixes
+
+* [#1996](https://github.com/yontrack/yontrack/issues/1996) a job finishing very quickly could stay
+  _running_ forever, and never run again
+* saved settings could be undone in the cache by a read at the same time, and the old value served
+  for hours — turning off _Grant project view to all_ could leave it on. Settings now apply as soon
+  as they are saved
+* a workflow node cancelled because its workflow was stopped used to blame its parents' conditions.
+  It now says that the workflow was stopped
+
+## Beta history
+
+* `6.0-beta.0` — the first beta, covering `6.0-alpha.0` and `6.0-alpha.1`: every section of this
+  page
