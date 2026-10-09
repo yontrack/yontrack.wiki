@@ -179,13 +179,16 @@ gh release download <tag> -R yontrack/yontrack-videos --pattern '*.mp4' --dir .v
 
 The human then:
 
-1. opens <https://github.com/yontrack/yontrack/issues/new>, as an upload box only — the issue is
-   never submitted
+1. opens <https://github.com/yontrack/yontrack/issues/new>, titled after the release — "Videos of
+   the 6.0 release notes"
 2. drags the mp4s from `.videos/` into its description, and waits for every
    `[Uploading <file>…]` placeholder to become a `https://github.com/user-attachments/assets/…` URL
-3. checks which URL is which in the _Preview_ tab, copies them, and closes the tab without
-   submitting
+3. checks which URL is which in the _Preview_ tab, **submits the issue**, and closes it
 4. replaces each marker with its URL
+
+> An upload is private to its uploader until the issue holding it is submitted: from a draft never
+> submitted, the URL plays for the uploader and answers 404 to every reader of the wiki. Check a URL
+> signed out — `curl -sI <url>` must not answer 404 — before pushing the page.
 
 A video presenting the release as a whole goes in the lead; a video on one feature goes right after
 the first paragraph of that feature's section. One video per section at most, and only where it
