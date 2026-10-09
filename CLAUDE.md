@@ -16,6 +16,8 @@ stops.
 
 * `Home.md` — the index. Every release page is reachable from it.
 * `Release-<version>.md` — one release. The current convention, for every release after 5.2.2.
+* `Release-<major>.0.0-Beta.md` — the pre-releases of a new major line, on one page, until its
+  `.0` is out. See _Pre-releases of a major_ below.
 * `v5-release-notes.md`, `v4-release-notes.md` — the archive: every release up to and including
   5.2.2, one page per major line. Frozen; a new release never appends to them.
 * `v5-changes.md`, `v5-migration.md`, `v5-authentication-changes.md`,
@@ -148,7 +150,86 @@ line and moves on:
 The human takes any remaining shot during review. **A page is never pushed while a `[SCREENSHOT:`
 marker remains**: either the image is added, or the marker is deleted.
 
+### Videos
+
+Short videos of the main features are made in the `yontrack/yontrack-videos` repository, attached
+as mp4s to its releases, and published on the
+[Yontrack YouTube channel](https://www.youtube.com/@yontrackchannel). That repository is
+**private**: never link its release assets from the wiki.
+
+A video plays **in the page**: the mp4 is uploaded to GitHub, which hosts it under
+`https://github.com/user-attachments/assets/<uuid>` and draws a player for that URL when it stands
+alone on its line. The YouTube link follows it, for sharing and full screen:
+
+```markdown
+https://github.com/user-attachments/assets/<uuid>
+
+[Watch on YouTube](https://www.youtube.com/watch?v=Wpytufcz1-8)
+```
+
+**Only a human can upload**: drag the mp4 into the editor of the wiki — or into an issue comment,
+never submitted — and copy the URL GitHub writes there. So an agent places a marker, naming the
+local mp4 and the YouTube link, and the human swaps it for the two lines above during review:
+
+```
+**[VIDEO: `.videos/audit-trail.mp4` — Yontrack Audit Trail — https://www.youtube.com/watch?v=Wpytufcz1-8]**
+```
+
+A video presenting the release as a whole goes in the lead; a video on one feature goes right after
+the first paragraph of that feature's section. One video per section at most, and only where it
+shows what the section is about. The most recent release of a video is the one to use.
+
+The agent downloads the mp4s into `.videos/` at the root of the checkout, which git ignores:
+
+```bash
+gh release download <tag> -R yontrack/yontrack-videos --pattern '*.mp4' --dir .videos
+```
+
+The YouTube ids come from the channel's feed, which needs no sign-in:
+`https://www.youtube.com/feeds/videos.xml?channel_id=UCghDz13B1D9tDB00GGo51Xg`. A video not on
+YouTube yet has `not on YouTube yet` in place of the link in its marker; the human then uploads it
+without the YouTube line, or leaves it out.
+
+**A page is never pushed while a `[VIDEO:` marker remains**, as for screenshots.
+
 ### The index
 
 `Home.md` lists the release pages under `## Releases`, most recent first. A new release page is
 added there in the same change which creates it.
+
+## Pre-releases of a major
+
+A new major line is released as pre-releases before its `.0`: GitHub pre-releases tagged
+`<major>.0-alpha.<n>`, then `<major>.0-beta.<n>` — `6.0-alpha.1`, `6.0-beta.1`. They have **one
+page between them**, `Release-<major>.0.0-Beta.md` — `Release-6.0.0-Beta.md` — rather than a page
+each.
+
+* **It is cumulative.** The page covers everything from the last release of the previous line
+  (5.5.7 for 6.0) to the latest pre-release, alphas included. A reader coming from 5.5 reads one
+  page, not a stack of them.
+* **It is amended, not appended to.** Each new beta folds its changes into the page: a new section
+  where the change is new, a rewritten section where it changes something an earlier beta
+  introduced. The page describes the latest beta, never "in beta.1 … then in beta.2".
+* **Its lead names the latest pre-release it covers**, and warns that this is a pre-release:
+
+  > 6.0 is in beta: this page covers it up to `6.0-beta.2`, and changes with each beta until 6.0.0.
+  > Do not run a beta in production.
+
+* **It closes on a `## Beta history`** section, the one place where the betas are told apart: a
+  bullet per pre-release, most recent first, naming the sections it added or changed. This is how a
+  tester sees what the last beta brought, and how the next amendment finds its starting point.
+* **Its documentation links name the beta.** `ref/latest/` is the last release of the previous
+  line, where the new pages do not exist. The documentation of a beta is published at
+  `https://docs.yontrack.com/yontrack/ref/versions/<major>.0-beta.<n>/content/<path>.html` — alphas
+  are never published — so every link of the page names the latest beta it covers, and each
+  amendment moves them all to the new one. The `.0` page goes back to `ref/latest/`.
+* **The index lists it once**, `* [6.0.0 Beta](Release-6.0.0-Beta)`, at the top of `## Releases`,
+  and the entry stays put while the page is amended.
+* **The `.0` replaces it.** `Release-6.0.0.md` is written as any `.0`, over the whole line — from
+  the last release of the previous line, the same range as the beta page plus what came after the
+  last beta. The beta page is its starting draft: its sections move over, its beta lead and its
+  `## Beta history` are dropped. In the same change, `Release-6.0.0-Beta.md` is deleted and its
+  index entry is replaced by `* [6.0.0](Release-6.0.0)`.
+
+Maintenance releases of the previous line (`release/5.5`, 5.5.8 and on) go on as usual, each with
+its own `Release-<version>.md`, while the beta page lives.
