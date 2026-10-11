@@ -167,36 +167,14 @@ not what you hoped it would show.
 
 ### 2. The demo environment
 
-`https://demo.dev.yontrack.com` runs the release candidate, with a seeded `petclinic` project. It
-requires a sign-in, and **an agent never types credentials**: the human signs in once, in a browser
-the agent then drives.
+`https://demo.dev.yontrack.com` runs `main`, with a seeded `petclinic` project. It requires a
+sign-in, which only the human does. **Use `/demo-screenshots`**: it checks the saved session, opens a
+window for the human to sign in when needed, and captures PNGs straight into the wiki with
+Playwright — the Browser pane cannot save its screenshots as files.
 
-The Browser pane (`mcp__Claude_Browser__*`) is for scouting only — its screenshots come back as
-images in the conversation, not as files, so they cannot be saved into the wiki. Capture with
-**Playwright**, which writes real PNGs:
-
-* the module is in the `npx` cache — `~/.npm/_npx/*/node_modules/playwright` — and the Chromium
-  it wants is usually one version ahead of what is installed, so pass `executablePath` explicitly,
-  naming a build that exists under
-  `~/Library/Caches/ms-playwright/chromium-*/chrome-mac-arm64/Google Chrome for Testing.app`
-* launch `chromium.launchPersistentContext(profileDir, {headless: false, …})` with a profile
-  directory in the scratchpad, navigate to the demo, then **stop and ask the human to sign in in
-  that window**. Poll the page until the Keycloak form is gone, then close the context: the session
-  is now in the profile directory
-* every later run reuses that profile with `headless: true`, navigates, and calls
-  `page.screenshot({ path })`
-
-The mobile UI is reached by **user agent**, not by width, so emulate a phone: an iPhone user agent,
-`viewport: {width: 375, height: 812}`, `deviceScaleFactor: 2`, `isMobile: true`, `hasTouch: true`.
-A desktop shot wants the default viewport and no user-agent override.
-
-Drive the UI rather than guessing URLs: dump `page.innerText('body')` after each navigation, then
-click by text. The account screen also states the running version, which is worth checking against
-the version you are writing about.
-
-Changing the demo — starting a deployment so that the deployment screen has something on it — is
-fine **once the human has agreed to it**. Undo it afterwards, and say in the hand-over what was
-changed and what was left behind.
+The demo runs `main`: for a maintenance release of an older line, check that the screen looks the
+same there. Anything saved on the demo needs the human's agreement first, and is undone afterwards
+and reported in the hand-over.
 
 ### 3. A marker
 
