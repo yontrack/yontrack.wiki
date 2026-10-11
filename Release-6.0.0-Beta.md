@@ -129,7 +129,7 @@ by CI, with `yontrack build assisted --from-git A..B` from Yontrack CLI 6.0.0.
 
 ![The _Agents_ section of a build: the assistants from git, and the actions of agents](6.0.0-agents-build-section.png)
 
-**[SCREENSHOT: `6.0.0-changelog-assisted.png` — the change log page with the assisted marker on a commit and _1 of 12 commits assisted_ in its header]**
+![The commits of a change log, each marked _assisted_](6.0.0-changelog-assisted.png)
 
 > Builds created before 6.0 have no _Assisted change_: they are counted as _Unknown_, and the
 > property is only computed for a build when it is created or its commit is set.
