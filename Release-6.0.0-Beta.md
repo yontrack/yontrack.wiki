@@ -57,7 +57,7 @@ https://github.com/user-attachments/assets/f23313c9-98fa-46ef-8706-867a3e06f91f
 * [Deprecated in 6.0, removed in 7.0](#deprecated-in-60-removed-in-70)
 * [Smaller changes](#smaller-changes)
 * [Fixes](#fixes)
-* [Beta history](#beta-history)
+* [Pre-release history](#pre-release-history)
 
 ## Coding agents have their own accounts
 
@@ -811,7 +811,7 @@ removed in 7.0:
   the other projects keep their Git jobs, and deleting a configuration still cleans up its
   properties
 
-## Beta history
+## Pre-release history
 
 * `6.0-beta.6` — upgrades within 6.x without downtime, with the Helm chart 6.x, from the changes of
   `6.0-beta.5` and their new documentation (new section _Upgrades within 6.x without downtime_)

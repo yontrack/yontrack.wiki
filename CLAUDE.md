@@ -16,8 +16,9 @@ stops.
 
 * `Home.md` — the index. Every release page is reachable from it.
 * `Release-<version>.md` — one release. The current convention, for every release after 5.2.2.
-* `Release-<major>.0.0-Beta.md` — the pre-releases of a new major line, on one page, until its
-  `.0` is out. See _Pre-releases of a major_ below.
+* `Release-<X.Y.0>-Alpha.md`, then `Release-<X.Y.0>-Beta.md` — the pre-releases of a new line, on
+  one page renamed from stage to stage until its `.0` is out; the stage it left behind keeps a
+  stub. See _Pre-releases of a major_ below.
 * `v5-release-notes.md`, `v4-release-notes.md` — the archive: every release up to and including
   5.2.2, one page per major line. Frozen; a new release never appends to them.
 * `v5-changes.md`, `v5-migration.md`, `v5-authentication-changes.md`,
@@ -203,37 +204,95 @@ added there in the same change which creates it.
 
 ## Pre-releases of a major
 
-A new major line is released as pre-releases before its `.0`: GitHub pre-releases tagged
-`<major>.0-alpha.<n>`, then `<major>.0-beta.<n>` — `6.0-alpha.1`, `6.0-beta.1`. They have **one
-page between them**, `Release-<major>.0.0-Beta.md` — `Release-6.0.0-Beta.md` — rather than a page
-each.
+A new line is released as pre-releases before its `.0`: alphas, then betas, each a GitHub
+pre-release, then the `.0` itself. The versions are semantic — `6.0.0-alpha.<n>`, then
+`6.0.0-beta.<n>`, then `6.0.0` — and they have **one page between them**, which moves through the
+stages rather than one page per pre-release.
+
+> The pre-releases up to `6.0-beta.6` were tagged in a legacy format, `<X.Y>-alpha.<n>` and
+> `<X.Y>-beta.<n>`. They keep their tags, their documentation and their bullets in the history as
+> published: `6.0-beta.6` is the same stage as `6.0.0-beta.7`, which follows it, and a legacy
+> version is read as its semantic one — `6.0-alpha.1` as `6.0.0-alpha.1`. Every version written
+> from now on is in the semantic format.
+
+### The page of each stage
+
+The page is named from the version, with the pre-release number removed and the stage capitalised —
+the name the release workflow checks before granting `GOLD`, and links from the GitHub release:
+
+| Version         | Page                   | Index entry                               |
+|-----------------|------------------------|-------------------------------------------|
+| `6.0.0-alpha.3` | `Release-6.0.0-Alpha`  | `* [6.0.0 Alpha](Release-6.0.0-Alpha)`    |
+| `6.0.0-beta.7`  | `Release-6.0.0-Beta`   | `* [6.0.0 Beta](Release-6.0.0-Beta)`      |
+| `6.0.0`         | `Release-6.0.0`        | `* [6.0.0](Release-6.0.0)`                |
+
+The page goes through them in this order, `-Alpha` standing for `Release-6.0.0-Alpha` and `-Beta`
+for `Release-6.0.0-Beta`:
+
+| When            | The page                                       | Its lead               | Its history       |
+|-----------------|------------------------------------------------|------------------------|-------------------|
+| First alpha     | created as `-Alpha`                            | the alpha warning      | created           |
+| Next alphas     | amended                                        | names the new alpha    | a bullet added    |
+| First beta      | renamed `-Beta`, a stub left at `-Alpha`       | the beta warning       | a bullet added    |
+| Next betas      | amended                                        | names the new beta     | a bullet added    |
+| The `.0`        | renamed `Release-6.0.0`, stub left at `-Beta`  | any `.0` lead          | removed           |
+
+A line with no alpha starts at its first beta, and the page is created as `Release-6.0.0-Beta`; a
+line with no beta renames `-Alpha` straight to `Release-6.0.0` at the `.0`.
+
+### What the page keeps from stage to stage
 
 * **It is cumulative.** The page covers everything from the last release of the previous line
   (5.5.7 for 6.0) to the latest pre-release, alphas included. A reader coming from 5.5 reads one
   page, not a stack of them.
-* **It is amended, not appended to.** Each new beta folds its changes into the page: a new section
-  where the change is new, a rewritten section where it changes something an earlier beta
-  introduced. The page describes the latest beta, never "in beta.1 … then in beta.2".
+* **It is amended, not appended to.** Each new pre-release folds its changes into the page: a new
+  section where the change is new, a rewritten section where it changes something an earlier
+  pre-release introduced. The page describes the latest pre-release, never "in beta.1 … then in
+  beta.2".
 * **Its lead names the latest pre-release it covers**, and warns that this is a pre-release:
 
-  > 6.0 is in beta: this page covers it up to `6.0-beta.2`, and changes with each beta until 6.0.0.
-  > Do not run a beta in production.
+  > 6.0 is in alpha: this page covers it up to `6.0.0-alpha.3`, and changes with each pre-release
+  > until 6.0.0. Do not run an alpha in production.
 
-* **It closes on a `## Beta history`** section, the one place where the betas are told apart: a
-  bullet per pre-release, most recent first, naming the sections it added or changed. This is how a
-  tester sees what the last beta brought, and how the next amendment finds its starting point.
-* **Its documentation links name the beta.** `ref/latest/` is the last release of the previous
-  line, where the new pages do not exist. The documentation of a beta is published at
-  `https://docs.yontrack.com/yontrack/ref/versions/<major>.0-beta.<n>/content/<path>.html` — alphas
-  are never published — so every link of the page names the latest beta it covers, and each
-  amendment moves them all to the new one. The `.0` page goes back to `ref/latest/`.
-* **The index lists it once**, `* [6.0.0 Beta](Release-6.0.0-Beta)`, at the top of `## Releases`,
-  and the entry stays put while the page is amended.
-* **The `.0` replaces it.** `Release-6.0.0.md` is written as any `.0`, over the whole line — from
-  the last release of the previous line, the same range as the beta page plus what came after the
-  last beta. The beta page is its starting draft: its sections move over, its beta lead and its
-  `## Beta history` are dropped. In the same change, `Release-6.0.0-Beta.md` is deleted and its
-  index entry is replaced by `* [6.0.0](Release-6.0.0)`.
+  > 6.0 is in beta: this page covers it up to `6.0.0-beta.7`, and changes with each beta until
+  > 6.0.0. Do not run a beta in production.
+
+* **It closes on a `## Pre-release history`** section, the one place where the pre-releases are told
+  apart: a bullet per pre-release, alphas and betas alike, most recent first, naming the sections it
+  added or changed. This is how a tester sees what the last pre-release brought, and how the next
+  amendment finds its starting point. The history carries on across the rename to the beta page.
+* **Its documentation links name the latest pre-release.** `ref/latest/` is the last release of the
+  previous line, where the new pages do not exist. The documentation of every pre-release, alphas
+  included, is published at
+  `https://docs.yontrack.com/yontrack/ref/versions/<version>/content/<path>.html` —
+  `versions/6.0.0-alpha.3/`, `versions/6.0.0-beta.7/` — so every link of the page names the latest
+  pre-release it covers, and each amendment moves them all to the new one. The `.0` page goes back
+  to `ref/latest/`. The legacy pre-releases were published under their legacy version,
+  `versions/6.0-beta.6/`, and the legacy alphas not at all.
+
+### Renaming the page
+
+A stage change renames the page in one change — one commit — with three edits in it:
+
+* **The page is renamed** with `git mv`, and its title, lead and history follow the new stage:
+  `# Release 6.0.0 Beta`, the beta lead, a bullet for the new beta. On the `.0`, the page is
+  written as any `.0` over the whole line — the pre-release page is its starting draft: its sections
+  move over, its pre-release lead and its `## Pre-release history` are dropped, and what came after
+  the last pre-release is added.
+* **A stub takes the old name.** Earlier GitHub releases and Slack messages link it, and a GitHub
+  wiki has no redirects. The whole content of the stub is one line:
+
+  ```markdown
+  Moved to [Release-6.0.0-Beta](Release-6.0.0-Beta).
+  ```
+
+  A stub points to the page which replaced it, and is then left alone: at the `.0`,
+  `Release-6.0.0-Alpha` still points to `Release-6.0.0-Beta`, whose own stub points to
+  `Release-6.0.0`.
+* **The index links only the current page.** Its entry stays at the top of `## Releases` and
+  follows the rename: `* [6.0.0 Alpha](Release-6.0.0-Alpha)`, then
+  `* [6.0.0 Beta](Release-6.0.0-Beta)`, then `* [6.0.0](Release-6.0.0)`. A stub is never listed.
+  The release workflow requires the link, written as `](Release-<page>)`.
 
 Maintenance releases of the previous line (`release/5.5`, 5.5.8 and on) go on as usual, each with
-its own `Release-<version>.md`, while the beta page lives.
+its own `Release-<version>.md`, while the pre-release page lives.
