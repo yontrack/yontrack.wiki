@@ -1,6 +1,6 @@
 # Release 6.0.0 Beta
 
-> 6.0 is in beta: this page covers it up to `6.0-beta.5`, and changes with each beta until 6.0.0.
+> 6.0 is in beta: this page covers it up to `6.0-beta.6`, and changes with each beta until 6.0.0.
 > Do not run a beta in production.
 
 6.0 is the first release of the 6 line. It answers four questions about a delivery from the record
@@ -18,6 +18,7 @@ https://github.com/user-attachments/assets/fca85eaa-663d-4e41-9194-e9bcd29badae
 * a **delivery scorecard** reads every project every day, and **estates** set targets for groups of
   projects
 * search runs on **Postgres**, from a ⌘K command palette, and Elasticsearch is no longer needed
+* with the Helm chart, the upgrades within the 6 line run **without downtime**
 * the features deprecated in the 5 line are **removed**, and the platform moves to JDK 25 and
   Spring Boot 4
 
@@ -44,6 +45,7 @@ https://github.com/user-attachments/assets/fca85eaa-663d-4e41-9194-e9bcd29badae
 * [An events page, with an export and a retention](#an-events-page-with-an-export-and-a-retention)
 * [Search from anywhere with ⌘K](#search-from-anywhere-with-k)
 * [A restart no longer loses work in progress](#a-restart-no-longer-loses-work-in-progress)
+* [Upgrades within 6.x without downtime](#upgrades-within-6x-without-downtime)
 * [The last builds of a branch on a dashboard](#the-last-builds-of-a-branch-on-a-dashboard)
 * [Upgrading from 5.x](#upgrading-from-5x)
 * [Elasticsearch is no longer needed](#elasticsearch-is-no-longer-needed)
@@ -104,7 +106,7 @@ Subscriptions can follow agents with the `actor:agent`, `actor:human` and `agent
 > Agents already working with a person's or a CI token are not converted: register an agent and give
 > it a token of its own. Deleting a person deletes their agents and their tokens.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/agents/index.html).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/agents/index.html).
 
 ## Commits and builds written with an agent are marked
 
@@ -136,7 +138,7 @@ by CI, with `yontrack build assisted --from-git A..B` from Yontrack CLI 6.0.0.
 > Builds created before 6.0 have no _Assisted change_: they are counted as _Unknown_, and the
 > property is only computed for a build when it is created or its commit is set.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/integrations/changelogs/changelogs.html#agent-markers).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/integrations/changelogs/changelogs.html#agent-markers).
 
 ## Ruling on agents and following their activity
 
@@ -157,7 +159,7 @@ projects, is the _Agent governance_ licensed feature, `extension.agents`. It add
 Without the licence, both properties are kept and shown with a notice, but do nothing, and the
 activity views say they are not licensed. The actions are still recorded.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/appendix/licensing.html#agent-governance).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/appendix/licensing.html#agent-governance).
 
 ## What a build is missing
 
@@ -174,7 +176,7 @@ acting, and are told when their own policy is what stops them.
 
 ![_What's missing for SILVER_: a failed and a missing validation](6.0.0-build-readiness.png)
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/concepts/model/index.html#readiness).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/concepts/model/index.html#readiness).
 
 ## Every build keeps a signed audit trail
 
@@ -209,7 +211,7 @@ entries are written unsigned and an error message says so.
 > A trail goes with its build: deleting a build, a branch or a project deletes their trails and
 > evidence. A trail is not written while the licence is off, and the gap is not detected.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/audit-trail/index.html).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/audit-trail/index.html).
 
 ## Validation runs carry their evidence
 
@@ -246,7 +248,7 @@ of their own, with a body size to match, and maps the instance key from an exter
 > accept it. Without the Helm chart, CI reaches the upload at `/rest/extension/audit-trail`: an
 > ingress routing only `/graphql` and `/hook` to the backend must add that path.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/audit-trail/index.html#evidence-storage).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/audit-trail/index.html#evidence-storage).
 
 ## Security findings are kept finding by finding
 
@@ -294,7 +296,7 @@ A `security_finding_new` event is posted when a finding becomes exposed on a bra
 > report sent without the licence is refused, and fails the pipeline step. Trivy must run with
 > `--show-suppressed` for its accepted findings to be reported as accepted rather than resolved.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/integrations/findings/findings.html).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/integrations/findings/findings.html).
 
 ## Where a finding is exposed, and for how long
 
@@ -320,7 +322,7 @@ branch page, coloured by the highest open severity, give the same counts at a gl
 Findings are visible to everybody who can see the project, through the new `ProjectFindingsView`
 function, granted by default to every role. Withhold it from a role to restrict them.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/integrations/findings/findings.html#reading-the-findings).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/integrations/findings/findings.html#reading-the-findings).
 
 ## Every project has a delivery scorecard
 
@@ -362,7 +364,7 @@ the period of its first promotion; and the success rate leaves out the builds st
 > Existing promotion chart widgets change on upgrade: expect longer times to restore for any outage
 > longer than one build.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/scorecard/scorecard.html).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/scorecard/scorecard.html).
 
 ## Estates set targets for groups of projects
 
@@ -389,7 +391,7 @@ under `ontrack.config.estates` in CasC. They are the _Delivery scorecard_ licens
 > The estates of CasC are authoritative: an estate missing from the list is deleted, with its
 > history. A label used by an estate can no longer be deleted.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/scorecard/estates.html).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/scorecard/estates.html).
 
 ## A deployment can fail, and be recorded after the fact
 
@@ -416,7 +418,7 @@ spinner, _Waiting for approval_ — and still blocks the deployment.
 > now reports the failed checks only: a client using it to know whether a deployment is blocked
 > must also read `pendingMessage`.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/integrations/environments/environments.html#failed-deployments).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/integrations/environments/environments.html#failed-deployments).
 
 ## An events page, with an export and a retention
 
@@ -449,7 +451,7 @@ overridden. They can be subscribed to like the others.
 
 > Deleted events cannot be recovered: export them first.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/operations/events.html).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/operations/events.html).
 
 ## Search from anywhere with ⌘K
 
@@ -471,7 +473,7 @@ shown as _1000+_. Results show the current names of projects and branches, after
 > The `search` GraphQL query takes new arguments, `query` and `types`: its `token` and `type`
 > arguments are deprecated.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/search/index.html).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/search/index.html).
 
 ## A restart no longer loses work in progress
 
@@ -501,7 +503,63 @@ by the `ontrack.config.extension.workflows.recovery.*` properties.
 > A notification may be sent twice, when Yontrack stops after sending it but before recording it:
 > it is processed again at the restart.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/integrations/workflows/workflows.html#workflows-interrupted-by-a-stop-of-yontrack).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/integrations/workflows/workflows.html#workflows-interrupted-by-a-stop-of-yontrack).
+
+## Upgrades within 6.x without downtime
+
+An upgrade used to stop Yontrack: the backend was restarted, and Yontrack was unavailable for the
+whole restart, its database migrations included.
+
+Deployed with the Helm chart 6.x, Yontrack can now be upgraded within a major version — 6.0.x to
+6.0.y, or 6.0 to 6.1 — with no failed request and no lost queued work. The backend and the UI are
+`Deployment`s, rolled out one new pod at a time: the previous version serves the requests until the
+new one is ready, and for a short while both run side by side, on the same database and the same
+message broker. It is one value of the chart:
+
+```yaml
+ontrack:
+  zeroDowntimeUpgrades: true
+```
+
+The default, `false`, restarts the backend on every upgrade, as before.
+
+Yontrack makes the overlap safe:
+
+* the database migrations run in two phases. The **expand** migrations only add to the schema, and
+  run when the new backend starts. The **contract** migrations drop what only the previous version
+  used, and run once it is gone, in a post-upgrade hook of the chart; the ones which ran are listed
+  in the `schema_version_contract` table
+* each run of a background job takes a Postgres advisory lock: one backend runs it, the other skips
+  it
+* a stopping backend completes the requests and the queue messages in hand, and a message it could
+  not complete is processed by the other one (see
+  [above](#a-restart-no-longer-loses-work-in-progress))
+* a change of the settings made through one backend reaches the other within one minute, and a
+  change of the properties within five
+* when a new version changes the format of the search documents, their rebuild waits two minutes,
+  `ontrack.config.search.index.startup-delay`, and runs on one backend only
+
+It requires the encryption keys off the data volume — `ontrack.config.key_store` set to `jdbc`, the
+default of the chart, or `secret`, never `file` — and generic ephemeral volumes, from Kubernetes
+1.23 or OpenShift 4.11, or `ontrack.persistence.ephemeral.enabled: false` for an `emptyDir` instead.
+Postgres must accept the connections of two backends at once. Under ArgoCD there is nothing else to
+do; with Helm, upgrade with `--wait`, and without `--atomic`.
+
+While a rollout runs, users with a page open keep the previous UI until they reload it, and the Git
+repositories are cloned again on first use, since each new backend pod starts with an empty data
+volume. This is not high availability: a single backend runs between upgrades. Outside the chart —
+Docker Compose, a single node — nothing changes, and an upgrade restarts Yontrack.
+
+> Without `--wait`, Helm runs the contract migrations as soon as the manifests are applied, while
+> the previous version may still be running, and breaks it. A rollback to the previous minor
+> version is only safe while the rollout is in progress: once the contract migrations have run, what
+> the previous version used may be gone.
+
+> The upgrade to 6.0 itself restarts Yontrack: the chart 6.x replaces the `StatefulSet` of the
+> backend by a `Deployment`, whatever `ontrack.zeroDowntimeUpgrades` says. With `true`, the former
+> data volume, the `<release>-yontrack-chart` PVC, is no longer used, and is left for you to delete.
+
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/operations/zero-downtime-upgrades.html).
 
 ## The last builds of a branch on a dashboard
 
@@ -520,7 +578,7 @@ statuses_, _Last builds for a branch_ — as a tag before its commands.
 
 Both came with [5.5.8](Release-5.5.8) as well.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/dashboards/widgets/last-builds-for-branch.html).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/dashboards/widgets/last-builds-for-branch.html).
 
 ## Upgrading from 5.x
 
@@ -553,7 +611,7 @@ The platform changes underneath:
 * the Helm chart 6.x is published at `oci://registry-1.docker.io/yontrack/yontrack-chart` only; its
   pre-releases need `--devel` or an explicit `--version`
 
-> See the [migration guide](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/appendix/migration-to-v6.html#upgrade-path).
+> See the [migration guide](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/appendix/migration-to-v6.html#upgrade-path).
 
 ## Elasticsearch is no longer needed
 
@@ -572,7 +630,7 @@ metrics become `ontrack_search_*`.
 
 > `elasticsearch.enabled: true` makes the Helm chart 6.x fail to render.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/operations/search-index.html).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/operations/search-index.html).
 
 ## Removed in 6.0
 
@@ -625,7 +683,7 @@ property.
 
 > The CasC keys of the removed settings are ignored with a warning, and do not stop the startup.
 
-> See the [migration guide](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/appendix/migration-to-v6.html#removed).
+> See the [migration guide](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/appendix/migration-to-v6.html#removed).
 
 ## GitHub workflows no longer receive the `id` input by default
 
@@ -642,7 +700,7 @@ again at every start, and becomes off.
 > the configuration in CasC, or remove the `id` input and its artifact upload from the workflows.
 > On a GitHub Enterprise Server which does not return the run, keep it on.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/start/configuration/github.html#dispatching-workflows).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/start/configuration/github.html#dispatching-workflows).
 
 ## Signing out ends the identity provider's session
 
@@ -658,7 +716,7 @@ on the UI keeps the old behaviour.
 > On Microsoft Entra ID, signing out of Yontrack signs the browser out of Entra — Outlook and Teams
 > included.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/security/oidc.html#sign-out).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/security/oidc.html#sign-out).
 
 ## GraphQL queries are limited in cost
 
@@ -677,7 +735,7 @@ split it, or raise the limit. `ontrack.config.graphql.limits.mode: WARN` lets th
 logs them instead, to see what would be refused before enforcing it; both modes count in
 `ontrack_graphql_limits_exceeded_total`.
 
-> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/security/graphql-limits.html).
+> See the [documentation](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/security/graphql-limits.html).
 
 ## The pull request cache is used when it is enabled
 
@@ -706,7 +764,7 @@ removed in 7.0:
 
 > Once `/rest/events` is removed, only administrators will be able to read the events.
 
-> See the [migration guide](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.5/content/appendix/migration-to-v6.html#newly-deprecated).
+> See the [migration guide](https://docs.yontrack.com/yontrack/ref/versions/6.0-beta.6/content/appendix/migration-to-v6.html#newly-deprecated).
 
 ## Smaller changes
 
@@ -755,6 +813,8 @@ removed in 7.0:
 
 ## Beta history
 
+* `6.0-beta.6` — upgrades within 6.x without downtime, with the Helm chart 6.x, from the changes of
+  `6.0-beta.5` and their new documentation (new section _Upgrades within 6.x without downtime_)
 * `6.0-beta.5` — a restart no longer loses the notifications, workflow nodes and auto-versioning
   orders in progress (new section _A restart no longer loses work in progress_); the _Last builds
   for a branch_ widget, and the type of each widget in edit mode, also in 5.5.8 (new section _The
