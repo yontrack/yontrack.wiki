@@ -606,6 +606,9 @@ a single node — nothing changes, and an upgrade restarts Yontrack.
 
 ## Several backends, for high availability
 
+
+https://github.com/user-attachments/assets/b12342f9-68e0-4b79-b411-670730b99e16
+
 The backend used to run as a single replica between upgrades: the drain of its node, its eviction
 or its loss was an outage until Kubernetes started it again. Several backends could not have run
 side by side for long — each one scheduled every job, kept its own cache of the settings and the
