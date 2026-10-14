@@ -7,7 +7,7 @@
 Yontrack already keeps — what agents did, whether the record can be trusted, how exposed a release
 is, and how a group of products delivers — and it takes out what the 5 line had deprecated.
 
-https://github.com/user-attachments/assets/f23313c9-98fa-46ef-8706-867a3e06f91f
+https://github.com/user-attachments/assets/cc034514-6ba3-46d0-a9e4-5d17756993a0
 
 * **coding agents** get their own accounts, sign their own actions, and are held to the same gates
   as everybody else; commits and builds written with an agent are marked
