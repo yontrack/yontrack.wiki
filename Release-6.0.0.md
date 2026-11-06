@@ -4,7 +4,7 @@
 Yontrack already keeps — how exposed a release is, whether the record can be trusted, what agents
 did, and how a group of products delivers — and it takes out what the 5 line had deprecated.
 
-https://github.com/user-attachments/assets/cc034514-6ba3-46d0-a9e4-5d17756993a0
+https://github.com/user-attachments/assets/c9c7087e-a02e-437a-9bd5-685f48573312
 
 * **security findings** are read from your scanners' reports and followed finding by finding,
   branch by branch and across all the projects, with how long each one stayed exposed
