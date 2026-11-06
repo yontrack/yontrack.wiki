@@ -84,7 +84,7 @@ A security scan could only be posted as counts per severity, on a CHML validatio
 findings themselves were lost, and nothing said when a vulnerability appeared, where it was still
 exposed, or when it was fixed.
 
-https://github.com/user-attachments/assets/fe2104ff-c016-4337-855e-4653afdb27e2
+https://github.com/user-attachments/assets/f74b1f21-6d79-413a-bbcb-c2bd5574716f
 
 A scan is now sent as the report of a validation run on a stamp of the new _Security findings_ type.
 The run gets its status from the counts per severity, with the same thresholds as CHML, and every
