@@ -5,6 +5,7 @@
 One page per release, most recent first.
 
 <!-- New release pages go here, at the top of the list. -->
+* [6.0.7](Release-6.0.7)
 * [6.0.6](Release-6.0.6)
 * [5.5.13](Release-5.5.13)
 * [6.0.5](Release-6.0.5)
